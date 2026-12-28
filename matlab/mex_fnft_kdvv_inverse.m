@@ -8,35 +8,24 @@
 %   Provides an interface to the C routine fnft_kdvv_inverse.
 %
 % INPUTS
-%   contspec        Complex row vector of length M>=D, contains the samples
-%                   of the reflection coefficient, the b-scattering 
-%                   coefficient or the inverse Fourier transform of the 
-%                   b-scattering coefficient on an equidistant grid.
-%                   Pass [] if the continuous spectrum is zero.
-%                   (i.e., a multi-soliton is desired)
-%                   Note: continuous spectrum related functionality has not 
-%                   yet been implemented (state 04/2026)! 
-%                   If not empty array is handed over, error is returned!
-%                   It will be implicitly assumed to \f$ 0 \f$ for all \f$ \xi \f$.
-%   XI              Real 1x2 vector, contains the position of the first and the last
-%                   sample of the continuous spectrum.
-%                   Note: continuous spectrum related functionality has not 
-%                   yet been implemented (state 04/2026)! 
-%                   If not empty array is handed over, error is returned!
-%   bound_states    Complex row vector. Bound states have to be positive, 
-%                   purely imaginary numbers (lie on the upper half of the imaginary axis). 
-%                   The bound states have to be in descending order. To add a solition 
-%                   with height \f$ h_i \f$ the bound state have to be 
-%                   \f$ \gamma_i = \sqrt{ h_i/2} \f$.
+%   contspec        Must currently be [] since continuous spectrum related
+%                   functionality has not been implemented yet. The
+%                   continuous spectrum is assumed to be zero.
+%   XI              Pass [] since continuous spectrum has not been implemented.
+%   bound_states    Complex row vector. Bound states have to be imaginary
+%                   numbers with positive imaginary parts. The bound states
+%                   have to be in descending order. To add a solition with
+%                   amplitude A>0, the bound state has to be 1i*sqrt(A/2).
 %   norming_constants Complex row vector, same length as bound_states.
-%                   Contains the corresponding norming constants.
-%                   The signs of the norming constants have to alternate regards to 
-%                   the order of the bound states. The sign of the normconst for the 
-%                   biggest eigenvalue has to be positive
-%   D               Real scalar, number of time domain samples (i.e. number of samples 
-%                   of the resulting signal q).
+%                   Contains the corresponding norming constants, which
+%                   themselves have to be real (the imaginary parts must thus
+%                   be zero). The signs of the norming constants have to
+%                   alternate. The sign of the norming constant for the
+%                   largest eigenvalue has to be positive.
+%   D               Real scalar, number of time domain samples (i.e. number of
+%                   samples of the resulting vector q).
 %   T               Real 1x2 vector, contains the location of the first and
-%                   the last sample in q
+%                   the last time-domain sample in the returned vector q.
 %
 % OUTPUTS
 %   q               Complex row vector of length D
