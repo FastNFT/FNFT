@@ -284,7 +284,7 @@ static INT inverse_kdvv_check_nfs(const UINT M, const UINT K_computed, const UIN
 
 
 INT inverse_kdvv_testcases_test_fnft(inverse_kdvv_testcases_t tc, UINT D,
-                             const REAL error_bounds[6], void * const opts)
+                             const REAL error_bounds[4], void * const opts)
 {
     COMPLEX * q = NULL;
     COMPLEX * contspec_computed = NULL;
