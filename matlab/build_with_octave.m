@@ -3,7 +3,7 @@
 % FNFT is free software; you can redistribute it and/or
 % modify it under the terms of the version 2 of the GNU General
 % Public License  as published by the Free Software Foundation.
-%aux
+%
 % FNFT is distributed in the hope that it will be useful,
 % but WITHOUT ANY WARRANTY; without even the implied warranty of
 % MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
@@ -15,7 +15,10 @@
 % Contributors:
 % Sander Wahls (KIT) 2026
 
-% This script builds the mex interface using GNU Octave.
+fprintf("This script builds the mex interface using GNU Octave.\n")
+fprintf("WARNING: Existing files in the folder might be overwritten.\n");
+fprintf("Press <Enter> to continue or <Ctrl>+C to abort.\n");
+pause
 
 clear
 
@@ -43,14 +46,18 @@ fprintf('Building mex files:\n');
 for f = mex_src_files'
   fprintf('  %s\n', f.name);
   mkoctfile('--mex', f.name, '-DSKIP_MATRIX_H', '-I../include',
-  '-I../include/private', '-I../include/3rd_party/kiss_fft', '-L../lib', '-lfnft');
+  '-I../include/private', '-I../include/3rd_party/kiss_fft', '-L../lib', '-L../build', '-lfnft');
 end
 
+f = dir(lib_file);
+lib_full = fullfile(f.folder, f.name);
 if isunix
-  f = dir(lib_file);
-  lib_full = fullfile(f.folder, f.name);
-  fprintf('\nIn order to make sure that the mex files can find the FNFT share library file,\n');
+  fprintf('\nIn order to make sure that the mex files can find the FNFT shared library file,\n');
   fprintf('Octave must be told where to find this file. One simple way of doing this under\n');
   fprintf('Linux is to start Octave from the shell using the command\n\n');
   fprintf('  LD_PRELOAD="%s" octave --gui\n\n', lib_full);
+elseif ispc
+  fprintf('\nCopying the FNFT shared library file "%s" into this directory,\n', lib_file);
+  fprintf('so that the mex files can find it.\n');
+  copyfile(lib_full, f.name);
 end
