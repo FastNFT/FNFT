@@ -107,6 +107,13 @@ Run the tests:
 
 _Note:_ If MATLAB is installed, the MATLAB interface should have been built automatically. It can be found in the 'matlab' folder. Please copy the libfnft... dll file and the mex_... mexw... files manually from the 'build' into the 'matlab' folder.
 
+To use the Matlab interface with GNU Octave instead, start Octave, cd into the matlab folder and run the command
+
+    cd FNFT\matlab
+    build_with_octave
+
+(For our tests, we installed Octave using the Scoop package manager.)
+
 ## Building under MacOS
 
 The following instructions have been tested under MacOS 10.12 (Sierra). The
