@@ -45,6 +45,11 @@ FNFT is a software library for the numerical computation of (inverse) nonlinear 
       * Inversion of reflection coefficients, b-scattering coefficients or the inverse Fourier transform of the b-coefficient
       * Bound states (eigenvalues) can be added with arbitrary norming constants/residuals
 
+* Korteweg-de Vries equation
+
+    * Vanishing boundary conditions
+      * Inversion of purely discrete spectra (bound states a.k.a. eigenvalues plus norming constants)
+
 ## Mailing List
 
 Please join the FNFT mailing list if you want to be notified about new releases of FNFT. You can subscribe either using the [web interface](https://listserv.tudelft.nl/mailman/listinfo/fnft-announcements), or by sending an email with the subject "subscribe" to <fnft-announcements-request@lists.tudelft.nl>.
@@ -87,6 +92,7 @@ Please use the [issue tracker](https://github.com/FastNFT/FNFT/issues) to report
 * Peter J. Prins, TU Delft
 * Marius Brehler, TU Dortmund
 * Lianne de Vries, student TU Delft
+* Fabian Fischer, HiWi KIT
 
 ## License
 
@@ -127,3 +133,4 @@ The algorithms in FNFT utilize ideas from the following references. More informa
 - A. R. Osborne and L. Bergamasco, ["The solitons of Zabusky and Kruskal revisited: Perspective in terms of the periodic spectral transform"](https://doi.org/10.1016/0167-2789(86)90160-0), Physica D, vol. 18, pp. 26--46, 1986.
 - M. Brühl et al., ["Comparative analysis of bore propagation over long distances using conventional linear and KdV-based nonlinear Fourier transform"](https://doi.org/10.1016/j.wavemoti.2022.102905), Wave Motion, vol. 111, pp. 102905, 2022.
 - P. J. Prins and S. Wahls, ["Reliable computation of the eigenvalues of the discrete KdV spectrum"](https://doi.org/10.1016/j.amc.2022.127361), Applied Mathematics and Computation, vol. 433, 127361, Nov. 2022.
+- P. J. Prins and S. Wahls, ["An accurate O(N^2) floating point algorithm for the Crum transform of the KdV equation"](https://doi.org/10.1016/j.cnsns.2021.105782), Communications in Nonlinear Science and Numerical Simulation, vol. 102, 105782, Nov. 2021.
