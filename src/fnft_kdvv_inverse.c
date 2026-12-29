@@ -14,12 +14,17 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (KIT) 2026.
  * Fabian Fischer (Hiwi KIT) 2026.
- * 
- * Following Algorithms are based on Crum Transformation Matlab project 
- * of P.J. Prins 2020
+ * Sander Wahls (KIT) 2026.
  */
+
+/* 
+ The following implementation is based on the Crum Transformation
+ Matlab project of P.J. Prins from 2020, which in turn implements
+ the method from the paper "An accurate O(𝑁^2) floating point
+ algorithm for the Crum transform of the KdV equation," by Prins
+ and Wahls, Commun. Nonlin. Sci. Numer. Simul. 102, Nov. 2021.
+*/
 
 
 #define FNFT_ENABLE_SHORT_NAMES
@@ -33,28 +38,16 @@ static INT find_first_positive_value(
     const UINT length,
     UINT * const i_pos_ptr)
 {
-    INT ret_code = SUCCESS;
-    UINT is_positive_value_found = 0;
-    
-    for (UINT i = 0; i < length; i++){
-        if (CREAL(array[i]) > 0){
+    for (UINT i = 0; i < length; i++) {
+        if (CREAL(array[i]) > 0) {
             *i_pos_ptr = i;
-            is_positive_value_found = 1;
-            break;
+            return SUCCESS;
         }
     }
-
-    if (is_positive_value_found == 0){
-        ret_code = FNFT_EC_INVALID_ARGUMENT;
-    }
-    else {
-        ret_code = SUCCESS;
-    }
-
-    return ret_code;
+    return FNFT_EC_INVALID_ARGUMENT;
 }
 
-static INT one_solition_crum_transformation(
+static void one_solition_crum_transformation(
     COMPLEX const k1,
     COMPLEX const * const th1,
     COMPLEX const * const th2,
@@ -65,8 +58,6 @@ static INT one_solition_crum_transformation(
     COMPLEX * const prefactor,
     COMPLEX * const M_min1_11)
 {
-    INT ret_code = SUCCESS;
-
     // Calculation for positive x
     for (UINT i = i_pos; i<D; i++){
         w_inv[i] = 1/(th1[i] + th2[i] * CEXP(2*k1*t_grid[i]));
@@ -80,11 +71,9 @@ static INT one_solition_crum_transformation(
         prefactor[i] = 2 * k1*k1 * th1[i] * th2[i] * w_inv[i]*w_inv[i];
         M_min1_11[i] = prefactor[i] *  CEXP(-2*k1*t_grid[i]);
     }
-
-    return ret_code;
 }
 
-static INT two_solitions_crum_transformation(
+static void two_solitions_crum_transformation(
     COMPLEX const k1,
     COMPLEX const k2,
     const UINT N_pm0_jZ,
@@ -101,8 +90,6 @@ static INT two_solitions_crum_transformation(
     COMPLEX * const dq,
     COMPLEX * const s)
 {
-    INT ret_code = SUCCESS;
-
     // Defining theta vectors out of theta_E vectors, belonging to the bound states to add
     // These vectors are used in the Crum-Transformation step
     // thetas according to 1. eigenvalue
@@ -144,10 +131,7 @@ static INT two_solitions_crum_transformation(
 
         dq[i] = prefactor[i] * s[(N_pm0_jZ-1)*D+i];
     }
-
-    return ret_code;
 }
-
 
 
 static INT one_solition_update_Jost(
@@ -402,7 +386,7 @@ leave_fun:
 }
 
 
-static INT add_one_soliton(
+static INT add_one_solition(
     COMPLEX const * const bound_states,
     UINT const N_bound_states,
     COMPLEX * const theta_E1,
@@ -432,16 +416,15 @@ static INT add_one_soliton(
 
     // -- Crum Transform --
     COMPLEX bound_state_added_here = bound_states[0];
-    ret_code = one_solition_crum_transformation(    bound_state_added_here,
-                                                    &theta_E1[0],           // thetas belonging to the bound state to add
-                                                    &theta_E2[0],           // thetas belonging to the bound state to add
-                                                    D,
-                                                    i_pos,
-                                                    t_grid,
-                                                    w_inv,
-                                                    prefactor,
-                                                    M_min1_11);
-    CHECK_RETCODE(ret_code, leave_fun);                                                
+    one_solition_crum_transformation(    bound_state_added_here,
+                                        &theta_E1[0],           // thetas belonging to the bound state to add
+                                        &theta_E2[0],           // thetas belonging to the bound state to add
+                                        D,
+                                        i_pos,
+                                        t_grid,
+                                        w_inv,
+                                        prefactor,
+                                        M_min1_11);
     
     // Update output
     for (UINT i=0; i<D; i++){
@@ -475,7 +458,7 @@ leave_fun:
 }
 
 
-static INT add_two_solitons(
+static INT add_two_solitions(
     COMPLEX const * const bound_states,
     UINT const N_bound_states,
     COMPLEX * const theta_E1,
@@ -543,23 +526,21 @@ static INT add_two_solitons(
     CHECK_RETCODE(ret_code, leave_fun);
 
     // -- Crum-Transformation --
-    ret_code = two_solitions_crum_transformation(   k1,
-                                                    k2,
-                                                    N_pm0_jZ,
-                                                    pm0_jZ,
-                                                    theta_E1,
-                                                    theta_E2,
-                                                    temp_t1,
-                                                    temp_t2,
-                                                    D,
-                                                    i_pos,
-                                                    t_grid,
-                                                    w_inv,
-                                                    prefactor,
-                                                    dq,
-                                                    s   );
-    CHECK_RETCODE(ret_code, leave_fun);
-
+    two_solitions_crum_transformation(   k1,
+                                        k2,
+                                        N_pm0_jZ,
+                                        pm0_jZ,
+                                        theta_E1,
+                                        theta_E2,
+                                        temp_t1,
+                                        temp_t2,
+                                        D,
+                                        i_pos,
+                                        t_grid,
+                                        w_inv,
+                                        prefactor,
+                                        dq,
+                                        s   );
 
     // Update output
     for (UINT i=0; i<D; i++){
@@ -612,7 +593,7 @@ INT fnft_kdvv_inverse(
     REAL const * const T,
     void * opts_ptr)
 {  
-   // checks for valid input ---------------------------------------------------------------------------------
+    // checks for valid input ---------------------------------------------------------------------------------
 
     if (M != 0){
         return E_NOT_YET_IMPLEMENTED(M,Cannot handle continuous spectrum yet!);
@@ -631,7 +612,7 @@ INT fnft_kdvv_inverse(
     }
    
     if (T[1] <= T[0]) {
-        return E_INVALID_ARGUMENT_MSG(T,Position of the first sample is bigger than of the last sample (i.e. T[1] <= T[0])!);
+        return E_INVALID_ARGUMENT_MSG(T,Position of the first sample is larger than of the last sample (i.e. T[1] <= T[0])!);
     }
     
     for (UINT i=0; i<K; i++) {
@@ -640,10 +621,10 @@ INT fnft_kdvv_inverse(
         }
         
         if (CIMAG(bound_states[i]) <= 0.0){
-            return E_INVALID_ARGUMENT_MSG(bound_states,At least one bound state is negative imaginary or zero!);
+            return E_INVALID_ARGUMENT_MSG(bound_states,At least one bound state has a negative imaginary part or is zero!);
         }
         
-        if (norming_constants[i] == 0){
+        if (norming_constants[i] == 0.0){
             return E_INVALID_ARGUMENT_MSG(norming_constants,At least one norming constant is zero!);
         }
     }
@@ -660,7 +641,7 @@ INT fnft_kdvv_inverse(
     
     // first checking if correct order of bound states exist, than checking if the first norming constant is positive!
     if (CREAL(norming_constants[0]) < 0){
-        return E_INVALID_ARGUMENT_MSG(norming_constants,The norming constant of the biggest bound state is negative!);
+        return E_INVALID_ARGUMENT_MSG(norming_constants,The norming constant of the largest bound state is negative!);
     }
 
     // ----------------------------------------------------------------------------------------------------------
@@ -729,8 +710,11 @@ INT fnft_kdvv_inverse(
     while (N_rest > 0){
         // Select indices for this step and for the remaining eigenvalues to add
         // If the number of eigenvalues left is odd, then only one solition should be added
-        if (N_rest%2==1){ N_step = 1; }
-        else { N_step = 2; }
+        if (N_rest%2==1){
+            N_step = 1;
+        } else {
+            N_step = 2;
+        }
         
         // Scale trajectories (magnitudes of th1 and th2 symmetric around 0)
         COMPLEX tmp_scaling_factor;
@@ -745,7 +729,7 @@ INT fnft_kdvv_inverse(
 
         // Crum-Transformation step
         if (N_step==1){
-            ret_code = add_one_soliton( &bound_states_i[step_idx], 
+            ret_code = add_one_solition( &bound_states_i[step_idx], 
                                         N_rest,
                                         &theta_E1[step_idx*D],
                                         &theta_E2[step_idx*D],
@@ -754,7 +738,7 @@ INT fnft_kdvv_inverse(
                                         q);
             CHECK_RETCODE(ret_code, leave_fun);
         } else {
-            ret_code = add_two_solitons(&bound_states_i[step_idx], 
+            ret_code = add_two_solitions(&bound_states_i[step_idx], 
                                         N_rest,
                                         &theta_E1[step_idx*D],
                                         &theta_E2[step_idx*D],
@@ -769,7 +753,9 @@ INT fnft_kdvv_inverse(
 
         // Filter out errors that result in negative values
         for (UINT i=0; i<D; i++){
-            if (CREAL(q[i]) < 0.0){ q[i] = 0.0; }
+            if (CREAL(q[i]) < 0.0){
+                q[i] = 0.0;
+            }
         }
     }
 

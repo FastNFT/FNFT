@@ -109,9 +109,9 @@ INT inverse_kdvv_testcases(inverse_kdvv_testcases_t tc,
     // Allocate memory for results
     if (*K_ptr > 0) {
         *bound_states_ptr = malloc((*K_ptr) * sizeof(COMPLEX));
-        CHECK_NOMEM(*bound_states_ptr, ret_code, release_mem_1);
+        CHECK_NOMEM(*bound_states_ptr, ret_code, leave_fun_1);
         *normconsts_ptr = malloc((*K_ptr) * sizeof(COMPLEX));
-        CHECK_NOMEM(*normconsts_ptr, ret_code, release_mem_2);
+        CHECK_NOMEM(*normconsts_ptr, ret_code, leave_fun_2);
     } else {
         *bound_states_ptr = NULL;
         *normconsts_ptr = NULL;
@@ -223,16 +223,16 @@ INT inverse_kdvv_testcases(inverse_kdvv_testcases_t tc,
         default: // unknown test case
 
             ret_code = E_INVALID_ARGUMENT(tc);
-            goto release_mem_2;
+            goto leave_fun_2;
     }
 
     return SUCCESS;
 
     // the code below is only executed if an error occurs
 
-release_mem_2:
+leave_fun_2:
     free(*normconsts_ptr);
-release_mem_1:
+leave_fun_1:
     free(*bound_states_ptr);
 
     return ret_code;
@@ -308,7 +308,7 @@ INT inverse_kdvv_testcases_test_fnft(inverse_kdvv_testcases_t tc, UINT D,
     // Load test case
     ret_code = inverse_kdvv_testcases(tc, D, T, &M, XI, &K_exact, &bound_states_exact, 
                                         &norming_constants_exact);
-    CHECK_RETCODE(ret_code, release_mem);
+    CHECK_RETCODE(ret_code, leave_fun);
 
 #ifdef DEBUG
     for (UINT i=0; i<K_exact; i++) {
@@ -318,34 +318,34 @@ INT inverse_kdvv_testcases_test_fnft(inverse_kdvv_testcases_t tc, UINT D,
 #endif
 
     q = malloc(D * sizeof(COMPLEX));
-    CHECK_NOMEM(q, ret_code, release_mem);
+    CHECK_NOMEM(q, ret_code, leave_fun);
 
     // Compute the inverse kdvv NFT
     ret_code = fnft_kdvv_inverse(   0, NULL, NULL, K_exact, bound_states_exact, 
                                     norming_constants_exact, D, q, T, NULL);
-    CHECK_RETCODE(ret_code, release_mem);
+    CHECK_RETCODE(ret_code, leave_fun);
 
     // Allocate memory for forward NFT
     contspec_computed = malloc(M * sizeof(COMPLEX));
-    CHECK_NOMEM(contspec_computed, ret_code, release_mem);
+    CHECK_NOMEM(contspec_computed, ret_code, leave_fun);
     K = D;
     bound_states_computed = malloc(K * sizeof(COMPLEX));
-    CHECK_NOMEM(bound_states_computed, ret_code, release_mem);
+    CHECK_NOMEM(bound_states_computed, ret_code, leave_fun);
     norming_constants_computed = malloc(K * sizeof(COMPLEX));
-    CHECK_NOMEM(norming_constants_computed, ret_code, release_mem);
+    CHECK_NOMEM(norming_constants_computed, ret_code, leave_fun);
 
     // Compute NFT out of results of the inverse
     fnft_kdvv_opts_t opts_fnft = fnft_kdvv_default_opts();
 
     ret_code = fnft_kdvv(D, q, T, M, contspec_computed, XI, &K, bound_states_computed, 
                                     norming_constants_computed, &opts_fnft);
-    CHECK_RETCODE(ret_code, release_mem);
+    CHECK_RETCODE(ret_code, leave_fun);
 
     // Compute the errors
     ret_code = inverse_kdvv_check_nfs(M, K, K_exact, contspec_computed,
                                 bound_states_computed, bound_states_exact, norming_constants_computed, 
                                 norming_constants_exact, errors);
-    CHECK_RETCODE(ret_code, release_mem);
+    CHECK_RETCODE(ret_code, leave_fun);
 
     // -- Check results --
 
@@ -370,7 +370,7 @@ INT inverse_kdvv_testcases_test_fnft(inverse_kdvv_testcases_t tc, UINT D,
             break;
         }
     }
-    CHECK_RETCODE(ret_code, release_mem);
+    CHECK_RETCODE(ret_code, leave_fun);
 
     // Check if the errors are below the specified bounds. Organized such that
     // the line number tells us which error was too high. The conditions are
@@ -379,26 +379,26 @@ INT inverse_kdvv_testcases_test_fnft(inverse_kdvv_testcases_t tc, UINT D,
     // deviation in bound states
     if (!(errors[0] <= error_bounds[0])) {
         ret_code = E_TEST_FAILED;
-        goto release_mem;
+        goto leave_fun;
     }
 
     // deviation in norming constants
     if (!(errors[1] <= error_bounds[1])) {
         ret_code = E_TEST_FAILED;
-        goto release_mem;
+        goto leave_fun;
     }
 
     // deviation in contspec: computed contspec should be zero everywhere
     if (!(errors[2] <= error_bounds[2])) {
         ret_code = E_TEST_FAILED;
-        goto release_mem;
+        goto leave_fun;
     }
 
     // spurious bound states:
     // bound states which arises by computation and which are not included in the exact bound states
     if (!(errors[3] <= error_bounds[3])) {
         ret_code = E_TEST_FAILED;
-        goto release_mem;
+        goto leave_fun;
     }
 
 #ifdef DEBUG
@@ -414,7 +414,7 @@ INT inverse_kdvv_testcases_test_fnft(inverse_kdvv_testcases_t tc, UINT D,
     
     ///// Clean up /////
 
-release_mem:
+leave_fun:
     free(q);
     free(contspec_computed);
     free(bound_states_computed);

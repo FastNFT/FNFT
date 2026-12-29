@@ -41,13 +41,13 @@ int main()
     /** Step 1: Setup the nonlinear spectrum **/ 
 
     // Five desired bound states and norming constants
-    // - bound states have to be positive, purely imaginary numbers
-    // - bound states have to be in descending order
-    // - every norming constants belong to the bound state at the same index
-    // - the signs of the norming constants have to alternate regarding the order
-    //   of bound states. The norming constant of the biggest bound state has to be positive.
     FNFT_COMPLEX bound_states[K] = { I*5.0, I*4.0, I*3.0, I*2.0, I*1.0 };
     FNFT_COMPLEX norming_constants[K] = { 1e5, -1e-2, 1e0, -1e3, 1e1 };
+    // Note that
+    // - bound states have to be purely imaginary numbers with positive imaginary parts
+    // - bound states have to be in descending order
+    // - the signs of the norming constants have to alternate
+    // - the norming constant of the biggest bound state has to be positive
 
     // The current implementation of fnft_kdvv_inverse inverts only discrete spectrum.
     // We therefore set
@@ -67,23 +67,19 @@ int main()
     }
 
     /** Step 3: Compute the inverse nonlinear Fourier transform of the vanishing KdV equation **/ 
+
     ret_code = fnft_kdvv_inverse(M, contspec, XI, K, bound_states, norming_constants, D, q, T, NULL);
     if (ret_code != FNFT_SUCCESS) {
         goto leave_fun;
     }
 
     /** Step 4: Print the inputs and the result **/
+
     printf("Discrete spectrum:\n");
     for (FNFT_UINT i=0; i<K; i++) {
-        printf("  bound_state[%u] \t= %g + %gI\n",
-            (unsigned int)i,
+        printf("  Bound state at %g + %gI with norming constant %g + %gI\n",
             (double)FNFT_CREAL(bound_states[i]),
-            (double)FNFT_CIMAG(bound_states[i])
-        );
-    }
-    for (FNFT_UINT i=0; i<K; i++) {
-        printf("  norming_constants[%u] \t= %g + %gI\n",
-            (unsigned int)i,
+            (double)FNFT_CIMAG(bound_states[i]),
             (double)FNFT_CREAL(norming_constants[i]),
             (double)FNFT_CIMAG(norming_constants[i])
         );
