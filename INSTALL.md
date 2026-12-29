@@ -43,6 +43,11 @@ To test that everything works as expected, run the command
 If MATLAB is installed, the MATLAB interface should have been built
 automatically. It can be found in the `matlab` folder.
 
+To use the Matlab interface with GNU Octave instead, start Octave and run the commands
+
+    cd ~/FNFT/matlab
+    build_with_octave
+
 ### System-wide installation
 
 To make FNFT available for all users of the system, run the commands
@@ -101,6 +106,12 @@ Run the tests:
     mingw32-make -j4 test
 
 _Note:_ If MATLAB is installed, the MATLAB interface should have been built automatically. It can be found in the 'matlab' folder. Please copy the libfnft... dll file and the mex_... mexw... files manually from the 'build' into the 'matlab' folder.
+
+To use the Matlab interface with GNU Octave instead, start Octave, change into the matlab folder and run the command
+
+    build_with_octave
+
+(For our tests, we installed Octave using the Scoop package manager.)
 
 ## Building under MacOS
 
