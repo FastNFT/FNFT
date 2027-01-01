@@ -27,7 +27,7 @@
 %                   spectral points. Should be followed by a non-negative
 %                   integer.
 %   'tol'           Controls when the Newton refinement stops. Should be
-%                   followed by a scalar (<=0 indicates the default value).
+%                   followed by a scalar (<0 indicates the default value).
 %   'keep_degenerate' Add this option to keep degenerate points in the spectra.
 %                   By default, they are removed.
 %   'skip_normalization' Skips normalization steps during the forward scattering

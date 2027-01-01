@@ -70,7 +70,7 @@
  *
  * @var fnft_kdvp_opts_t::tol
  *  Tolerance that controls when the refinement of the initial main and auxiliary
- *  spectrum points found by grid search is stopped. If <=0, a default value is used.
+ *  spectrum points found by grid search is stopped. If negative, a default value is used.
  */
 typedef struct {
     FNFT_INT normalization_flag;

@@ -121,9 +121,8 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
             /* Extract desired number of iterations */
             if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
-            || mxGetNumberOfElements(prhs[k+1]) != 1
-                    || mxGetScalar(prhs[k+1]) < 0.0 ) {
-                snprintf(msg, sizeof msg, "'tol' should be followed by a non-negative real scalar.");
+            || mxGetNumberOfElements(prhs[k+1]) != 1 ) {
+                snprintf(msg, sizeof msg, "'tol' should be followed by a real scalar.");
                 goto on_error;
             }
             opts.tol = (FNFT_REAL)mxGetScalar(prhs[k+1]);
