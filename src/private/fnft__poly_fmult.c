@@ -147,7 +147,15 @@ INT fnft__poly_fmult(UINT * const d, UINT n, COMPLEX * const p,
     fft_wrapper_plan_t plan_inv = fft_wrapper_safe_plan_init();
     COMPLEX *buf0 = NULL, *buf1 = NULL, *buf2 = NULL;
     INT W = 0;
-    INT ret_code;
+    INT ret_code = SUCCESS;
+
+    if (n == 0)
+        return E_INVALID_ARGUMENT(n);
+    if (n == 1) {
+        if (W_ptr != NULL)
+            *W_ptr = 0;
+        return SUCCESS;
+    }
 
     // Pad with z^deg if n is not a power of two
     const UINT n_excess = misc_nextpowerof2(n) - n;
@@ -613,7 +621,16 @@ INT fnft__poly_fmult2x2(UINT * const d, UINT n, COMPLEX * const p,
     fft_wrapper_plan_t plan_inv = fft_wrapper_safe_plan_init();
     COMPLEX *buf0 = NULL, *buf1 = NULL, *buf2 = NULL;
     INT W = 0;
-    INT ret_code;
+    INT ret_code = SUCCESS;
+
+    if (n == 0)
+        return E_INVALID_ARGUMENT(n);
+    if (n == 1) {
+        memmove(result, p, 4*(*d+1)*sizeof(COMPLEX));
+        if (W_ptr != NULL)
+            *W_ptr = 0;
+        return SUCCESS;
+    }
 
     // Setup pointers to the individual polynomials in p
     deg = *d;
@@ -783,7 +800,16 @@ INT fnft__poly_fmult3x3(UINT * const d, UINT n, COMPLEX * const p,
     fft_wrapper_plan_t plan_inv = fft_wrapper_safe_plan_init();
     COMPLEX *buf0 = NULL, *buf1 = NULL, *buf2 = NULL;
     INT W = 0;
-    INT ret_code;
+    INT ret_code = SUCCESS;
+
+    if (n == 0)
+        return E_INVALID_ARGUMENT(n);
+    if (n == 1) {
+        memmove(result, p, 9*(*d+1)*sizeof(COMPLEX));
+        if (W_ptr != NULL)
+            *W_ptr = 0;
+        return SUCCESS;
+    }
 
     // Setup pointers to the individual polynomials in p
     deg = *d;
