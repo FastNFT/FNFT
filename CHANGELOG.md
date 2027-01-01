@@ -12,14 +12,16 @@
 ### Changed
 
 - The accounting function method is now the default for bound state localization in fnft_kdvv.
-- The Matlab interface now explicitly checks for double precision inputs.
+- The Matlab interface now explicitly checks for double precision inputs and distinguishes between real and complex inputs.
 
 ### Fixed
 
 - Some normalization factors in fnft__akns_scatter_bound_states were not initialized.
 - Newton refinements in fnft_kdvv now check for NaNs.
 - Incorrect allocation of an unrequested output in mex_fnft_nsep.
-- Several bugs related to Richardson extrapolation in fnft_kdvv and fnft_nsev were fixed.
+- Several bugs related to Richardson extrapolation in fnft_kdvv, fnft_nsev and fnft_manakovv were fixed.
+- Several bugs in the Newton refinements in fnft_nsev were fixed.
+- Several bugs in the grid searches in fnft_kdvp and fnft_kdvv were fixed.
 - An out-of-bounds read in the bundled EISCOR library was fixed.
 
 ## [0.5.0]
