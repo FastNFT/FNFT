@@ -117,7 +117,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         /* Try to interpret value of string input */
         if ( strcmp(str, "M") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'M' should be followed by a non-negative real scalar.");
@@ -135,7 +135,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             opts.bound_state_localization = fnft_nsev_bsloc_NEWTON;
             
             /* Extract initial guesses for Newtons method */
-            if ( k+1 == nrhs || !mxIsComplex(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || !mxIsComplex(prhs[k+1])
             || mxGetM(prhs[k+1]) != 1 || mxGetN(prhs[k+1]) < 1) {
                 snprintf(msg, sizeof msg, "'bsloc_newton' should be followed by a complex row vector of initial guesses for Newton's method. Try passing complex(...).");
                 goto on_error;
@@ -157,7 +157,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "bsloc_niter") == 0 ) {
             
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'bsloc_niter' should be followed by a non-negative real scalar.");
@@ -171,7 +171,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "bsloc_tol") == 0 ) {
 
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'bsloc_tol' should be followed by a non-negative real scalar.");
@@ -189,7 +189,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "bsloc_Dsub") == 0 ) {
 
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'bsloc_Dsub' should be followed by a non-negative real scalar.");
@@ -218,7 +218,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             opts.bound_state_filtering = fnft_nsev_bsfilt_MANUAL;
 
             /* Extract bounding box for manual filltering */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetM(prhs[k+1]) != 1 || mxGetN(prhs[k+1]) != 4) {
                 snprintf(msg, sizeof msg, "'filt_manual' should be followed by a real row vector of length four. See the help.");
                 goto on_error;
