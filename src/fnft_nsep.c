@@ -737,7 +737,6 @@ static inline INT newton(const UINT D,
 {
     COMPLEX * initial_guesses = NULL;
     REAL degree1step, map_coeff;
-    REAL tol_im;
     REAL refine_tol;
     UINT Dsub = 0;
     UINT K = 0;
@@ -790,8 +789,6 @@ static inline INT newton(const UINT D,
         return E_INVALID_ARGUMENT(opts_ptr->discretization);
     map_coeff = 2/degree1step;
     update_bounding_box_if_auto(eps_t, map_coeff, opts_ptr);
-    tol_im = opts_ptr->bounding_box[1] - opts_ptr->bounding_box[0];
-    tol_im /= oversampling_factor*(D - 1);
 
     // Refine main spectrum if desired
     if (main_spec != NULL) {

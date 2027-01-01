@@ -149,7 +149,7 @@ INT akns_scatter_matrix(UINT const D,
     // In the case of ES4 and TES4 computing values that are functions of
     // q and r but not l.
 
-    UINT N = 0;
+    COMPLEX *qr_weights = NULL;
     switch (discretization) {
         case akns_discretization_ES4:
             tmp1 = derivative_flag ? malloc(2*D*sizeof(COMPLEX)) : malloc(D*sizeof(COMPLEX));
@@ -190,14 +190,8 @@ INT akns_scatter_matrix(UINT const D,
         case akns_discretization_CF4_3:         // commutator-free fourth-order
         case akns_discretization_CF5_3:         // commutator-free fifth-order
         case akns_discretization_CF6_4:         // commutator-free sixth-order
-            N++;                                // The previous three discretizations require N=3
-            // fall through
         case akns_discretization_CF4_2:         // commutator-free fourth-order
-            N++;                                // The previous discretization requires N=2
-            // fall through
         case akns_discretization_BO:            // bofetta-osborne scheme
-            N++;                                // The previous discretization requires N=1
-            COMPLEX *qr_weights = NULL;
             ret_code = akns_discretization_method_weights(&qr_weights,&eps_t_scaled,discretization);
             CHECK_RETCODE(ret_code, leave_fun_no_eps_t_scaled); // if ret_code != SUCCESS, akns_discretization_method_weights frees qr_weights and eps_t_scaled if needed
             free(qr_weights);
@@ -509,7 +503,7 @@ INT akns_scatter_bound_states(UINT const D,
     // In the case of ES4 and TES4 computing values that are functions of
     // q and r but not l.
 
-    UINT N = 0;
+    COMPLEX *qr_weights = NULL;
     switch (discretization) {
         // Fourth-order exponential method which requires
         // one matrix exponential. The matrix exponential is
@@ -561,14 +555,8 @@ INT akns_scatter_bound_states(UINT const D,
         case akns_discretization_CF4_3:         // commutator-free fourth-order
         case akns_discretization_CF5_3:         // commutator-free fifth-order
         case akns_discretization_CF6_4:         // commutator-free sixth-order
-            N++;                                // The previous three discretizations require N=3
-            // fall through
         case akns_discretization_CF4_2:         // commutator-free fourth-order
-            N++;                                // The previous discretization requires N=2
-            // fall through
         case akns_discretization_BO:            // bofetta-osborne scheme
-            N++;                                // The previous discretization requires N=1
-            COMPLEX *qr_weights = NULL;
             ret_code = akns_discretization_method_weights(&qr_weights,&eps_t_scaled,discretization);
             CHECK_RETCODE(ret_code, leave_fun_no_eps_t_scaled); // if ret_code != SUCCESS, akns_discretization_method_weights frees qr_weights and eps_t_scaled if needed
             free(qr_weights);
