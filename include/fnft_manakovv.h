@@ -230,7 +230,8 @@ FNFT_UINT fnft_manakovv_max_K(const FNFT_UINT D, fnft_manakovv_opts_t const* con
  *      - Chimmalgi, Prins and Wahls, <a href="https://doi.org/10.1109/ACCESS.2019.2945480">&quot;Fast Nonlinear Fourier Transform Algorithms Using Higher Order Exponential Integrators,&quot;</a> IEEE Access 7, 2019.
  *      - Medvedev, Vaseva, Chekhovskoy and  Fedoruk, <a href="https://doi.org/10.1364/OE.377140">&quot; Exponential fourth order schemes for direct Zakharov-Shabat problem,&quot;</a> Optics Express, vol. 28, pp. 20--39, 2020.
  *
- * The routine supports all discretizations of type \link fnft_manakov_discretization_t \endlink. The following discretizations use fast
+ * The routine supports all discretizations of type \link fnft_manakov_discretization_t \endlink except
+ * `fnft_manakov_discretization_FTES4_4B`. The following discretizations use fast
  * algorithms which have a computational complexity of \f$ \mathcal{O}(D\log^2 D)\f$ for \f$ D\f$ point continuous spectrum given \f$ D\f$ samples:
  *       - fnft_manakov_discretization_2SPLIT3A
  *       - fnft_manakov_discretization_2SPLIT3B
@@ -239,17 +240,17 @@ FNFT_UINT fnft_manakovv_max_K(const FNFT_UINT D, fnft_manakovv_opts_t const* con
  *       - fnft_manakov_discretization_2SPLIT6B
  *       - fnft_manakov_discretization_4SPLIT4A
  *       - fnft_manakov_discretization_4SPLIT4B
- *  	 - fnft_manakov_discretization_4SPLIT6B
- * 		 - fnft_manakov_discretization_FTES4_4A
- * 		 - fnft_manakov_discretization_FTES4_suzuki
+ *       - fnft_manakov_discretization_4SPLIT6B
+ *       - fnft_manakov_discretization_FTES4_4A
+ *       - fnft_manakov_discretization_FTES4_suzuki
  *
  * The following discretizations use classical algorithms which have a computational
  * complexity of \f$ \mathcal{O}(D^2)\f$ for \f$ D\f$ point continuous spectrum given \f$ D\f$ samples:
  *       - fnft_manakov_discretization_BO
  *       - fnft_manakov_discretization_CF4_2
  *
- * The accuray of the computed quantities for a given signal depends primarily on the number of samples \f$ D\f$ and the numerical method. When the exact spectrum is
- * is know, the accuracy can be quantified by defining a suitable error. The error usually decreases with increasing \f$ D\f$ assuming everthing else remains the same.
+ * The accuracy of the computed quantities for a given signal depends primarily on the number of samples \f$ D\f$ and the numerical method. When the exact spectrum is
+ * known, the accuracy can be quantified by defining a suitable error. The error usually decreases with increasing \f$ D\f$ assuming everything else remains the same.
  * The rate at which the error decreases with increase in \f$ D\f$ is known as the order of the method. The orders of the various discretizations can be found at \link fnft_manakov_discretization_t \endlink.
  * The orders of the discretizations which use exponential splitting schemes should be the same as their base methods but can deviate when accuracy of the splitting scheme is low.
  *

@@ -49,8 +49,8 @@
  * For FTES4_YZ and XSPLITYZ, Y denotes the order of the chosen exponential splitting scheme from
  * Prins and Wahls, <a href="https://doi.org/10.1109/ICASSP.2018.8461708">&quot;
  * Higher order exponential splittings for the fast non-linear Fourier transform of the KdV equation,&quot;
- * </a>Proc. ICASSP 2018, pp. `z` is type of splitting and
- * can be `A` or `B, with `A` standing for schemes implemented as defined in Prins and Wahls, 
+ * </a>Proc. ICASSP 2018, pp. 4524-4528. `Z` is the type of splitting and
+ * can be `A` or `B`, with `A` standing for schemes implemented as defined in Prins and Wahls,
  * <a href="https://doi.org/10.1109/ICASSP.2018.8461708">&quot;
  * Higher order exponential splittings for the fast non-linear Fourier transform of the KdV equation,&quot;
  * </a>Proc. ICASSP 2018, pp. 4524-4528. `B` type of splitting are the same as `A` with the positions of the 
@@ -59,7 +59,7 @@
  * was used to split the exponential term, as carried out by Medvedev, Chekhovskoy, Vaseva and Fedoruk in <a href="https://www.osapublishing.org/ol/abstract.cfm?uri=ol-45-7-2082">
  * &quot; Conservative multi-exponential scheme for solving the direct Zakharov–Shabat scattering problem&quot;</a>, Optics Letters 45(7) 2020.\n
  * In general, discretizations with a lower degree are faster, while those with
- * a highter order of accuracy are more accurate. Therefore, the best choice is
+ * a higher order of accuracy are more accurate. Therefore, the best choice is
  * normally among `-2A`, `-2B`, `-4B`, `-6B`.
  * The choice between these is a trade-off between speed and accuracy.\n
  *
@@ -73,7 +73,6 @@
  * `fnft_manakov_discretization_4SPLIT4B`: Order of base method = 4, Degree = 4, Order of accuracy splitting-scheme = 4\n
  * `fnft_manakov_discretization_4SPLIT6B`: Order of base method = 4, Degree = 12, Order of accuracy splitting-scheme = 6\n
  * `fnft_manakov_discretization_FTES4_4A`: Order of base method = 4, Degree = 8, Order of accuracy splitting-scheme = 4\n
- * `fnft_manakov_discretization_FTES4_4B`: Order of base method = 4, Degree = 8, Order of accuracy splitting-scheme = 4\n
  * `fnft_manakov_discretization_FTES4_suzuki`: Order of base method = 4, Degree = 14, Order of accuracy splitting-scheme = 4\n
  * 
  * Slow methods implemented for the Manakov equation:\n

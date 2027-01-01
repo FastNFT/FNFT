@@ -79,7 +79,7 @@ static inline fnft__fft_wrapper_plan_t fnft__fft_wrapper_safe_plan_init()
  *   fnft__fft_wrapper_malloc \endlink to ensure correct alignment.
  * @param[in] is_inverse -1 => forward FFT, 1 => inverse FFT. Note that the
  *   inverse FFT will not be normalized by the factor 1/fft_length.
- * @return FFT_SUCCESS or an error code.
+ * @return FNFT_SUCCESS or an error code.
  */
 static inline FNFT_INT fnft__fft_wrapper_create_plan(
     fnft__fft_wrapper_plan_t * plan_ptr,
@@ -115,6 +115,7 @@ static inline FNFT_INT fnft__fft_wrapper_create_plan(
  * @brief Computes a fast Fourier transform (FFT).
  * @ingroup fft_wrapper
  *
+ * @anchor fft_execute_plan_doc
  * @param[in] plan Plan object created with
  *   \link fnft__fft_wrapper_create_plan \endlink
  * @param[in] in Input buffer, not neccessarily the same that was used
@@ -123,7 +124,7 @@ static inline FNFT_INT fnft__fft_wrapper_create_plan(
  * @param[out] out Output buffer, not neccessarily the same that was used
  *   when creating the plan. The length however has to be the same. Create
  *   with \link fnft__fft_wrapper_malloc \endlink to ensure correct alignment.
- * @return FFT_SUCCESS or an error code.
+ * @return FNFT_SUCCESS or an error code.
  */
 static inline FNFT_INT fnft__fft_wrapper_execute_plan(
     fnft__fft_wrapper_plan_t plan, FNFT_COMPLEX *in, FNFT_COMPLEX *out)
@@ -150,7 +151,7 @@ static inline FNFT_INT fnft__fft_wrapper_execute_plan(
  *
  * @param[in] plan_ptr Pointer to a plan object created with
  *   \link fnft__fft_wrapper_create_plan \endlink
- * @return FFT_SUCCESS or an error code.
+ * @return FNFT_SUCCESS or an error code.
  */
 static inline FNFT_INT fnft__fft_wrapper_destroy_plan(
     fnft__fft_wrapper_plan_t * plan_ptr)
