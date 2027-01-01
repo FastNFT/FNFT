@@ -49,12 +49,12 @@ UINT poly_fmult3x3_numel(UINT deg, UINT n)
      return 9*(deg+1)*misc_nextpowerof2(n);
 }
 
-inline UINT poly_fmult_two_polys_len(const UINT deg)
+UINT poly_fmult_two_polys_len(const UINT deg)
 {
      return fft_wrapper_next_fft_length(2*(deg + 1) - 1);
 }
 
-inline INT poly_fmult_two_polys(
+INT poly_fmult_two_polys(
     const UINT deg,
     COMPLEX const * const p1,
     COMPLEX const * const p2,

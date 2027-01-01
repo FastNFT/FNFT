@@ -178,7 +178,7 @@ static inline INT compute_sheet_index(const UINT D, COMPLEX * const q, COMPLEX c
         &lambda, scatter_matrix, W_ptr, opts_ptr->discretization, 0/*derivative_flag*/);
     CHECK_RETCODE(ret_code, leave_fun);
 
-    *sheet_index = get_sign(scatter_matrix[1] + scatter_matrix[2]);
+    *sheet_index = get_sign(CREAL(scatter_matrix[1] + scatter_matrix[2]));
 
 leave_fun:
     return ret_code;

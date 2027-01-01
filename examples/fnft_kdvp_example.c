@@ -60,7 +60,7 @@ int main()
     const FNFT_REAL eps_x = (T[1]-T[0])/D;
     for (FNFT_UINT i=0; i<D; i++) {
         const FNFT_REAL x = T[0] + i*eps_x;
-        const FNFT_REAL tmp = fnft__misc_sech((x-P/2)/P1);
+        const FNFT_REAL tmp = FNFT_CREAL(fnft__misc_sech((x-P/2)/P1));
         q[i] = lam*u1*tmp*tmp;
     }
 

@@ -795,7 +795,7 @@ INT akns_scatter_bound_states(UINT const D,
             // change the absolute values of the results. Therefore, we write the
             // amplitude of that term as 2^u*2^v, with -1/2<=u<=1/2 and v integer,
             // and we shift the 2^v part into the scaling factor 2^Ws.
-            const INT v = ROUND(CREAL(exponent)/l2);
+            const INT v = (INT)ROUND(CREAL(exponent)/l2);
             const COMPLEX u = CREAL(exponent)/l2 - v; // between -1/2 and 1/2
             a_vals[neig] = f_S[0] * CEXP(I*CIMAG(exponent) + u*l2);
             Ws[neig] = v + WPHI_acc;

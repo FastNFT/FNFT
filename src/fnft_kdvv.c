@@ -1152,7 +1152,7 @@ static inline INT kdvv_accounting_function(const UINT D,
         } else {
             const REAL th_u = ATAN2(CREAL(gamma)*phi1, phi2);
             const REAL th_l = ATAN2(CREAL(gamma)*phi1_old, phi2_old);
-            incr += 2*ROUND((eps_t*CREAL(gamma) - th_u + th_l) / (2*FNFT_PI));
+            incr += (INT)(2*ROUND((eps_t*CREAL(gamma) - th_u + th_l) / (2*FNFT_PI)));
         }
 
         if (incr>=0)
