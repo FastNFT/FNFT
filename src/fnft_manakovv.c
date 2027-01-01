@@ -158,6 +158,8 @@ INT fnft_manakovv(
 	}
 	if (opts == NULL)
 		opts = &default_opts;
+	if (kappa == +1 && bound_states != NULL && opts->Dsub > D)
+		return E_INVALID_ARGUMENT(opts->Dsub);
 	// For D=2, both grids have the same spacing, so the Richardson denominator is zero.
 	if (D < 3 && opts->richardson_extrapolation_flag == 1)
 		return E_INVALID_ARGUMENT(D);
@@ -242,9 +244,9 @@ INT fnft_manakovv(
 
 		Dsub = opts->Dsub;
         if (Dsub == 0) // The user wants us to determine Dsub
-            Dsub = SQRT(D * LOG2(D) * LOG2(D));
-        UINT nskip_per_step = ROUND((REAL)D / Dsub);
-        Dsub = ROUND((REAL)D / nskip_per_step); // actual Dsub
+            Dsub = (UINT)SQRT(D * LOG2(D) * LOG2(D));
+        UINT nskip_per_step = (UINT)ROUND((REAL)D / Dsub);
+        Dsub = (UINT)ROUND((REAL)D / nskip_per_step); // actual Dsub
 
 		ret_code = manakov_discretization_preprocess_signal(D, q1, q2, eps_t, &Dsub, &q1sub_preprocessed, &q2sub_preprocessed,
                 first_last_index, opts->discretization);

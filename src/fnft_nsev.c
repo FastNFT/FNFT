@@ -184,6 +184,9 @@ INT fnft_nsev(
     }
     fnft_nsev_opts_t local_opts = opts == NULL ? default_opts : *opts;
     opts = &local_opts;
+    if (kappa == +1 && bound_states != NULL &&
+            opts->bound_state_localization == nsev_bsloc_SUBSAMPLE_AND_REFINE && opts->Dsub > D)
+        return E_INVALID_ARGUMENT(opts->Dsub);
     // For D=2, both grids have the same spacing, so the Richardson denominator is zero.
     if (D < 3 && opts->richardson_extrapolation_flag == 1)
         return E_INVALID_ARGUMENT(D);
