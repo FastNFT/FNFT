@@ -26,6 +26,16 @@ if ~exist('OCTAVE_VERSION', 'builtin')
   error('This script is indented for GNU Octave only.');
 end
 
+try
+  [~, status] = mkoctfile('-p', 'CC');
+catch
+  status = 1;
+end
+if status ~= 0
+  error(['Could not run mkoctfile. You may need to install a separate ' ...
+         'Octave development package (e.g., octave-dev or octave-devel).']);
+end
+
 mex_src_files = dir('mex_fnft_*.c');
 if length(mex_src_files) == 0
   error('No FNFT mex source files found. Please cd into FNFT''s matlab folder before running this script.')
