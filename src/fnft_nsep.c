@@ -915,7 +915,8 @@ static inline INT refine_mainspec(
         // m is the order of the root. Since we do not know m, several values
         // are tested in a line search-like procedure. Per iteration, max_m
         // values of m are tested, leading to max_m monodromoy mat evaluations.
-        for (nevals=1; nevals<=max_evals;) {
+        nevals = 1;
+        do {
 
             // The current values of f and f' at lam = mainspec[k]
             f = next_f;
@@ -965,7 +966,7 @@ static inline INT refine_mainspec(
             // stop refining the current value if it left the bounding box
             if (!in_box(mainspec[k], bounding_box))
                 break;
-        }
+        } while (nevals<=max_evals);
 
 	    if (CABS(best_incr) > tol && CABS(f) > tol && in_box(mainspec[k], bounding_box))
 		    warn_flag = 1;
@@ -1000,7 +1001,8 @@ static inline INT refine_auxspec(
 
     for (k=0; k<K; k++) {
 
-        for (nevals=0; nevals<max_evals;) {
+        nevals = 0;
+        do {
 
             ret_code = nse_scatter_matrix(D, q, r, eps_t, kappa, 1,
                     &auxspec[k], M, W_ptr, discretization, 1);
@@ -1027,7 +1029,7 @@ static inline INT refine_auxspec(
             // stop refining the current value if it left the bounding box
             if (!in_box(auxspec[k], bounding_box))
                 break;
-        }
+        } while (nevals<max_evals);
 
     	if (CABS(incr) > tol && CABS(f) > tol && in_box(auxspec[k], bounding_box))
     	    warn_flag = 1;
