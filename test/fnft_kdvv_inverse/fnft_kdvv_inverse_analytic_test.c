@@ -82,20 +82,19 @@ INT main()
     }
 
     // Calculating norming constants for both x-values.
-    // Attention: both norming constants arrays need to be calculated here! If there are further
-    // commands between the calculation of both norming constants arrays and the compiler optimize 
-    // drastically, there may be errors. It has been speculated, that in that case the processor 
-    // calculates the 2. norming constants with rounded intermediate results. 
+    // We use the simplified expressions below for slightly better numerical accuracy.
     
     COMPLEX const bound_states[K] = { I*2.0, I*1.0 };
     
     REAL const x_1 = -0.1;
-    COMPLEX normconsts_1[K] = { CREAL(CEXP(8.0*I*CPOW(bound_states[0], 3)*x_1)), 
-                                -CREAL(CEXP(8.0*I*CPOW(bound_states[1], 3)*x_1)) };
+    // COMPLEX normconsts_1[K] = { CREAL(CEXP(8.0*I*CPOW(bound_states[0], 3)*x_1)),
+    //                            -CREAL(CEXP(8.0*I*CPOW(bound_states[1], 3)*x_1)) };
+    COMPLEX normconsts_1[K] = { EXP(64.0*x_1), -EXP(8.0*x_1) };
 
     REAL const x_2 = 0.5;                                
-    COMPLEX normconsts_2[K] = { CREAL(CEXP(8.0*I*CPOW(bound_states[0], 3)*x_2)), 
-                                -CREAL(CEXP(8.0*I*CPOW(bound_states[1], 3)*x_2)) };
+    // COMPLEX normconsts_2[K] = { CREAL(CEXP(8.0*I*CPOW(bound_states[0], 3)*x_2)),
+    //                            -CREAL(CEXP(8.0*I*CPOW(bound_states[1], 3)*x_2)) };
+    COMPLEX normconsts_2[K] = { EXP(64.0*x_2), -EXP(8.0*x_2) };
 
 
     // Value #1 for x                                
