@@ -1068,7 +1068,6 @@ static inline INT nsev_refine_bound_states_newton(
 
     // Perform iterations of Newton's method
     for (i = 0; i < K; i++) {
-        iter = 0;
         UINT ok_flag = 0;
         for (iter=0; iter<niter; iter++) {
 
@@ -1081,16 +1080,19 @@ static inline INT nsev_refine_bound_states_newton(
                 CHECK_RETCODE(ret_code, leave_fun);
             }
             // Perform some checks
-            if (a_val == 0.0) // we found a zero, stop here because otherwise the
-                break; // next line will cause an error if it is of higher order
+            if (a_val == 0.0) {
+                ok_flag = 1;
+                break;
+            }
             if (aprime_val == 0.0)
                 return E_DIV_BY_ZERO;
+            if (a_val != a_val || aprime_val != aprime_val)
+                break;
 
             // Perform Newton updates: lam[i] <- lam[i] - a(lam[i])/a'(lam[i])
             // We don't have to scale a and a' by 2^W because that factor cancels.
             error = a_val / aprime_val;
             bound_states[i] -= error;
-            iter++;
             if (CIMAG(bound_states[i]) > bounding_box[3]
                     || CREAL(bound_states[i]) > bounding_box[1]
                     || CREAL(bound_states[i]) < bounding_box[0]
@@ -1109,7 +1111,7 @@ static inline INT nsev_refine_bound_states_newton(
     }
 
     if (warn_flag)
-        WARN("Error for one or more bound states still above tolerance after maximum number of Newton iterations. Try to increase the number of iterations, decrease the tolerance or use manual filtering.");
+        WARN("Newton's method did not meet the stopping criterion for one or more bound states. Try to increase the number of iterations, increase the tolerance or use manual filtering.");
 
     leave_fun:
         return ret_code;
