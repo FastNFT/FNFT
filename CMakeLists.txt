@@ -116,7 +116,13 @@ if (CMAKE_COMPILER_IS_GNUCC) # gcc
   endif()
   if (MACHINE_SPECIFIC_OPTIMIZATION)
     set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=native")
-        message("++ Enabling machine specific optimization in the C compiler")
+    if (MINGW)
+      # Workaround: some tests SEGFAULT on Windows with -march=native because GCC can't
+      # 32-byte-align the Win64 stack for AVX (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=54412).
+      # Remove once a MinGW GCC build includes the fix (merged in mingw-builds, Sep 2026).
+      string(APPEND CMAKE_C_FLAGS " -Wa,-muse-unaligned-vector-move")
+    endif()
+    message("++ Enabling machine specific optimization in the C compiler")
   endif()
 else()
   message(WARNING "++ Compiler is not gcc. Will try to set flags anyway.")
@@ -168,6 +174,12 @@ if (CMAKE_Fortran_COMPILER_ID MATCHES GNU) # gfortran
   endif()
   if (MACHINE_SPECIFIC_OPTIMIZATION)
         set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -march=native")
+        if (MINGW)
+          # Workaround: some tests SEGFAULT on Windows with -march=native because GCC can't
+          # 32-byte-align the Win64 stack for AVX (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=54412).
+          # Remove once a MinGW GCC build includes the fix (merged in mingw-builds, Sep 2026).
+          string(APPEND CMAKE_Fortran_FLAGS " -Wa,-muse-unaligned-vector-move")
+        endif()
         message("++ Enabling machine specific optimization in the Fortran compiler")
   endif()
 endif ()

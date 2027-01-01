@@ -27,6 +27,7 @@
 - An out-of-bounds read in the bundled EISCOR library was fixed.
 - When FFTW was installed, CMake passed it to the linker even if ENABLE_FFTW was OFF.
 - Several bugs in the polynomial multiplication routines for zero or one factor were fixed.
+- Fixed segfaulting tests with MinGW under Windows by additional compiler flags.
 
 ## [0.5.0]
 
