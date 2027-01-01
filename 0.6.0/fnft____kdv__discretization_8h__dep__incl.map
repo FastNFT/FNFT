@@ -1,0 +1,18 @@
+<map id="include/private/fnft__kdv_discretization.h" name="include/private/fnft__kdv_discretization.h">
+<area shape="rect" id="Node000001" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="229,5,379,44"/>
+<area shape="rect" id="Node000002" href="$fnft__kdvp_8h.html" title="Nonlinear Fourier transform for the periodic Korteweg&#45;de Vries equation." alt="" coords="5,99,136,124"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="237,52,104,101,101,96,239,47"/>
+<area shape="rect" id="Node000003" href="$fnft____kdv__finvscatter_8h.html" title="Recovers the signal from a scattering matrix." alt="" coords="159,92,294,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="278,54,245,93,242,90,274,58"/>
+<area shape="rect" id="Node000004" href="$fnft____kdv__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="318,92,445,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="332,53,367,92,361,91,331,58"/>
+<area shape="rect" id="Node000008" href="$fnft____kdv__scatter_8h.html" title="Slow forward scattering." alt="" coords="470,92,597,131"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="369,47,485,91,480,92,369,53"/>
+<area shape="rect" id="Node000005" href="$fnft__kdvv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="392,179,522,203"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="411,139,448,179,443,178,409,144"/>
+<area shape="rect" id="Node000006" href="$fnft____kdvv__inverse__testcases_8h_source.html" title=" " alt="" coords="272,251,458,290"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="434,213,389,253,386,248,429,214"/>
+<area shape="rect" id="Node000007" href="$fnft____kdvv__testcases_8h.html" title="Provides test cases for the tests of fnft_kdvv." alt="" coords="482,251,619,290"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="483,211,531,251,525,250,481,216"/>
+<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="507,141,470,180,467,176,502,143"/>
+</map>

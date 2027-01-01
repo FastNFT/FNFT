@@ -1,0 +1,15 @@
+<map id="include/fnft_manakov_discretization_t.h" name="include/fnft_manakov_discretization_t.h">
+<area shape="rect" id="Node000001" title="Lists discretizations for the Manakov Equation." alt="" coords="5,5,150,44"/>
+<area shape="rect" id="Node000002" href="$fnft__manakovv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Manakov equation." alt="" coords="45,265,206,290"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,60,41,93,32,128,26,157,28,184,41,216,52,231,66,244,98,264,93,266,63,248,48,235,36,219,23,185,21,156,26,127,36,91,55,55"/>
+<area shape="rect" id="Node000004" href="$fnft____manakov__discretization_8h.html" title="Properties of the discretization for the Manakov equation." alt="" coords="50,92,233,131"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="101,54,130,91,125,92,101,59"/>
+<area shape="rect" id="Node000003" href="$fnft____manakovv__testcases_8h.html" title="Provides test cases for the tests of fnft_manakovv." alt="" coords="41,338,210,377"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="127,304,128,339,123,336,124,308"/>
+<area shape="rect" id="Node000005" href="$fnft____manakov__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="51,179,200,217"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="136,144,132,179,127,177,134,149"/>
+<area shape="rect" id="Node000006" href="$fnft____manakov__scatter_8h.html" title="Slow forward scattering." alt="" coords="225,179,370,217"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="190,136,265,177,260,179,189,141"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="127,231,128,266,123,264,124,236"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="240,226,152,267,150,262,244,223"/>
+</map>

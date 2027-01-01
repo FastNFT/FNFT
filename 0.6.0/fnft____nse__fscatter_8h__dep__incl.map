@@ -1,0 +1,13 @@
+<map id="include/private/fnft__nse_fscatter.h" name="include/private/fnft__nse_fscatter.h">
+<area shape="rect" id="Node000001" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="171,5,298,44"/>
+<area shape="rect" id="Node000002" href="$fnft__nsep_8h.html" title="Fast nonlinear Fourier transform for the periodic nonlinear Schroedinger equation." alt="" coords="13,92,144,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,53,103,94,100,89,185,49"/>
+<area shape="rect" id="Node000004" href="$fnft__nsev_8h.html" title="Fast nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="169,92,300,117"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="236,58,237,93,232,90,233,62"/>
+<area shape="rect" id="Node000006" href="$fnft__nsev__inverse_8h.html" title="Fast inverse nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="324,92,505,117"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="292,48,390,91,385,92,291,53"/>
+<area shape="rect" id="Node000003" href="$fnft____nsep__testcases_8h.html" title="Provides test cases for the tests of fnft_nsep." alt="" coords="5,165,144,203"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="79,130,78,165,73,163,75,134"/>
+<area shape="rect" id="Node000005" href="$fnft____nsev__testcases_8h.html" title="Provides test cases for the tests of fnft_nsev." alt="" coords="168,165,306,203"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="237,130,239,165,234,163,234,134"/>
+</map>

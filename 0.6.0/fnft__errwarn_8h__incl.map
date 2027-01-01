@@ -1,0 +1,15 @@
+<map id="include/fnft_errwarn.h" name="include/fnft_errwarn.h">
+<area shape="rect" id="Node000001" title="Controls error messages." alt="" coords="138,5,284,30"/>
+<area shape="rect" id="Node000002" href="$fnft__numtypes_8h.html" title=" " alt="" coords="153,78,268,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="212,28,213,64,208,61,209,33"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="5,151,67,175"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="183,106,80,147,78,142,181,101"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="90,151,147,175"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="198,102,147,143,144,139,193,104"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="170,151,251,175"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="213,101,213,137,208,134,209,105"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="275,151,338,175"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="227,101,282,142,276,141,226,106"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="363,151,426,175"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="242,101,353,144,347,145,241,106"/>
+</map>

@@ -1,0 +1,51 @@
+<map id="include/private/fnft__kdv_scatter.h" name="include/private/fnft__kdv_scatter.h">
+<area shape="rect" id="Node000001" title="Slow forward scattering." alt="" coords="568,5,695,44"/>
+<area shape="rect" id="Node000002" href="$fnft____kdv__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="59,92,228,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="566,38,233,92,231,87,569,34"/>
+<area shape="rect" id="Node000015" href="$fnft____errwarn_8h.html" title=" " alt="" coords="507,237,615,262"/>
+<area shape="poly" id="edge30_Node000001_Node000015" title=" " alt="" coords="658,42,693,71,725,108,737,129,743,149,743,171,734,191,713,212,687,228,659,239,631,246,629,241,658,234,685,223,709,208,729,188,738,169,738,150,732,131,721,111,690,75,658,47"/>
+<area shape="rect" id="Node000016" href="$fnft____misc_8h.html" title="Miscellaneous functions used in the FNFT library." alt="" coords="178,237,272,262"/>
+<area shape="poly" id="edge28_Node000001_Node000016" title=" " alt="" coords="565,44,508,65,438,91,366,125,298,167,267,196,243,226,238,223,263,192,295,163,363,120,436,86,506,60,569,41"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="621,310,685,335"/>
+<area shape="poly" id="edge29_Node000001_Node000017" title=" " alt="" coords="677,42,711,63,739,90,750,109,755,126,758,164,760,177,758,190,743,223,722,254,679,301,676,297,718,250,738,221,753,189,755,177,753,165,749,127,745,111,735,94,707,67,677,47"/>
+<area shape="rect" id="Node000018" href="$fnft____akns__scatter_8h.html" title="Slow forward scattering." alt="" coords="503,92,643,117"/>
+<area shape="poly" id="edge21_Node000001_Node000018" title=" " alt="" coords="619,43,593,81,589,78,615,47"/>
+<area shape="rect" id="Node000019" title=" " alt="" coords="659,165,719,189"/>
+<area shape="poly" id="edge27_Node000001_Node000019" title=" " alt="" coords="640,42,682,150,676,149,637,47"/>
+<area shape="rect" id="Node000003" href="$fnft__kdv__discretization__t_8h.html" title="Lists discretizations for the Korteweg&#45;de Vries equation." alt="" coords="5,165,178,189"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="134,120,111,153,107,151,136,115"/>
+<area shape="rect" id="Node000013" href="$fnft____akns__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="355,165,532,189"/>
+<area shape="poly" id="edge12_Node000002_Node000013" title=" " alt="" coords="193,115,381,159,377,162,194,120"/>
+<area shape="poly" id="edge20_Node000002_Node000016" title=" " alt="" coords="154,114,192,163,219,223,214,223,188,166,154,120"/>
+<area shape="rect" id="Node000004" href="$fnft_8h_source.html" title=" " alt="" coords="282,310,333,335"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="99,187,128,223,168,260,218,288,270,309,265,310,216,293,165,264,124,226,99,192"/>
+<area shape="rect" id="Node000005" href="$fnft__config_8h_source.html" title=" " alt="" coords="261,383,354,407"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="309,333,310,368,305,366,306,337"/>
+<area shape="rect" id="Node000006" href="$fnft__errwarn_8h.html" title="Controls error messages." alt="" coords="412,383,513,407"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="333,333,425,375,420,376,333,338"/>
+<area shape="rect" id="Node000007" href="$fnft__numtypes_8h.html" title=" " alt="" coords="404,455,520,480"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="464,406,464,441,460,438,460,410"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="257,528,318,553"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="436,480,331,524,329,519,431,481"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="342,528,398,553"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="450,480,398,521,396,516,444,481"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="422,528,502,553"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="464,479,464,514,460,511,460,482"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="526,528,590,553"/>
+<area shape="poly" id="edge10_Node000007_Node000011" title=" " alt="" coords="479,478,533,519,528,518,477,483"/>
+<area shape="rect" id="Node000012" title=" " alt="" coords="614,528,678,553"/>
+<area shape="poly" id="edge11_Node000007_Node000012" title=" " alt="" coords="493,478,604,522,599,522,492,483"/>
+<area shape="rect" id="Node000014" href="$fnft____akns__discretization__t_8h.html" title="Lists discretizations of AKNS system." alt="" coords="295,237,482,262"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="436,188,409,227,405,223,433,192"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="463,187,531,229,526,229,463,193"/>
+<area shape="poly" id="edge17_Node000013_Node000016" title=" " alt="" coords="405,192,276,235,274,230,409,188"/>
+<area shape="poly" id="edge14_Node000014_Node000004" title=" " alt="" coords="377,261,334,302,330,298,373,264"/>
+<area shape="poly" id="edge16_Node000015_Node000006" title=" " alt="" coords="555,261,481,371,477,368,551,264"/>
+<area shape="poly" id="edge18_Node000016_Node000004" title=" " alt="" coords="239,260,285,299,280,300,238,265"/>
+<area shape="poly" id="edge19_Node000016_Node000017" title=" " alt="" coords="271,257,284,259,607,312,603,316,283,265,272,262"/>
+<area shape="poly" id="edge22_Node000018_Node000013" title=" " alt="" coords="549,119,479,159,476,155,554,116"/>
+<area shape="poly" id="edge25_Node000018_Node000015" title=" " alt="" coords="573,115,565,223,561,220,570,119"/>
+<area shape="poly" id="edge26_Node000018_Node000016" title=" " alt="" coords="500,118,425,138,345,167,293,197,251,229,247,225,290,193,342,162,424,133,505,116"/>
+<area shape="poly" id="edge24_Node000018_Node000017" title=" " alt="" coords="579,115,630,236,648,296,643,294,625,238,577,120"/>
+<area shape="poly" id="edge23_Node000018_Node000019" title=" " alt="" coords="592,115,660,156,654,157,592,120"/>
+</map>

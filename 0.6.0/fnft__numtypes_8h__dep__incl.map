@@ -1,0 +1,147 @@
+<map id="include/fnft_numtypes.h" name="include/fnft_numtypes.h">
+<area shape="rect" id="Node000001" title=" " alt="" coords="2438,5,2599,30"/>
+<area shape="rect" id="Node000002" href="$fnft__errwarn_8h.html" title="Controls error messages." alt="" coords="2391,78,2537,103"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="2503,41,2474,80,2471,75,2498,44"/>
+<area shape="rect" id="Node000038" href="$fnft__kdvv__inverse_8h.html" title="Fast Inverse Nonlinear Fourier Transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="2774,317,2954,342"/>
+<area shape="poly" id="edge101_Node000001_Node000038" title=" " alt="" coords="2543,38,2854,317,2848,316,2541,43"/>
+<area shape="rect" id="Node000003" href="$fnft_8h_source.html" title=" " alt="" coords="1268,151,1364,175"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="2373,98,1364,161,1363,156,2377,96"/>
+<area shape="rect" id="Node000044" href="$fnft____errwarn_8h.html" title=" " alt="" coords="2400,223,2528,262"/>
+<area shape="poly" id="edge85_Node000002_Node000044" title=" " alt="" coords="2466,116,2466,225,2462,222,2462,120"/>
+<area shape="rect" id="Node000004" href="$fnft__kdv__discretization__t_8h.html" title="Lists discretizations for the Korteweg&#45;de Vries equation." alt="" coords="626,317,843,342"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1292,184,1190,264,817,319,816,314,1188,260,1287,186"/>
+<area shape="rect" id="Node000013" href="$fnft__manakov__discretization__t_8h.html" title="Lists discretizations for the Manakov Equation." alt="" coords="2062,223,2207,262"/>
+<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="1379,164,1667,182,1855,198,2044,221,2065,226,2059,226,2043,226,1854,204,1667,187,1379,170"/>
+<area shape="rect" id="Node000019" href="$fnft__nse__discretization__t_8h.html" title="Lists discretizations for the nonlinear Schroedinger equation." alt="" coords="281,317,500,342"/>
+<area shape="poly" id="edge21_Node000003_Node000019" title=" " alt="" coords="1250,171,1070,193,846,226,613,275,435,319,433,314,612,269,845,221,1069,188,1256,169"/>
+<area shape="rect" id="Node000029" href="$fnft__version_8h.html" title="Provides a function to query the version of the FNFT library." alt="" coords="2231,230,2377,255"/>
+<area shape="poly" id="edge35_Node000003_Node000029" title=" " alt="" coords="1379,163,1529,167,1737,177,1976,194,2219,221,2258,230,2252,230,2218,226,1976,199,1737,182,1529,172,1380,168"/>
+<area shape="rect" id="Node000030" href="$fnft____akns__discretization__t_8h.html" title="Lists discretizations of AKNS system." alt="" coords="857,223,1025,262"/>
+<area shape="poly" id="edge36_Node000003_Node000030" title=" " alt="" coords="1250,178,1027,226,1025,221,1255,176"/>
+<area shape="rect" id="Node000034" href="$fnft____fft__wrapper__plan__t_8h.html" title=" " alt="" coords="1658,223,1809,262"/>
+<area shape="poly" id="edge46_Node000003_Node000034" title=" " alt="" coords="1379,173,1639,221,1660,227,1655,227,1638,226,1379,178"/>
+<area shape="rect" id="Node000037" href="$fnft____misc_8h.html" title="Miscellaneous functions used in the FNFT library." alt="" coords="1252,223,1380,262"/>
+<area shape="poly" id="edge52_Node000003_Node000037" title=" " alt="" coords="1317,189,1318,224,1314,221,1314,193"/>
+<area shape="rect" id="Node000039" href="$fnft____poly__chirpz_8h.html" title="Fast evaluation of polynomials using the Chirp Z&#45;transform." alt="" coords="1556,397,1684,435"/>
+<area shape="poly" id="edge70_Node000003_Node000039" title=" " alt="" coords="1344,183,1394,221,1601,397,1596,396,1390,225,1343,188"/>
+<area shape="rect" id="Node000040" href="$fnft____poly__eval_8h.html" title="Evaluation of polynomials and their derivatives using Horner&#39;s method." alt="" coords="1050,223,1177,262"/>
+<area shape="poly" id="edge75_Node000003_Node000040" title=" " alt="" coords="1269,182,1163,225,1161,220,1274,180"/>
+<area shape="rect" id="Node000041" href="$fnft____poly__roots__fasteigen_8h.html" title="Fast root finding of polynomials." alt="" coords="1707,397,1874,435"/>
+<area shape="poly" id="edge76_Node000003_Node000041" title=" " alt="" coords="1379,164,1533,175,1627,185,1724,199,1816,218,1898,242,1962,272,1986,289,2002,309,2010,329,2007,347,1996,362,1978,375,1930,394,1875,407,1874,402,1928,389,1976,370,1992,358,2002,345,2005,329,1998,311,1982,293,1959,276,1896,247,1815,223,1723,204,1627,190,1533,180,1380,169"/>
+<area shape="rect" id="Node000042" href="$fnft____poly__roots__fftgridsearch_8h.html" title="Approximation of polynomial roots on the unit circle using gridding." alt="" coords="22,310,207,349"/>
+<area shape="poly" id="edge81_Node000003_Node000042" title=" " alt="" coords="1250,169,990,189,822,205,652,226,403,269,197,312,195,307,402,264,651,221,821,200,990,184,1255,167"/>
+<area shape="rect" id="Node000043" href="$fnft____poly__specfact_8h.html" title="Spectral factorization of polynomials." alt="" coords="7,223,134,262"/>
+<area shape="poly" id="edge83_Node000003_Node000043" title=" " alt="" coords="1252,171,135,240,134,235,1253,166"/>
+<area shape="rect" id="Node000005" href="$fnft____kdv__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="825,397,975,435"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="771,346,866,396,861,396,770,352"/>
+<area shape="rect" id="Node000006" href="$fnft__kdvp_8h.html" title="Nonlinear Fourier transform for the periodic Korteweg&#45;de Vries equation." alt="" coords="996,490,1126,515"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="949,440,1042,490,1036,490,948,445"/>
+<area shape="rect" id="Node000007" href="$fnft____kdv__finvscatter_8h.html" title="Recovers the signal from a scattering matrix." alt="" coords="838,483,972,522"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="904,449,906,484,902,481,900,453"/>
+<area shape="rect" id="Node000008" href="$fnft____kdv__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="1151,483,1278,522"/>
+<area shape="poly" id="edge7_Node000005_Node000008" title=" " alt="" coords="985,437,1153,484,1148,484,984,443"/>
+<area shape="rect" id="Node000012" href="$fnft____kdv__scatter_8h.html" title="Slow forward scattering." alt="" coords="1354,483,1481,522"/>
+<area shape="poly" id="edge11_Node000005_Node000012" title=" " alt="" coords="990,433,1356,491,1350,492,990,439"/>
+<area shape="rect" id="Node000009" href="$fnft__kdvv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="1758,577,1887,602"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="1293,513,1342,519,1760,579,1755,579,1341,525,1293,518"/>
+<area shape="rect" id="Node000010" href="$fnft____kdvv__inverse__testcases_8h_source.html" title=" " alt="" coords="2323,657,2509,695"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="1902,602,1927,606,2325,663,2320,663,1926,611,1902,607"/>
+<area shape="rect" id="Node000011" href="$fnft____kdvv__testcases_8h.html" title="Provides test cases for the tests of fnft_kdvv." alt="" coords="1754,657,1891,695"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="1824,615,1824,658,1821,655,1821,619"/>
+<area shape="poly" id="edge12_Node000012_Node000009" title=" " alt="" coords="1496,518,1769,576,1764,576,1496,523"/>
+<area shape="rect" id="Node000014" href="$fnft__manakovv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Manakov equation." alt="" coords="1942,490,2103,515"/>
+<area shape="poly" id="edge14_Node000013_Node000014" title=" " alt="" coords="2203,266,2233,285,2258,308,2282,341,2297,372,2299,388,2298,404,2293,420,2282,437,2254,457,2209,473,2104,494,2103,489,2208,467,2251,452,2278,433,2288,418,2293,403,2294,388,2292,373,2277,343,2254,312,2230,289,2202,272"/>
+<area shape="rect" id="Node000016" href="$fnft____manakov__discretization_8h.html" title="Properties of the discretization for the Manakov equation." alt="" coords="2062,310,2244,349"/>
+<area shape="poly" id="edge16_Node000013_Node000016" title=" " alt="" coords="2143,275,2151,311,2147,308,2140,280"/>
+<area shape="rect" id="Node000015" href="$fnft____manakovv__testcases_8h.html" title="Provides test cases for the tests of fnft_manakovv." alt="" coords="1938,570,2107,609"/>
+<area shape="poly" id="edge15_Node000014_Node000015" title=" " alt="" coords="2024,528,2024,572,2021,568,2021,532"/>
+<area shape="rect" id="Node000017" href="$fnft____manakov__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="1948,397,2097,435"/>
+<area shape="poly" id="edge17_Node000016_Node000017" title=" " alt="" coords="2114,357,2052,399,2050,394,2109,359"/>
+<area shape="rect" id="Node000018" href="$fnft____manakov__scatter_8h.html" title="Slow forward scattering." alt="" coords="2122,397,2267,435"/>
+<area shape="poly" id="edge19_Node000016_Node000018" title=" " alt="" coords="2170,360,2188,397,2183,395,2168,365"/>
+<area shape="poly" id="edge18_Node000017_Node000014" title=" " alt="" coords="2024,449,2025,491,2021,488,2021,453"/>
+<area shape="poly" id="edge20_Node000018_Node000014" title=" " alt="" coords="2145,442,2047,492,2046,487,2140,443"/>
+<area shape="rect" id="Node000020" href="$fnft____nse__discretization_8h.html" title="Properties of the discretizations for the nonlinear Schroedinger equation." alt="" coords="638,397,789,435"/>
+<area shape="poly" id="edge22_Node000019_Node000020" title=" " alt="" coords="450,343,644,395,639,397,450,349"/>
+<area shape="rect" id="Node000021" href="$fnft____nse__finvscatter_8h.html" title="Recovers the signal from a scattering matrix." alt="" coords="274,483,409,522"/>
+<area shape="poly" id="edge23_Node000020_Node000021" title=" " alt="" coords="620,439,410,489,408,483,624,437"/>
+<area shape="rect" id="Node000023" href="$fnft____nse__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="687,483,814,522"/>
+<area shape="poly" id="edge25_Node000020_Node000023" title=" " alt="" coords="729,447,745,484,740,482,726,452"/>
+<area shape="rect" id="Node000028" href="$fnft____nse__scatter_8h.html" title="Slow forward scattering." alt="" coords="535,483,662,522"/>
+<area shape="poly" id="edge31_Node000020_Node000028" title=" " alt="" coords="678,444,625,485,623,480,673,446"/>
+<area shape="rect" id="Node000022" href="$fnft__nsev__inverse_8h.html" title="Fast inverse nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="494,577,674,602"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="410,525,553,576,548,577,409,530"/>
+<area shape="poly" id="edge30_Node000023_Node000022" title=" " alt="" coords="702,529,608,579,606,574,697,530"/>
+<area shape="rect" id="Node000024" href="$fnft__nsep_8h.html" title="Fast nonlinear Fourier transform for the periodic nonlinear Schroedinger equation." alt="" coords="698,577,830,602"/>
+<area shape="poly" id="edge26_Node000023_Node000024" title=" " alt="" coords="758,536,764,578,760,575,754,540"/>
+<area shape="rect" id="Node000026" href="$fnft__nsev_8h.html" title="Fast nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="1403,577,1533,602"/>
+<area shape="poly" id="edge28_Node000023_Node000026" title=" " alt="" coords="830,520,995,543,1155,561,1405,584,1400,584,1154,567,994,549,830,525"/>
+<area shape="rect" id="Node000025" href="$fnft____nsep__testcases_8h.html" title="Provides test cases for the tests of fnft_nsep." alt="" coords="695,657,833,695"/>
+<area shape="poly" id="edge27_Node000024_Node000025" title=" " alt="" coords="766,615,766,658,762,655,762,619"/>
+<area shape="rect" id="Node000027" href="$fnft____nsev__testcases_8h.html" title="Provides test cases for the tests of fnft_nsev." alt="" coords="1399,657,1537,695"/>
+<area shape="poly" id="edge29_Node000026_Node000027" title=" " alt="" coords="1470,615,1470,658,1466,655,1466,619"/>
+<area shape="poly" id="edge34_Node000028_Node000022" title=" " alt="" coords="595,536,588,578,584,575,591,539"/>
+<area shape="poly" id="edge32_Node000028_Node000024" title=" " alt="" coords="649,527,744,577,738,576,648,532"/>
+<area shape="poly" id="edge33_Node000028_Node000026" title=" " alt="" coords="677,520,889,547,1093,566,1405,586,1399,586,1093,571,888,552,677,525"/>
+<area shape="rect" id="Node000031" href="$fnft____akns__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="969,310,1127,349"/>
+<area shape="poly" id="edge37_Node000030_Node000031" title=" " alt="" coords="977,269,1027,310,1022,309,976,275"/>
+<area shape="poly" id="edge44_Node000031_Node000005" title=" " alt="" coords="1004,356,934,399,931,394,999,358"/>
+<area shape="poly" id="edge45_Node000031_Node000020" title=" " alt="" coords="956,354,788,399,786,394,961,352"/>
+<area shape="rect" id="Node000032" href="$fnft____akns__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="1151,397,1278,435"/>
+<area shape="poly" id="edge38_Node000031_Node000032" title=" " alt="" coords="1099,354,1180,396,1175,396,1098,359"/>
+<area shape="rect" id="Node000033" href="$fnft____akns__scatter_8h.html" title="Slow forward scattering." alt="" coords="999,397,1126,435"/>
+<area shape="poly" id="edge41_Node000031_Node000033" title=" " alt="" coords="1055,362,1062,397,1057,395,1052,367"/>
+<area shape="poly" id="edge39_Node000032_Node000008" title=" " alt="" coords="1216,449,1217,484,1212,481,1213,453"/>
+<area shape="poly" id="edge40_Node000032_Node000023" title=" " alt="" coords="1133,436,980,462,827,486,815,488,814,483,826,481,979,457,1138,435"/>
+<area shape="poly" id="edge42_Node000033_Node000012" title=" " alt="" coords="1142,433,1356,486,1351,486,1141,439"/>
+<area shape="poly" id="edge43_Node000033_Node000028" title=" " alt="" coords="981,436,828,462,675,486,663,488,662,483,674,481,827,457,986,435"/>
+<area shape="rect" id="Node000035" href="$fnft____fft__wrapper_8h.html" title="Wraps underlying FFT library." alt="" coords="1860,310,1988,349"/>
+<area shape="poly" id="edge47_Node000034_Node000035" title=" " alt="" coords="1790,266,1884,310,1879,309,1789,271"/>
+<area shape="rect" id="Node000036" href="$fnft____poly__fmult_8h.html" title="Fast multiplication of n polynomials." alt="" coords="1658,310,1785,349"/>
+<area shape="poly" id="edge49_Node000034_Node000036" title=" " alt="" coords="1730,276,1726,311,1722,308,1727,280"/>
+<area shape="poly" id="edge48_Node000035_Node000022" title=" " alt="" coords="1843,343,1659,375,1581,389,1545,399,1532,413,1526,428,1522,461,1518,494,1510,510,1495,524,1474,534,1442,541,1349,553,1230,560,1096,564,840,568,687,573,644,579,643,574,686,567,840,563,1096,559,1229,555,1349,547,1441,536,1472,529,1492,520,1505,507,1513,492,1517,460,1521,427,1528,410,1542,394,1580,384,1658,369,1848,342"/>
+<area shape="poly" id="edge51_Node000036_Node000017" title=" " alt="" coords="1800,350,1958,396,1953,396,1800,355"/>
+<area shape="poly" id="edge50_Node000036_Node000032" title=" " alt="" coords="1640,344,1279,407,1278,401,1645,343"/>
+<area shape="poly" id="edge63_Node000037_Node000005" title=" " alt="" coords="1235,262,1234,265,1191,271,1153,272,1087,270,1057,272,1027,278,994,291,959,312,940,331,925,353,906,398,903,394,920,351,935,327,956,308,992,286,1025,273,1056,267,1087,265,1153,267,1190,265,1233,259,1240,261"/>
+<area shape="poly" id="edge53_Node000037_Node000009" title=" " alt="" coords="1341,271,1376,309,1415,347,1465,386,1519,424,1629,490,1727,541,1799,577,1793,576,1724,546,1626,495,1516,428,1462,391,1411,351,1372,313,1340,276"/>
+<area shape="poly" id="edge64_Node000037_Node000012" title=" " alt="" coords="1326,275,1350,348,1382,423,1410,484,1405,482,1377,425,1345,350,1323,279"/>
+<area shape="poly" id="edge56_Node000037_Node000014" title=" " alt="" coords="1354,268,1422,310,1462,330,1503,346,1560,361,1609,367,1695,366,1737,364,1782,367,1831,376,1886,394,1914,411,1938,433,2010,491,2005,489,1934,437,1910,416,1884,399,1829,381,1781,372,1737,370,1695,371,1609,372,1559,366,1502,351,1460,335,1419,314,1353,273"/>
+<area shape="poly" id="edge65_Node000037_Node000016" title=" " alt="" coords="1395,248,2000,307,2064,317,2059,317,2000,313,1395,254"/>
+<area shape="poly" id="edge66_Node000037_Node000017" title=" " alt="" coords="1381,265,1504,306,1646,346,1725,363,1787,373,1930,394,1950,400,1945,400,1929,399,1786,378,1724,368,1645,351,1502,311,1381,270"/>
+<area shape="poly" id="edge67_Node000037_Node000018" title=" " alt="" coords="1395,247,1614,270,1722,287,1798,308,1814,317,1825,327,1834,337,1849,346,1919,371,1976,379,2035,384,2110,394,2124,399,2119,399,2109,399,2034,389,1975,385,1917,376,1847,351,1831,341,1821,331,1811,321,1796,312,1720,292,1613,275,1395,253"/>
+<area shape="poly" id="edge68_Node000037_Node000020" title=" " alt="" coords="1234,262,1232,265,1144,276,1074,280,1005,288,921,312,889,330,857,351,757,399,755,394,855,346,886,325,919,308,1004,283,1073,275,1143,271,1231,259,1239,260"/>
+<area shape="poly" id="edge59_Node000037_Node000022" title=" " alt="" coords="1234,257,1189,265,1013,266,718,265,565,268,429,276,326,290,291,300,271,312,249,337,234,362,224,388,221,414,223,440,230,466,244,493,263,520,277,532,299,543,357,560,425,572,496,582,491,582,425,577,356,565,297,548,274,537,259,524,239,496,225,468,217,441,215,414,219,387,229,360,245,334,267,308,289,295,325,285,429,271,565,263,718,260,1013,261,1189,259,1239,256"/>
+<area shape="poly" id="edge57_Node000037_Node000024" title=" " alt="" coords="1235,257,1189,265,883,276,694,289,626,299,588,312,537,359,518,384,505,410,498,437,499,464,507,492,524,520,546,529,596,543,718,576,713,576,595,548,545,534,521,524,502,494,494,465,493,436,500,408,514,381,533,355,585,308,624,294,694,284,883,271,1189,259,1240,255"/>
+<area shape="poly" id="edge58_Node000037_Node000026" title=" " alt="" coords="1311,276,1306,329,1306,392,1316,459,1327,491,1343,520,1360,539,1379,554,1425,577,1420,576,1377,558,1356,543,1339,524,1323,493,1311,461,1300,393,1301,329,1308,280"/>
+<area shape="poly" id="edge69_Node000037_Node000028" title=" " alt="" coords="1235,257,1189,265,895,274,715,287,650,298,629,305,616,312,602,331,593,352,586,400,589,446,596,484,591,482,583,447,580,399,588,350,598,328,613,308,627,300,649,293,714,282,895,269,1189,259,1240,255"/>
+<area shape="poly" id="edge60_Node000037_Node000031" title=" " alt="" coords="1239,268,1108,312,1106,307,1244,266"/>
+<area shape="poly" id="edge61_Node000037_Node000032" title=" " alt="" coords="1281,271,1249,311,1230,356,1219,398,1215,394,1224,354,1244,309,1277,274"/>
+<area shape="poly" id="edge62_Node000037_Node000033" title=" " alt="" coords="1278,270,1091,398,1089,394,1273,272"/>
+<area shape="poly" id="edge54_Node000037_Node000038" title=" " alt="" coords="1394,246,1645,259,2776,322,2771,324,1645,265,1395,251"/>
+<area shape="poly" id="edge55_Node000038_Node000010" title=" " alt="" coords="2857,355,2843,394,2822,438,2793,483,2758,524,2694,572,2623,610,2553,638,2491,659,2490,653,2551,633,2621,605,2691,567,2754,520,2789,480,2817,435,2838,392,2853,358"/>
+<area shape="poly" id="edge71_Node000039_Node000009" title=" " alt="" coords="1699,438,1755,459,1777,470,1792,482,1808,505,1818,531,1824,578,1820,575,1813,533,1803,507,1789,485,1774,475,1753,464,1698,443"/>
+<area shape="poly" id="edge72_Node000039_Node000014" title=" " alt="" coords="1699,433,1965,490,1960,490,1699,439"/>
+<area shape="poly" id="edge74_Node000039_Node000022" title=" " alt="" coords="1607,448,1579,491,1560,509,1538,524,1515,532,1481,539,1382,549,1116,561,847,567,687,573,644,579,643,574,686,567,847,561,1116,556,1382,544,1480,534,1514,527,1536,520,1557,505,1575,487,1602,450"/>
+<area shape="poly" id="edge73_Node000039_Node000026" title=" " alt="" coords="1618,449,1609,488,1590,524,1571,542,1549,558,1505,579,1504,574,1547,553,1568,538,1586,520,1604,486,1614,453"/>
+<area shape="poly" id="edge77_Node000041_Node000009" title=" " alt="" coords="1821,445,1834,463,1844,483,1848,509,1845,536,1830,579,1826,575,1840,534,1842,509,1839,484,1830,466,1819,449"/>
+<area shape="poly" id="edge78_Node000041_Node000014" title=" " alt="" coords="1857,439,1993,490,1988,489,1856,444"/>
+<area shape="poly" id="edge79_Node000041_Node000024" title=" " alt="" coords="1753,443,1678,488,1634,509,1589,525,1522,539,1433,551,1219,570,1000,582,830,589,829,583,999,577,1219,565,1433,546,1521,534,1587,519,1632,504,1676,484,1748,445"/>
+<area shape="poly" id="edge80_Node000041_Node000026" title=" " alt="" coords="1771,446,1735,488,1691,524,1652,544,1611,560,1534,580,1533,575,1610,555,1650,539,1688,520,1732,484,1766,449"/>
+<area shape="poly" id="edge82_Node000042_Node000024" title=" " alt="" coords="170,353,288,409,423,481,451,502,480,520,535,540,581,550,628,556,687,567,717,576,711,576,686,573,627,561,580,555,534,545,477,524,448,506,420,486,286,414,170,358"/>
+<area shape="poly" id="edge84_Node000043_Node000022" title=" " alt="" coords="35,276,23,292,13,311,8,329,13,348,32,384,51,413,71,436,94,455,147,486,218,520,288,546,360,564,431,576,496,584,491,585,430,581,359,569,286,551,216,524,145,491,91,459,68,440,47,416,27,387,8,350,3,330,8,309,19,289,37,271"/>
+<area shape="poly" id="edge86_Node000044_Node000009" title=" " alt="" coords="2543,252,2641,274,2681,290,2707,308,2727,336,2741,364,2750,391,2753,418,2751,445,2743,472,2728,498,2707,524,2689,535,2659,544,2571,557,2456,565,2326,569,2076,570,1927,573,1883,579,1883,574,1926,567,2076,564,2326,563,2455,560,2570,552,2658,539,2687,530,2703,520,2724,495,2738,469,2746,444,2748,418,2745,392,2736,366,2722,339,2703,312,2679,294,2639,279,2543,258"/>
+<area shape="poly" id="edge96_Node000044_Node000012" title=" " alt="" coords="2465,276,2462,316,2452,360,2433,402,2420,421,2402,438,2360,448,2272,459,2007,477,1481,502,1481,496,2007,472,2272,453,2359,443,2400,433,2416,418,2429,400,2447,358,2457,315,2462,280"/>
+<area shape="poly" id="edge88_Node000044_Node000014" title=" " alt="" coords="2490,272,2502,291,2510,311,2511,331,2505,350,2479,376,2438,399,2387,421,2328,440,2204,471,2095,492,2094,487,2203,466,2327,435,2385,416,2436,395,2475,372,2500,347,2506,330,2504,312,2497,293,2488,277"/>
+<area shape="poly" id="edge97_Node000044_Node000016" title=" " alt="" coords="2388,265,2223,312,2221,307,2383,266"/>
+<area shape="poly" id="edge98_Node000044_Node000017" title=" " alt="" coords="2392,267,2345,289,2301,312,2280,332,2257,351,2189,376,2098,400,2097,395,2187,371,2255,346,2276,328,2298,308,2343,284,2387,269"/>
+<area shape="poly" id="edge99_Node000044_Node000018" title=" " alt="" coords="2425,270,2301,351,2225,399,2223,394,2298,346,2420,272"/>
+<area shape="poly" id="edge91_Node000044_Node000022" title=" " alt="" coords="2499,271,2515,289,2526,308,2531,329,2526,350,2491,407,2451,447,2408,475,2360,492,2307,502,2249,509,2116,525,1901,554,1717,566,1555,568,1403,563,1251,556,1088,552,904,556,687,573,642,579,641,574,686,567,904,551,1088,547,1251,550,1403,557,1555,562,1717,561,1900,548,2116,519,2249,504,2306,497,2359,487,2406,470,2448,443,2487,404,2521,348,2526,329,2521,310,2510,292,2497,276"/>
+<area shape="poly" id="edge89_Node000044_Node000024" title=" " alt="" coords="2542,260,2578,280,2606,308,2637,366,2646,394,2650,420,2649,447,2641,472,2627,498,2605,524,2370,537,1837,556,830,589,830,583,1837,550,2369,531,2603,520,2622,495,2636,470,2643,446,2645,421,2641,395,2632,368,2602,312,2575,284,2542,266"/>
+<area shape="poly" id="edge90_Node000044_Node000026" title=" " alt="" coords="2543,247,2574,255,2605,267,2634,285,2657,308,2689,365,2698,392,2702,419,2700,446,2692,472,2678,498,2656,524,2640,531,2608,537,2505,547,2206,561,1747,573,1533,586,1533,581,1746,567,2206,556,2505,542,2607,532,2638,526,2653,520,2673,495,2687,470,2695,445,2697,419,2693,393,2684,367,2652,312,2630,289,2603,272,2573,260,2542,253"/>
+<area shape="poly" id="edge100_Node000044_Node000028" title=" " alt="" coords="2448,273,2420,316,2382,361,2336,404,2309,423,2281,438,2237,450,2172,460,1985,473,1747,479,1482,480,977,479,788,480,675,486,663,488,662,483,674,481,788,475,977,473,1482,475,1747,473,1985,467,2171,455,2236,445,2279,433,2306,418,2332,400,2379,357,2416,312,2443,276"/>
+<area shape="poly" id="edge92_Node000044_Node000031" title=" " alt="" coords="2382,262,1808,295,1128,327,1127,322,1808,289,2387,261"/>
+<area shape="poly" id="edge93_Node000044_Node000032" title=" " alt="" coords="2382,263,2273,279,2177,286,2014,288,1851,291,1756,298,1646,313,1566,330,1487,351,1279,402,1278,396,1486,346,1565,324,1645,307,1756,293,1851,286,2014,283,2177,280,2272,274,2387,262"/>
+<area shape="poly" id="edge94_Node000044_Node000033" title=" " alt="" coords="2382,263,2249,281,2133,288,1934,288,1737,288,1622,296,1487,313,1386,331,1286,354,1123,399,1122,393,1285,349,1385,326,1486,307,1621,291,1737,283,1934,283,2133,283,2248,275,2387,262"/>
+<area shape="poly" id="edge95_Node000044_Node000035" title=" " alt="" coords="2382,263,2217,292,2051,313,1988,322,1987,316,2050,307,2217,286,2387,262"/>
+<area shape="poly" id="edge87_Node000044_Node000038" title=" " alt="" coords="2543,258,2811,316,2806,316,2543,263"/>
+</map>

@@ -1,0 +1,31 @@
+<map id="include/private/fnft__manakov_discretization.h" name="include/private/fnft__manakov_discretization.h">
+<area shape="rect" id="Node000001" title="Properties of the discretization for the Manakov equation." alt="" coords="245,5,427,44"/>
+<area shape="rect" id="Node000002" href="$fnft__manakov__discretization__t_8h.html" title="Lists discretizations for the Manakov Equation." alt="" coords="234,92,438,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="337,42,339,77,333,75,335,47"/>
+<area shape="rect" id="Node000012" href="$fnft____errwarn_8h.html" title=" " alt="" coords="147,165,256,189"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="283,46,252,66,223,94,210,121,205,150,200,148,205,119,219,90,249,62,287,43"/>
+<area shape="rect" id="Node000013" href="$fnft____misc_8h.html" title="Miscellaneous functions used in the FNFT library." alt="" coords="463,92,556,117"/>
+<area shape="poly" id="edge13_Node000001_Node000013" title=" " alt="" coords="378,42,472,85,467,86,378,47"/>
+<area shape="rect" id="Node000003" href="$fnft_8h_source.html" title=" " alt="" coords="311,165,361,189"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="337,115,338,150,334,148,335,120"/>
+<area shape="rect" id="Node000004" href="$fnft__config_8h_source.html" title=" " alt="" coords="289,237,383,262"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="337,188,338,223,334,221,335,192"/>
+<area shape="rect" id="Node000005" href="$fnft__errwarn_8h.html" title="Controls error messages." alt="" coords="160,237,261,262"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="313,191,246,232,243,227,318,188"/>
+<area shape="rect" id="Node000006" href="$fnft__numtypes_8h.html" title=" " alt="" coords="153,310,268,335"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="212,260,213,296,208,293,209,265"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="5,383,67,407"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="183,338,80,379,78,374,181,333"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="90,383,147,407"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="198,334,147,375,144,371,193,336"/>
+<area shape="rect" id="Node000009" title=" " alt="" coords="170,383,251,407"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="213,333,213,369,208,366,209,337"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="275,383,338,407"/>
+<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="227,333,282,374,276,373,226,338"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="363,383,426,407"/>
+<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="242,333,353,376,347,377,241,338"/>
+<area shape="poly" id="edge12_Node000012_Node000005" title=" " alt="" coords="204,187,210,222,205,221,202,192"/>
+<area shape="poly" id="edge14_Node000013_Node000003" title=" " alt="" coords="478,119,377,162,375,157,483,116"/>
+<area shape="rect" id="Node000014" title=" " alt="" coords="477,165,542,189"/>
+<area shape="poly" id="edge15_Node000013_Node000014" title=" " alt="" coords="511,115,512,150,507,148,508,119"/>
+</map>

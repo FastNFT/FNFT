@@ -1,0 +1,23 @@
+<map id="include/private/fnft__akns_scatter.h" name="include/private/fnft__akns_scatter.h">
+<area shape="rect" id="Node000001" title="Slow forward scattering." alt="" coords="379,5,506,44"/>
+<area shape="rect" id="Node000002" href="$fnft____kdv__scatter_8h.html" title="Slow forward scattering." alt="" coords="303,92,430,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="418,54,385,93,382,89,413,57"/>
+<area shape="rect" id="Node000006" href="$fnft____nse__scatter_8h.html" title="Slow forward scattering." alt="" coords="459,92,586,131"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="471,53,507,92,502,91,470,58"/>
+<area shape="rect" id="Node000003" href="$fnft__kdvv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="219,179,348,203"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,140,298,180,295,176,333,143"/>
+<area shape="rect" id="Node000004" href="$fnft____kdvv__inverse__testcases_8h_source.html" title=" " alt="" coords="5,251,192,290"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="245,209,144,253,142,248,240,210"/>
+<area shape="rect" id="Node000005" href="$fnft____kdvv__testcases_8h.html" title="Provides test cases for the tests of fnft_kdvv." alt="" coords="215,251,352,290"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="286,217,286,252,282,249,282,221"/>
+<area shape="rect" id="Node000007" href="$fnft__nsep_8h.html" title="Fast nonlinear Fourier transform for the periodic nonlinear Schroedinger equation." alt="" coords="380,179,511,203"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="496,141,458,180,455,176,491,143"/>
+<area shape="rect" id="Node000009" href="$fnft__nsev_8h.html" title="Fast nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="535,179,665,203"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="553,139,591,179,586,178,551,144"/>
+<area shape="rect" id="Node000011" href="$fnft__nsev__inverse_8h.html" title="Fast inverse nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="690,179,870,203"/>
+<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="599,133,744,178,738,178,599,138"/>
+<area shape="rect" id="Node000008" href="$fnft____nsep__testcases_8h.html" title="Provides test cases for the tests of fnft_nsep." alt="" coords="376,251,514,290"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="447,217,447,252,443,249,443,221"/>
+<area shape="rect" id="Node000010" href="$fnft____nsev__testcases_8h.html" title="Provides test cases for the tests of fnft_nsev." alt="" coords="539,251,677,290"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="604,217,608,252,604,249,601,221"/>
+</map>

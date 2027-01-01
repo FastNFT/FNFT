@@ -1,0 +1,31 @@
+<map id="include/private/fnft__poly_fmult.h" name="include/private/fnft__poly_fmult.h">
+<area shape="rect" id="Node000001" title="Fast multiplication of n polynomials." alt="" coords="618,5,745,44"/>
+<area shape="rect" id="Node000002" href="$fnft____akns__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="536,92,664,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="655,54,619,94,616,89,650,57"/>
+<area shape="rect" id="Node000013" href="$fnft____manakov__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="690,92,840,131"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="711,53,749,92,744,91,710,58"/>
+<area shape="rect" id="Node000003" href="$fnft____kdv__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="303,179,430,217"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="532,138,419,181,417,176,536,135"/>
+<area shape="rect" id="Node000007" href="$fnft____nse__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="536,179,664,217"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="601,145,602,180,598,177,598,149"/>
+<area shape="rect" id="Node000004" href="$fnft__kdvv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="219,272,348,297"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="340,227,297,274,294,270,335,230"/>
+<area shape="rect" id="Node000005" href="$fnft____kdvv__inverse__testcases_8h_source.html" title=" " alt="" coords="5,352,192,391"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="247,304,141,354,139,349,242,304"/>
+<area shape="rect" id="Node000006" href="$fnft____kdvv__testcases_8h.html" title="Provides test cases for the tests of fnft_kdvv." alt="" coords="215,352,352,391"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="286,310,286,353,282,350,282,314"/>
+<area shape="rect" id="Node000008" href="$fnft__nsep_8h.html" title="Fast nonlinear Fourier transform for the periodic nonlinear Schroedinger equation." alt="" coords="380,272,511,297"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="555,224,468,274,465,269,550,226"/>
+<area shape="rect" id="Node000010" href="$fnft__nsev_8h.html" title="Fast nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="535,272,665,297"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="602,231,602,273,598,270,598,235"/>
+<area shape="rect" id="Node000012" href="$fnft__nsev__inverse_8h.html" title="Fast inverse nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="690,272,870,297"/>
+<area shape="poly" id="edge11_Node000007_Node000012" title=" " alt="" coords="654,222,758,272,752,272,653,227"/>
+<area shape="rect" id="Node000009" href="$fnft____nsep__testcases_8h.html" title="Provides test cases for the tests of fnft_nsep." alt="" coords="376,352,514,391"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="447,310,447,353,443,350,443,314"/>
+<area shape="rect" id="Node000011" href="$fnft____nsev__testcases_8h.html" title="Provides test cases for the tests of fnft_nsev." alt="" coords="539,352,677,391"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="604,310,608,353,604,350,601,314"/>
+<area shape="rect" id="Node000014" href="$fnft__manakovv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Manakov equation." alt="" coords="792,186,954,210"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="801,138,861,185,856,185,800,143"/>
+<area shape="rect" id="Node000015" href="$fnft____manakovv__testcases_8h.html" title="Provides test cases for the tests of fnft_manakovv." alt="" coords="894,265,1063,304"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="900,218,958,265,953,264,899,223"/>
+</map>

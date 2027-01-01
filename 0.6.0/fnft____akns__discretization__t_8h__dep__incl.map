@@ -1,0 +1,52 @@
+<map id="include/private/fnft__akns_discretization_t.h" name="include/private/fnft__akns_discretization_t.h">
+<area shape="rect" id="Node000001" title="Lists discretizations of AKNS system." alt="" coords="513,5,681,44"/>
+<area shape="rect" id="Node000002" href="$fnft____akns__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="518,92,676,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="599,58,600,93,595,90,596,62"/>
+<area shape="rect" id="Node000003" href="$fnft____akns__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="610,179,737,217"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="625,140,659,178,654,178,624,145"/>
+<area shape="rect" id="Node000014" href="$fnft____akns__scatter_8h.html" title="Slow forward scattering." alt="" coords="458,179,585,217"/>
+<area shape="poly" id="edge13_Node000002_Node000014" title=" " alt="" coords="572,141,540,180,536,176,568,144"/>
+<area shape="rect" id="Node000017" href="$fnft____kdv__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="283,179,434,217"/>
+<area shape="poly" id="edge20_Node000002_Node000017" title=" " alt="" coords="527,138,412,181,410,176,532,135"/>
+<area shape="rect" id="Node000020" href="$fnft____nse__discretization_8h.html" title="Properties of the discretizations for the nonlinear Schroedinger equation." alt="" coords="762,179,913,217"/>
+<area shape="poly" id="edge25_Node000002_Node000020" title=" " alt="" coords="665,134,787,178,781,178,664,139"/>
+<area shape="rect" id="Node000004" href="$fnft____kdv__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="470,265,597,304"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="632,224,565,267,563,262,627,227"/>
+<area shape="rect" id="Node000008" href="$fnft____nse__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="774,265,901,304"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="723,222,804,265,798,265,723,227"/>
+<area shape="rect" id="Node000005" href="$fnft__kdvv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="374,352,503,377"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="501,313,454,354,451,349,496,315"/>
+<area shape="rect" id="Node000006" href="$fnft____kdvv__inverse__testcases_8h_source.html" title=" " alt="" coords="185,425,372,463"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="404,383,318,427,316,422,398,384"/>
+<area shape="rect" id="Node000007" href="$fnft____kdvv__testcases_8h.html" title="Provides test cases for the tests of fnft_kdvv." alt="" coords="395,425,532,463"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="449,389,460,425,455,423,445,394"/>
+<area shape="rect" id="Node000009" href="$fnft__nsep_8h.html" title="Fast nonlinear Fourier transform for the periodic nonlinear Schroedinger equation." alt="" coords="593,352,724,377"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="782,310,686,354,684,349,777,311"/>
+<area shape="rect" id="Node000011" href="$fnft__nsev_8h.html" title="Fast nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="748,352,878,377"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="829,317,819,353,815,349,825,321"/>
+<area shape="rect" id="Node000013" href="$fnft__nsev__inverse_8h.html" title="Fast inverse nonlinear Fourier transform for the vanishing nonlinear Schroedinger equation." alt="" coords="903,352,1083,377"/>
+<area shape="poly" id="edge12_Node000008_Node000013" title=" " alt="" coords="889,309,972,352,967,351,888,314"/>
+<area shape="rect" id="Node000010" href="$fnft____nsep__testcases_8h.html" title="Provides test cases for the tests of fnft_nsep." alt="" coords="585,425,724,463"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="659,391,657,426,653,422,655,394"/>
+<area shape="rect" id="Node000012" href="$fnft____nsev__testcases_8h.html" title="Provides test cases for the tests of fnft_nsev." alt="" coords="748,425,886,463"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="816,390,818,426,814,422,813,394"/>
+<area shape="rect" id="Node000015" href="$fnft____kdv__scatter_8h.html" title="Slow forward scattering." alt="" coords="318,265,445,304"/>
+<area shape="poly" id="edge14_Node000014_Node000015" title=" " alt="" coords="480,224,413,267,411,262,475,227"/>
+<area shape="rect" id="Node000016" href="$fnft____nse__scatter_8h.html" title="Slow forward scattering." alt="" coords="622,265,749,304"/>
+<area shape="poly" id="edge16_Node000014_Node000016" title=" " alt="" coords="571,222,652,265,646,265,571,227"/>
+<area shape="poly" id="edge15_Node000015_Node000005" title=" " alt="" coords="405,314,432,352,427,351,403,319"/>
+<area shape="poly" id="edge17_Node000016_Node000009" title=" " alt="" coords="676,317,664,353,661,350,672,321"/>
+<area shape="poly" id="edge18_Node000016_Node000011" title=" " alt="" coords="729,310,797,352,791,351,728,315"/>
+<area shape="poly" id="edge19_Node000016_Node000013" title=" " alt="" coords="764,303,949,351,944,351,764,308"/>
+<area shape="poly" id="edge23_Node000017_Node000004" title=" " alt="" coords="411,222,497,264,492,265,411,227"/>
+<area shape="poly" id="edge24_Node000017_Node000015" title=" " alt="" coords="369,230,379,266,374,264,366,235"/>
+<area shape="rect" id="Node000018" href="$fnft__kdvp_8h.html" title="Nonlinear Fourier transform for the periodic Korteweg&#45;de Vries equation." alt="" coords="5,272,136,297"/>
+<area shape="poly" id="edge21_Node000017_Node000018" title=" " alt="" coords="279,225,111,274,109,269,281,220"/>
+<area shape="rect" id="Node000019" href="$fnft____kdv__finvscatter_8h.html" title="Recovers the signal from a scattering matrix." alt="" coords="159,265,294,304"/>
+<area shape="poly" id="edge22_Node000017_Node000019" title=" " alt="" coords="315,227,257,267,254,263,319,224"/>
+<area shape="poly" id="edge28_Node000020_Node000008" title=" " alt="" coords="839,231,839,266,835,263,835,235"/>
+<area shape="poly" id="edge29_Node000020_Node000016" title=" " alt="" coords="793,224,720,267,718,262,788,226"/>
+<area shape="rect" id="Node000021" href="$fnft____nse__finvscatter_8h.html" title="Recovers the signal from a scattering matrix." alt="" coords="926,265,1061,304"/>
+<area shape="poly" id="edge26_Node000020_Node000021" title=" " alt="" coords="886,223,961,265,956,265,885,228"/>
+<area shape="poly" id="edge27_Node000021_Node000013" title=" " alt="" coords="995,318,995,353,991,350,991,322"/>
+</map>

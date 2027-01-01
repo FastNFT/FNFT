@@ -1,0 +1,20 @@
+<map id="include/fnft_kdv_discretization_t.h" name="include/fnft_kdv_discretization_t.h">
+<area shape="rect" id="Node000001" title="Lists discretizations for the Korteweg&#45;de Vries equation." alt="" coords="195,5,412,30"/>
+<area shape="rect" id="Node000002" href="$fnft____kdv__discretization_8h.html" title="Properties of the discretizations for the Korteweg&#45;de Vries equation." alt="" coords="229,78,379,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="305,43,306,78,301,76,303,48"/>
+<area shape="rect" id="Node000003" href="$fnft__kdvp_8h.html" title="Nonlinear Fourier transform for the periodic Korteweg&#45;de Vries equation." alt="" coords="5,172,136,196"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,125,104,173,101,169,239,120"/>
+<area shape="rect" id="Node000004" href="$fnft____kdv__finvscatter_8h.html" title="Recovers the signal from a scattering matrix." alt="" coords="159,165,294,203"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="278,127,245,166,242,162,274,130"/>
+<area shape="rect" id="Node000005" href="$fnft____kdv__fscatter_8h.html" title="Computes the polynomial approximation of the combined scattering matrix." alt="" coords="318,165,445,203"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="332,126,367,164,361,164,331,131"/>
+<area shape="rect" id="Node000009" href="$fnft____kdv__scatter_8h.html" title="Slow forward scattering." alt="" coords="470,165,597,203"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="369,120,485,163,480,165,369,125"/>
+<area shape="rect" id="Node000006" href="$fnft__kdvv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Korteweg&#45;de Vries equation." alt="" coords="392,251,522,276"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="411,212,448,251,443,250,409,217"/>
+<area shape="rect" id="Node000007" href="$fnft____kdvv__inverse__testcases_8h_source.html" title=" " alt="" coords="272,324,458,363"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="434,285,389,326,386,321,429,287"/>
+<area shape="rect" id="Node000008" href="$fnft____kdvv__testcases_8h.html" title="Provides test cases for the tests of fnft_kdvv." alt="" coords="482,324,619,363"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="483,283,531,324,525,323,481,288"/>
+<area shape="poly" id="edge9_Node000009_Node000006" title=" " alt="" coords="507,213,470,253,467,249,502,216"/>
+</map>

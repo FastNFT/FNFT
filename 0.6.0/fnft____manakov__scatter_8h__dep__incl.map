@@ -1,0 +1,7 @@
+<map id="include/private/fnft__manakov_scatter.h" name="include/private/fnft__manakov_scatter.h">
+<area shape="rect" id="Node000001" title="Slow forward scattering." alt="" coords="17,5,163,44"/>
+<area shape="rect" id="Node000002" href="$fnft__manakovv_8h.html" title="Fast nonlinear Fourier transform for the vanishing Manakov equation." alt="" coords="9,92,171,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="91,57,93,92,87,91,89,62"/>
+<area shape="rect" id="Node000003" href="$fnft____manakovv__testcases_8h.html" title="Provides test cases for the tests of fnft_manakovv." alt="" coords="5,165,175,203"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="92,130,93,165,87,163,88,134"/>
+</map>
