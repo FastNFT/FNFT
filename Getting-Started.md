@@ -18,9 +18,9 @@ commands in a terminal (adapt the paths to your system).
 The sources for the examples can be found in the same directory. The
 example binaries have already been built together with the library. If
 you want to see the exact commands that were used to compile the
-examples, replace the 'make -j4' command in the build process with
+examples, add `--verbose` to the build command as shown below.
 
-    VERBOSE=1 make -j4
+    cmake --build . --parallel 4 --verbose
 
 If the MATLAB interface has been built, try the following in MATLAB
 (adapt the paths to your system):

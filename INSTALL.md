@@ -34,11 +34,11 @@ We are now ready to build FNFT:
     mkdir build
     cd build
     cmake ..
-    make -j4
+    cmake --build . --parallel 4
 
 To test that everything works as expected, run the command
 
-    make -j4 test
+    ctest --output-on-failure -j4
 
 If MATLAB is installed, the MATLAB interface should have been built
 automatically. It can be found in the `matlab` folder.
@@ -53,7 +53,7 @@ To use the Matlab interface with GNU Octave instead, start Octave and run the co
 To make FNFT available for all users of the system, run the commands
 
     cd ~/FNFT/build
-    sudo make install
+    sudo cmake --install .
     sudo ldconfig
 
 To uninstall FNFT, run the commands
@@ -100,11 +100,11 @@ Create a build directory and run cmake there
 
 Build the library:
 
-    mingw32-make -j4
+    cmake --build . --parallel 4
 
 Run the tests:
 
-    mingw32-make -j4 test
+    ctest --output-on-failure -j4
 
 _Note:_ If MATLAB is installed, the MATLAB interface should have been built automatically. It can be found in the 'matlab' folder. Please copy the libfnft... dll file and the mex_... mexw... files manually from the 'build' into the 'matlab' folder.
 
@@ -137,11 +137,11 @@ in the terminal. Finally, change into the directory and build using the commands
     mkdir build
     cd build
     CC=gcc-7 FC=gfortran-7 cmake ..
-    make -j4
+    cmake --build . --parallel 4
 
 To test if the build was successful, run the command
 
-    make -j4 test
+    ctest --output-on-failure -j4
 
 ### System-wide installation and customization
 
