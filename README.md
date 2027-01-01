@@ -43,7 +43,7 @@ FNFT is a software library for the numerical computation of (inverse) nonlinear 
 
     * Vanishing boundary conditions
       * Inversion of reflection coefficients, b-scattering coefficients or the inverse Fourier transform of the b-coefficient
-      * Bound states (eigenvalues) can be added with arbitrary norming constants/residuals
+      * Bound states (eigenvalues) can be added with arbitrary norming constants/residues
 
 * Korteweg-de Vries equation
 

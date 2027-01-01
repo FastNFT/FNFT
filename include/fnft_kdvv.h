@@ -49,20 +49,21 @@
  *  \endlink.
  *  The array bound_states passed to \link fnft_kdvv \endlink
  *  should contain the initial guesses and *K_ptr should specify the number of
- *  initial guesses. It is sufficient if bound_states and normconst_or_residues
- *  are of length *K_ptr in this case. This method can be very fast if good
- *  initial guesses for the bound states are available. The complexity is
+ *  initial guesses. An array of length *K_ptr is sufficient for bound_states.
+ *  If both norming constants and residues are requested, normconsts_or_residues
+ *  must be twice that length. This method can be very fast if good initial
+ *  guesses for the bound states are available. The complexity is
  *  \f$ O(niter (*K\_ptr) D) \f$. \n \n
  *  fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE: The algorithm evaluates \f$ a(\xi) \f$ on the grid
  *  \f$ \xi = \{j nexttoward(0,1), jh,2jh,3jh,\ldots,(M-3)jh\,(M-2)jh,j nexttoward((M-1)h,0)\}\f$,
  *  where \f$ h:= \sqrt{c \max_t q(t)} / (M-1)\f$, where \f$ c=1\f$ for all second order discretizations,
- *  `fnft_kdv_discretization_4SPLIT4A'/'B'('_VANILLA'), and `fnft_kdv_discretization_CF4_2`(`_VANILLA`);
+ *  `fnft_kdv_discretization_4SPLIT4A`/`4SPLIT4B` (`_VANILLA`), and `fnft_kdv_discretization_CF4_2`(`_VANILLA`);
  *  \f$ c \f$ is approximately 2 for other discretizations. The constant \f$ M \f$ is chosen
  *  such that the distance between the neighboring grid points is not larger than the
  *  parameter \link fnft_kdvv_opts_t::grid_spacing \endlink. This parameter therefore must
  *  be set if this algorithm is used.
  *  The sign changes of \f$ a(\xi) \f$ on this grid are used as initial
- *  guesses for the bound states, which are then refined as in `fnft_kdvv_bsloc_NEWTON. \n \n
+ *  guesses for the bound states, which are then refined as in `fnft_kdvv_bsloc_NEWTON`. \n \n
  *  fnft_kdvv_bsloc_ACCOUNTING: An accounting function is combined with a bisection method
  *  to localize the bound states. The method is very reliable and is guaranteed to find all
  *  eigenvalues. Currently only works together with BO, CF4_2, MODAL and XSPLITYZ discretizations. See the
@@ -171,7 +172,7 @@ typedef enum {
  * @var fnft_kdvv_opts_t::grid_spacing
  *   Grid spacing parameter for the fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE method,
  *   where the number of grid points is chosen such that the distance between two
- *   consequtive grid points is not larger than grid_spacing, which has to be
+ *   consecutive grid points is not larger than grid_spacing, which has to be
  *   positive. This option has to be set if GRIDSEARCH_AND_REFINE is used. */
 typedef struct {
     fnft_kdvv_bsloc_t bound_state_localization;
@@ -189,12 +190,12 @@ typedef struct {
  * default settings.
  *
  * @returns A \link fnft_kdvv_opts_t \endlink object with the following options.\n
- *  bound_state_localization = kdvv_bsloc_ACCOUNTING\n
+ *  bound_state_localization = fnft_kdvv_bsloc_ACCOUNTING\n
  *  niter = 10\n
- *  discspec_type = kdvv_dstype_NORMING_CONSTANTS\n
- *  contspec_type = kdvv_cstype_REFLECTION_COEFFICIENT\n
+ *  discspec_type = fnft_kdvv_dstype_NORMING_CONSTANTS\n
+ *  contspec_type = fnft_kdvv_cstype_REFLECTION_COEFFICIENT\n
  *  normalization_flag = 1\n
- *  discretization = kdv_discretization_2SPLIT4B\n
+ *  discretization = fnft_kdv_discretization_2SPLIT4B\n
  *  richardson_extrapolation_flag = 0\n
  *  grid_spacing = 0
  * @ingroup fnft
@@ -304,10 +305,9 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  * @param[in,out] K_ptr Upon entry, *K_ptr should contain the length of the array
  *  bound_states. Upon return, *K_ptr contains the number of actually detected
  *  bound states. If the length of the array bound_states was not sufficient
- *  to store all of the detected bound states, a warning is printed and as many
- *  bound states as possible are returned instead. Note that in order to skip
- *  the computation of the bound states completely, it is not sufficient to pass
- *  *K_ptr==0. Instead, one needs to pass bound_states==NULL.
+ *  to store all of the detected bound states, grid search and accounting
+ *  return an error. To skip the computation of the bound states completely,
+ *  pass bound_states==NULL or set *K_ptr==0.
  * @param[in,out] bound_states Array. Upon entry, only if the option
  *  `bound_state_localization=fnft_kdvv_bsloc_NEWTON` is passed, this array should
  *  contain initial guesses for the bound states. (These initial guesses should
@@ -317,13 +317,14 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  *  If NULL is passed instead, the discrete spectrum will not be computed.
  *  Has to be preallocated by the user. The user can choose an arbitrary
  *  length. Typically, D is a good choice.
- * @param[out] normconsts_or_residues Array of the same length as bound_states. Upon
- *  return, the routine has stored the residues (aka spectral amplitudes)
+ * @param[out] normconsts_or_residues Array of the same length as bound_states,
+ *  or twice that length for fnft_kdvv_dstype_BOTH. For fnft_kdvv_dstype_RESIDUES,
+ *  the routine stores the residues (aka spectral amplitudes)
  *  \f$\rho_k = b_k\big/ \frac{da(\lambda_k)}{d\lambda}\f$ in the
  *  first *K_ptr entries of this array. By passing a proper opts, it is also
- *  possible to store the norming constants (the '\f$ b_k \f$') or both. Has to
- *  be pre-allocated by the user. If NULL is passed instead, the residues
- *  will not be computed.
+ *  possible to store the norming constants (the '\f$ b_k \f$', default) or both. Has to
+ *  be pre-allocated by the user. If NULL is passed instead, neither output
+ *  will be computed.
  * @param[in] opts Pointer to a \link fnft_kdvv_opts_t \endlink object. The object
  *  can be used to modify the behavior of the routine. Use
  *  the routine \link fnft_kdvv_default_opts \endlink

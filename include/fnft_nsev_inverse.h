@@ -234,7 +234,7 @@ FNFT_INT fnft_nsev_inverse_XI(
  *   data under the classical Darboux transform for su(2) soliton systems&quot;,</a>
  *   J. Acta Mathematicae Applicatae Sinica (1990) 6: 308.
  *
- * @param[in] M Number of samples of the continuous spectrum.
+ * @param[in] M Number of samples of the continuous spectrum. If contspec is non-NULL, M must be even and at least D.
  * @param[in,out] contspec Array of length M, contains samples
  *  \f$ \hat{q}(\xi_n) \f$, where \f$ \xi_n = XI[0] + n(XI[1]-XI[0])/(M-1) \f$
  *  and \f$n=0,1,\dots,M-1\f$, of the to-be-inverted continuous spectrum in
@@ -242,7 +242,7 @@ FNFT_INT fnft_nsev_inverse_XI(
  *  \f$ \hat{q}(\xi_0), \hat{q}(\xi_1), \dots, \hat{q}(\xi_{M-1}) \f$).
  *  Please note that the routine currently might overwrite this array.
  * @param[in] XI Array of length 2, contains the position of the first and the last
- *  sample of the continuous spectrum. Currently, the positions returned
+ *  sample of the continuous spectrum. For reflection coefficients and b(xi), the positions returned
  *  by \link fnft_nsev_inverse_XI \endlink MUST be used. It is NOT checked
  *  whether the user adheres to this requirement.
  * @param[in] K Number of discrete spectrum points.
@@ -252,7 +252,7 @@ FNFT_INT fnft_nsev_inverse_XI(
  *  either the norming constants \f$ b(\xi) \f$ or the residues
  *  \f$ \frac{b(\xi)}{\partial{a(\xi)}/\partial{\xi}}\f$ at the values bound_states.
  * @param[in] D Number of samples of the to be generated signal q. Should be a
- *  positive power of two.
+ *  power of two of at least two.
  * @param[out] q Array of length D. Is filled with samples
  *  \f$ q(t_n) \f$, where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$
  *  and \f$n=0,1,\dots,D-1\f$, of the to-be-generated signal in ascending order

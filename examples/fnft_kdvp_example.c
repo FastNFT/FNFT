@@ -122,7 +122,7 @@ int main()
         );
     }
 
-    /** Step 5: Compute amplitiudes, moduli and frequencies **/
+    /** Step 5: Compute amplitudes, moduli and frequencies **/
 
     // Buffer for result: Amplitudes, moduli and wave numbers
     // (instead of frequencies since we consider a space series)

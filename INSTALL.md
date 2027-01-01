@@ -63,8 +63,8 @@ To uninstall FNFT, run the commands
 
 ### Customization
 
-* FNFT can make use of the [FFTW ("Fastest Fourier Transform in the West")](http://www.fftw.org) library if available. This can result in a noticable speed up. In order to activate FFTW, pass the parameter `-DENABLE_FFTW=ON` to cmake.
-* FNFT by default uses machine-specific optimizations, which might be problematic when the library is to be run on another machine. Pass the parameter `-DMACHINE_SPECIFIC_OPIMIZATION=OFF` to cmake to turn them off.
+* FNFT can make use of the [FFTW ("Fastest Fourier Transform in the West")](http://www.fftw.org) library if available. This can result in a noticeable speed up. In order to activate FFTW, pass the parameter `-DENABLE_FFTW=ON` to cmake.
+* FNFT by default uses machine-specific optimizations, which might be problematic when the library is to be run on another machine. Pass the parameter `-DMACHINE_SPECIFIC_OPTIMIZATION=OFF` to cmake to turn them off.
 * During a system-wide installation, FNFT is by default installed in `/usr/local` on Unix-like systems. To change this directory, e.g., to `/usr`, pass the parameter `-DCMAKE_INSTALL_PREFIX=/usr` to cmake.
 * To avoid building the MATLAB interface, pass the parameter `-DWITH_MATLAB=OFF` to cmake.
 * To avoid building the tests, pass the parameter `-DBUILD_TESTS=OFF` to cmake.

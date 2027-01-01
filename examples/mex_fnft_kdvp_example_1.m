@@ -46,7 +46,7 @@ lam = al/(6*be);
 
 D = 256;                    % number of samples
 x = linspace(0, P, D+1);    % note the D+1
-x = x(1:D);                 % exclude x=L because it already belongs to the
+x = x(1:D);                 % exclude x=P because it already belongs to the
                             % next period
 P1 = sqrt(12*be/(al*u1));
 q = lam*u1*sech((x-P/2)/P1).^2;

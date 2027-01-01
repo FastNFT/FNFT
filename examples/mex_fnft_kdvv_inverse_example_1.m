@@ -16,9 +16,9 @@
 % Sander Wahls (KIT) 2026
 % Fabian Fischer (Hiwi KIT) 2026
 
-% This examples demonstrates how the inverse nonlinear Fourier transform
+% This example demonstrates how the inverse nonlinear Fourier transform
 % with respect to the Korteweg-de Vries equation with vanishing
-% boundary conditions can be computed using mex_fnft_kdv_inverse.
+% boundary conditions can be computed using mex_fnft_kdvv_inverse.
 
 % Note that a non-zero continuous spectrum is currently not supported.
 
@@ -29,7 +29,7 @@ close all;
 
 % Discrete spectrum
 
-soliton_amplitudes = [4, 3, 2, 1];                % Solition amplitudes
+soliton_amplitudes = [4, 3, 2, 1];                % Soliton amplitudes
 bound_states = 1i*sqrt(soliton_amplitudes ./2);   % Bound states
 norming_constants = complex([1, -1, 1, -1] ...    % Norming constants
   .*[0.00001, 0.1, 1, 10]);
@@ -45,7 +45,7 @@ T = [-10 10]; % Location of the first and last sample in the time domain
 
 % Please note:
 % - bound states have to be positive, purely imaginary numbers
-% - the bound states have to be in descendent order
+% - the bound states have to be in descending order
 % - the signs of the norming constants have to alternate
 % - the sign of the normconst for the biggest eigenvalue has to be positive
 

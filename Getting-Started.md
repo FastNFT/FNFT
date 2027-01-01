@@ -39,13 +39,13 @@ If the MATLAB interface has been built, try the following in MATLAB
 More examples can be found in the same folder.
     
 The same commands should work with GNU Octave. Note that for use with
-Octave, the mex interface must be build manually (see INSTALL.md).
+Octave, the mex interface must be built manually (see INSTALL.md).
     
 ## Documentation
 
 The documentation of the C interface is available online at
 
-    [https://fastnft.github.io/FNFT/](https://fastnft.github.io/FNFT/)
+[https://fastnft.github.io/FNFT/](https://fastnft.github.io/FNFT/)
 
 The C interface is separated into a public part ('fnft_' prefix) and a
 private part ('fnft__' prefix). The public part corresponds to the header

@@ -35,7 +35,7 @@ T = [-20 20];   % Location of the 1st and last sample in the time domain.
                 % Note that we need -T(1)=T(2) for the inversion of B(tau)
 D = 2^8;        % Desired number of samples in the time domain
 XI = [-1 1];    % Not used if the continuous spectrum is described using
-                % B(tau). Any vector with X(1)<XI(2) will do.
+                % B(tau). Any vector with XI(1)<XI(2) will do.
 kappa = +1;     % Focusing nonlinear Schroedinger equation
 
 %%% Setup the signal and the continuous spectrum %%%
