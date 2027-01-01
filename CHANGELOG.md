@@ -23,6 +23,7 @@
 - Several bugs related to Richardson extrapolation in fnft_kdvv, fnft_nsev and fnft_manakovv were fixed.
 - Several bugs in the Newton refinements in fnft_nsev were fixed.
 - Several bugs in the grid searches in fnft_kdvp and fnft_kdvv were fixed.
+- Several bugs in the handling of certain inputs in fnft_manakovv were fixed.
 - An out-of-bounds read in the bundled EISCOR library was fixed.
 - When FFTW was installed, CMake passed it to the linker even if ENABLE_FFTW was OFF.
 - Several bugs in the polynomial multiplication routines for zero or one factor were fixed.

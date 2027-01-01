@@ -206,7 +206,7 @@ INT fnft_manakovv(
 
 	if (opts->richardson_extrapolation_flag == 1) {
 		ds_type_opt = opts->discspec_type;
-		if (ds_type_opt == manakovv_dstype_RESIDUES) {
+		if (bound_states != NULL && ds_type_opt == manakovv_dstype_RESIDUES) {
 			opts->discspec_type = manakovv_dstype_BOTH;
 			normconsts_or_residues_reserve = malloc(*K_ptr * 2 * sizeof(COMPLEX));
 			if (normconsts_or_residues_reserve == NULL) {
@@ -319,8 +319,8 @@ INT fnft_manakovv(
 		// Richardson extrapolation of the continuous spectrum
 		REAL const scl_num = POW(eps_t_sub / eps_t, method_order);
 		REAL const scl_den = scl_num - 1.0;
-		REAL const dxi = (XI[1] - XI[0]) / (M - 1);
 		if (contspec != NULL && M > 0) {
+		    REAL const dxi = M > 1 ? (XI[1] - XI[0]) / (M - 1) : 0;
 			for (i = 0; i < M; i++) {
 				if (FABS(XI[0] + dxi * i) < 0.9 * PI / (2.0 * eps_t_sub)) {
 					for (j = 0; j < contspec_len; j += M)
@@ -546,8 +546,7 @@ static inline INT manakovv_compute_contspec(
 	}
 	D_given = D / upsampling_factor;
 	const REAL eps_t = (T[1] - T[0]) / (D_given - 1);
-	const REAL eps_xi = (XI[1] - XI[0]) / (M - 1);
-
+	const REAL eps_xi = M > 1 ? (XI[1] - XI[0]) / (M - 1) : 0;
 
 	// Build xi-grid which is required for applying boundary conditions
 	xi = malloc(M * sizeof(COMPLEX));
