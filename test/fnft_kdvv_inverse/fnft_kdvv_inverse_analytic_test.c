@@ -64,7 +64,7 @@ INT main()
 {
     INT ret_code = SUCCESS;
 
-    COMPLEX * t_grid = NULL;
+    REAL * t_grid = NULL;
     COMPLEX * q_1 = NULL;
     COMPLEX * q_2 = NULL;
     COMPLEX * analytic_q_1 = NULL;
@@ -73,13 +73,14 @@ INT main()
     UINT D = 256;
     REAL const T[2] = {-8.0, 12.0};
 
-    t_grid = malloc(D * sizeof(COMPLEX));
+    t_grid = malloc(D * sizeof(REAL));
     CHECK_NOMEM(t_grid, ret_code, leave_fun);
     
-    COMPLEX const eps_t = (T[1] - T[0])/(D - 1);
+    REAL const eps_t = (T[1] - T[0])/(D - 1);
     
     for (UINT n=0; n<D; n++) {
-        t_grid[n]= T[0] + n*eps_t;
+        const REAL offset = n*eps_t;
+        t_grid[n] = T[0] + offset;
     }
 
     // Calculating norming constants for both x-values.
