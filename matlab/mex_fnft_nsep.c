@@ -18,6 +18,7 @@
 * Shrinivas Chimmalgi (TU Delft) 2020.
 */
 
+#include <stddef.h>
 #include <string.h>
 #include "mex.h"
 #ifndef SKIP_MATRIX_H
