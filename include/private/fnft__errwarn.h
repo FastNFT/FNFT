@@ -15,6 +15,7 @@
 *
 * Contributors:
 * Sander Wahls (TU Delft) 2017-2018, 2023.
+* Fabian Fischer (Hiwi KIT) 2026.
 */
 
 /**

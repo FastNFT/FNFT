@@ -13,7 +13,7 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (TU Delft) 2017-2018, 2026.
+% Sander Wahls (TU Delft) 2017-2018; (KIT) 2023, 2026-2027.
 % Peter J. Prins (TU Delft) 2021.
 
 % This example demonstrates how the nonlinear Fourier transform with

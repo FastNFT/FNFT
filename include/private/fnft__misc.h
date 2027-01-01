@@ -14,9 +14,10 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2023.
+* Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023, 2027.
 * Shrinivas Chimmalgi (TU Delft) 2019-2020.
 * Peter J. Prins (TU Delft) 2021.
+* Fabian Fischer (Hiwi KIT) 2026.
 */
 
 /**

@@ -15,7 +15,7 @@
  *
  * Contributors:
  * Fabian Fischer (Hiwi KIT) 2026.
- * Sander Wahls (KIT) 2026.
+ * Sander Wahls (KIT) 2026-2027.
  */
 
 /**

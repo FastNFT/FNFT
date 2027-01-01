@@ -15,7 +15,7 @@
 *
 * Contributor:
 * Lianne de Vries (TU Delft student) 2021.
-* Sander Wahls (TU Delft) 2021.
+* Sander Wahls (TU Delft) 2021; (KIT) 2026-2027.
 */
 
 /**

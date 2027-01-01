@@ -1,3 +1,7 @@
+! See LICENSE.md for the original EISCOR copyright notice.
+! This file was modified for FNFT to avoid reading P(1) when N = 2.
+! Sander Wahls (KIT) 2027.
+
 #include "eiscor.h"
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !

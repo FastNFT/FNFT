@@ -13,7 +13,7 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 # Contributors:
-# Sander Wahls (TU Delft) 2017-2018.
+# Sander Wahls (TU Delft) 2017-2018; (KIT) 2023, 2027.
 # Marius Brehler (TU Dortmund) 2018.
 
 cmake_minimum_required(VERSION 3.17.3)

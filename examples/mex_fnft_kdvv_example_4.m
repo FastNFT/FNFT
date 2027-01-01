@@ -14,7 +14,7 @@
 %
 % Contributors:
 % Shrinivas Chimmalgi (TU Delft) 2020.
-% Sander Wahls (TU Delft) 2020, 2026.
+% Sander Wahls (TU Delft) 2020; (KIT) 2023, 2026.
 % Peter J. Prins (TU Delft) 2021.
 
 % This example shows the feature of computing bound states using the slow 

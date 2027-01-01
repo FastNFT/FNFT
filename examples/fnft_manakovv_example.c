@@ -15,6 +15,7 @@
  *
  * Contributors:
  * Lianne de Vries (TU Delft student) 2021.
+ * Sander Wahls (KIT) 2027.
  */
 
 #define FNFT_ENABLE_SHORT_NAMES

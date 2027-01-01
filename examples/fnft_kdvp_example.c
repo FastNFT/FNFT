@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (KIT) 2025-2026.
+ * Sander Wahls (KIT) 2025-2027.
  */
 
 // This example demonstrates the use of the functions fnft_kdvp and 

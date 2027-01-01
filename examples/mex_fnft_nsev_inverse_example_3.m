@@ -13,7 +13,7 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (TU Delft) 2018.
+% Sander Wahls (TU Delft) 2018; (KIT) 2027.
 
 % The fast inverse nonlinear Fourier transform routine
 % mex_finft_nsev_inverse also supports the inversion of a continuous
