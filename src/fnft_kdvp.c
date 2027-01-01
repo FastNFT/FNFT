@@ -474,28 +474,22 @@ INT fnft_kdvp(  const UINT D,
     const REAL eps_E = (E[1] - E[0])/(L - 1);
 
     // Note that kdv_scatter_matrix currently fails at E=0 because a transformation matrix becomes singular at this point.
-    // Skip endpoints near zero, but perturb an interior point to avoid doubling the search interval.
+    // We therefore perturb grid points near zero, moving endpoints towards the interior of the search interval.
 
     const REAL close_to_zero = sqrt(EPSILON) < 0.49*eps_E ? sqrt(EPSILON) : 0.49*eps_E; // threshold to identify when we
                                                                                         // are problematically close to E=0
     
-    UINT i0 = 0;
     Ei_prev = E[0];
-    if (FABS(Ei_prev) < close_to_zero) {
-        Ei_prev = E[0] + eps_E;
-        i0 = 1;
-    }
+    if (FABS(Ei_prev) < close_to_zero)
+        Ei_prev = close_to_zero;
     ret_code = compute_DEL_and_al21(D, q, r, eps_t, Ei_prev, &DEL_prev, &DEL_prev_LN, &al21_prev, &al21n_prev, W_ptr, opts_ptr);
     CHECK_RETCODE(ret_code, leave_fun);
 
     INT first_interval = 1;
-    for (i=i0+1; i<L; i++) {
+    for (i=1; i<L; i++) {
         Ei = E[0] + i*eps_E;
-        if (FABS(Ei) < close_to_zero) {
-            if (i == L-1)
-                continue;
-            Ei = close_to_zero;
-        }
+        if (FABS(Ei) < close_to_zero)
+            Ei = (i == L-1) ? -close_to_zero : close_to_zero;
 
         ret_code = compute_DEL_and_al21(D, q, r, eps_t, Ei, &DEL, &DEL_LN, &al21, &al21n, W_ptr, opts_ptr);
         CHECK_RETCODE(ret_code, leave_fun);
@@ -548,6 +542,12 @@ INT fnft_kdvp(  const UINT D,
                 s = 1; // one edge point s.t. delta=1
             else if ((gtm1(DEL_prev_LN) && ltm1(DEL_LN)) || (ltm1(DEL_prev_LN) && gtm1(DEL_LN)))
                 s = -1; // one edge point s.t. delta=-1
+        }
+
+        // Regula falsi is undefined if both endpoints lie on the same level.
+        if (FABS(s) == 1 && DEL == DEL_prev) {
+            ret_code = E_OTHER("Cannot resolve main spectrum points. Reduce grid_spacing and try again.")
+            goto leave_fun;
         }
 
         // A shared left endpoint was already counted in the preceding interval.
