@@ -14,10 +14,9 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2017-2018, 2023.
+ * Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023, 2025, 2027.
  * Shrinivas Chimmalgi (TU Delft) 2017-2020.
  * Peter J Prins (TU Delft) 2020.
- * Sander Wahls (KIT) 2023.
  */
 #define FNFT_ENABLE_SHORT_NAMES
 
@@ -149,7 +148,7 @@ INT akns_scatter_matrix(UINT const D,
     // In the case of ES4 and TES4 computing values that are functions of
     // q and r but not l.
 
-    UINT N = 0;
+    COMPLEX *qr_weights = NULL;
     switch (discretization) {
         case akns_discretization_ES4:
             tmp1 = derivative_flag ? malloc(2*D*sizeof(COMPLEX)) : malloc(D*sizeof(COMPLEX));
@@ -190,14 +189,8 @@ INT akns_scatter_matrix(UINT const D,
         case akns_discretization_CF4_3:         // commutator-free fourth-order
         case akns_discretization_CF5_3:         // commutator-free fifth-order
         case akns_discretization_CF6_4:         // commutator-free sixth-order
-            N++;                                // The previous three discretizations require N=3
-            // fall through
         case akns_discretization_CF4_2:         // commutator-free fourth-order
-            N++;                                // The previous discretization requires N=2
-            // fall through
         case akns_discretization_BO:            // bofetta-osborne scheme
-            N++;                                // The previous discretization requires N=1
-            COMPLEX *qr_weights = NULL;
             ret_code = akns_discretization_method_weights(&qr_weights,&eps_t_scaled,discretization);
             CHECK_RETCODE(ret_code, leave_fun_no_eps_t_scaled); // if ret_code != SUCCESS, akns_discretization_method_weights frees qr_weights and eps_t_scaled if needed
             free(qr_weights);
@@ -473,7 +466,7 @@ INT akns_scatter_bound_states(UINT const D,
     COMPLEX *tmp1 = NULL, *tmp2 = NULL, *tmp3 = NULL, *tmp4 = NULL, *eps_t_scaled = NULL;
 
     INT * WPHI = NULL; // for storing intermediate scaling factors 
-    INT * WPSI = NULL; // if normalization is enabled
+    INT * WPSI = NULL; // if ntormalization is enabled
                        
     // Allocating memory for storing PHI and PSI at all D_given points as
     // there are required to find the right value of b.
@@ -493,10 +486,10 @@ INT akns_scatter_bound_states(UINT const D,
     // forward-backward computation of b if normalization is on
     const INT normalization_flag = Ws != NULL;
     if (normalization_flag && !skip_b_flag) {
-        WPHI = malloc((D_given + 1)*sizeof(COMPLEX));
+        WPHI = calloc((D_given + 1), sizeof(COMPLEX)); // calloc initializes to zero
         CHECK_NOMEM(WPHI, ret_code, leave_fun);
-        WPSI = malloc((D_given + 1)*sizeof(COMPLEX));
-        CHECK_NOMEM(WPHI, ret_code, leave_fun);
+        WPSI = calloc((D_given + 1), sizeof(COMPLEX)); // calloc initializes to zero
+        CHECK_NOMEM(WPSI, ret_code, leave_fun);
     }
 
     // Define stepsize constants that are often needed
@@ -509,7 +502,7 @@ INT akns_scatter_bound_states(UINT const D,
     // In the case of ES4 and TES4 computing values that are functions of
     // q and r but not l.
 
-    UINT N = 0;
+    COMPLEX *qr_weights = NULL;
     switch (discretization) {
         // Fourth-order exponential method which requires
         // one matrix exponential. The matrix exponential is
@@ -561,14 +554,8 @@ INT akns_scatter_bound_states(UINT const D,
         case akns_discretization_CF4_3:         // commutator-free fourth-order
         case akns_discretization_CF5_3:         // commutator-free fifth-order
         case akns_discretization_CF6_4:         // commutator-free sixth-order
-            N++;                                // The previous three discretizations require N=3
-            // fall through
         case akns_discretization_CF4_2:         // commutator-free fourth-order
-            N++;                                // The previous discretization requires N=2
-            // fall through
         case akns_discretization_BO:            // bofetta-osborne scheme
-            N++;                                // The previous discretization requires N=1
-            COMPLEX *qr_weights = NULL;
             ret_code = akns_discretization_method_weights(&qr_weights,&eps_t_scaled,discretization);
             CHECK_RETCODE(ret_code, leave_fun_no_eps_t_scaled); // if ret_code != SUCCESS, akns_discretization_method_weights frees qr_weights and eps_t_scaled if needed
             free(qr_weights);
@@ -808,7 +795,7 @@ INT akns_scatter_bound_states(UINT const D,
             // change the absolute values of the results. Therefore, we write the
             // amplitude of that term as 2^u*2^v, with -1/2<=u<=1/2 and v integer,
             // and we shift the 2^v part into the scaling factor 2^Ws.
-            const INT v = ROUND(CREAL(exponent)/l2);
+            const INT v = (INT)ROUND(CREAL(exponent)/l2);
             const COMPLEX u = CREAL(exponent)/l2 - v; // between -1/2 and 1/2
             a_vals[neig] = f_S[0] * CEXP(I*CIMAG(exponent) + u*l2);
             Ws[neig] = v + WPHI_acc;
@@ -842,8 +829,9 @@ INT akns_scatter_bound_states(UINT const D,
                 }
                 for (UINT i=0; i<2; i++) {
                     b_temp[i] = phi_S[i]/psi_S[i];
-                    if (normalization_flag)
+                    if (normalization_flag) {
                         b_temp[i] *= POW(2, WPHI[n] - WPSI[n]);
+                    }
                 }
                 if (PDE!=akns_pde_KdV || CREAL(b_temp[0]*b_temp[1])>0) {
                     tmp = FABS( 0.5* LOG( (REAL)CABS( b_temp[1]/b_temp[0] ) ) );

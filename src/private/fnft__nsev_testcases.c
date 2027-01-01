@@ -14,7 +14,7 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018.
+* Sander Wahls (TU Delft) 2017-2018; (KIT) 2027.
 * Shrinivas Chimmalgi (TU Delft) 2019-2020.
 */
 #define FNFT_ENABLE_SHORT_NAMES
@@ -908,6 +908,35 @@ const REAL error_bounds[6], fnft_nsev_opts_t * const opts) {
     ret_code = fnft_nsev(D, q, T, M, contspec, XI, &K, bound_states,
         normconsts_and_residues, kappa, opts);
     CHECK_RETCODE(ret_code, release_mem);
+
+    // With Richardson extrapolation, RESIDUES must agree with BOTH using only K entries.
+    if (opts->richardson_extrapolation_flag == 1 &&
+        opts->discretization == nse_discretization_BO && K > 0) {
+        if (K != K_exact) {
+            ret_code = E_TEST_FAILED;
+            goto release_mem;
+        }
+        UINT K_res = K;
+        COMPLEX bs[K], residues[K];
+        fnft_nsev_opts_t opts_res = *opts;
+        opts_res.discspec_type = fnft_nsev_dstype_RESIDUES;
+        if (opts_res.bound_state_localization == nsev_bsloc_NEWTON)
+            memcpy(bs, bound_states_exact, K * sizeof(COMPLEX));
+        ret_code = fnft_nsev(D, q, T, 0, NULL, NULL, &K_res, bs, residues, kappa, &opts_res);
+        CHECK_RETCODE(ret_code, release_mem);
+        if (K_res != K) {
+            ret_code = E_TEST_FAILED;
+            goto release_mem;
+        }
+        for (UINT i=0; i<K; i++) {
+            const COMPLEX rho = normconsts_and_residues[K+i];
+            if (!(CABS(bs[i] - bound_states[i]) <= 10*EPSILON*CABS(bound_states[i])) ||
+                !(CABS(residues[i] - rho) <= 10*EPSILON*CABS(rho))) {
+                ret_code = E_TEST_FAILED;
+                goto release_mem;
+            }
+        }
+    }
 
     // Compute the errors
     ret_code = nsev_compare_nfs(M, K, K_exact, contspec, contspec_exact,

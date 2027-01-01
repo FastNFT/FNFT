@@ -34,21 +34,26 @@ We are now ready to build FNFT:
     mkdir build
     cd build
     cmake ..
-    make -j4
+    cmake --build . --parallel 4
 
 To test that everything works as expected, run the command
 
-    make -j4 test
+    ctest --output-on-failure -j4
 
 If MATLAB is installed, the MATLAB interface should have been built
 automatically. It can be found in the `matlab` folder.
+
+To use the Matlab interface with GNU Octave instead, start Octave and run the commands
+
+    cd ~/FNFT/matlab
+    build_with_octave
 
 ### System-wide installation
 
 To make FNFT available for all users of the system, run the commands
 
     cd ~/FNFT/build
-    sudo make install
+    sudo cmake --install .
     sudo ldconfig
 
 To uninstall FNFT, run the commands
@@ -58,8 +63,9 @@ To uninstall FNFT, run the commands
 
 ### Customization
 
-* FNFT can make use of the [FFTW ("Fastest Fourier Transform in the West")](http://www.fftw.org) library if available. This can result in a noticable speed up. In order to activate FFTW, pass the parameter `-DENABLE_FFTW=ON` to cmake.
-* FNFT by default uses machine-specific optimizations, which might be problematic when the library is to be run on another machine. Pass the parameter `-DMACHINE_SPECIFIC_OPIMIZATION=OFF` to cmake to turn them off.
+* FNFT can make use of the [FFTW ("Fastest Fourier Transform in the West")](http://www.fftw.org) library if available. This can result in a noticeable speed up. In order to activate FFTW, pass the parameter `-DENABLE_FFTW=ON` to cmake.
+* FNFT enables machine-specific optimizations by default. These have occasionally caused tests to fail in the past. Pass the parameter `-DMACHINE_SPECIFIC_OPTIMIZATION=OFF` to cmake to turn them off.
+* Pass `-DDEBUG=ON` to cmake to enable debugging symbols and diagnostic output. For interactive debugging, also pass `-DOPTIMIZE_FOR_DEBUGGING=ON` to use `-Og` with GCC and GFortran and disable the GCC `-Ofast` pragma for polynomial multiplication. Both options are independent and off by default.
 * During a system-wide installation, FNFT is by default installed in `/usr/local` on Unix-like systems. To change this directory, e.g., to `/usr`, pass the parameter `-DCMAKE_INSTALL_PREFIX=/usr` to cmake.
 * To avoid building the MATLAB interface, pass the parameter `-DWITH_MATLAB=OFF` to cmake.
 * To avoid building the tests, pass the parameter `-DBUILD_TESTS=OFF` to cmake.
@@ -94,13 +100,19 @@ Create a build directory and run cmake there
 
 Build the library:
 
-    mingw32-make -j4
+    cmake --build . --parallel 4
 
 Run the tests:
 
-    mingw32-make -j4 test
+    ctest --output-on-failure -j4
 
 _Note:_ If MATLAB is installed, the MATLAB interface should have been built automatically. It can be found in the 'matlab' folder. Please copy the libfnft... dll file and the mex_... mexw... files manually from the 'build' into the 'matlab' folder.
+
+To use the Matlab interface with GNU Octave instead, start Octave, change into the matlab folder and run the command
+
+    build_with_octave
+
+(For our tests, we installed Octave using the Scoop package manager.)
 
 ## Building under MacOS
 
@@ -125,11 +137,11 @@ in the terminal. Finally, change into the directory and build using the commands
     mkdir build
     cd build
     CC=gcc-7 FC=gfortran-7 cmake ..
-    make -j4
+    cmake --build . --parallel 4
 
 To test if the build was successful, run the command
 
-    make -j4 test
+    ctest --output-on-failure -j4
 
 ### System-wide installation and customization
 

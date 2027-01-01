@@ -14,11 +14,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2017-2018, 2023.
+ * Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023-2027.
  * Shrinivas Chimmalgi (TU Delft) 2017-2020.
  * Marius Brehler (TU Dortmund) 2018.
  * Peter J Prins (TU Delft) 2020-2021.
- * Sander Wahls (KIT) 2023.
  */
 
 #define FNFT_ENABLE_SHORT_NAMES
@@ -26,7 +25,7 @@
 #include "fnft_kdvv.h"
 
 static fnft_kdvv_opts_t default_opts = {
-    .bound_state_localization = kdvv_bsloc_GRIDSEARCH_AND_REFINE,
+    .bound_state_localization = kdvv_bsloc_ACCOUNTING,
     .niter = 10,
     .discspec_type = kdvv_dstype_NORMING_CONSTANTS,
     .contspec_type = kdvv_cstype_REFLECTION_COEFFICIENT,
@@ -109,6 +108,21 @@ static inline INT kdvv_refine_bound_states_newton(const UINT D,
         REAL const * const bounding_box,
         const INT normalization_flag);
 
+static inline INT kdvv_accounting_function(const UINT D,
+        COMPLEX const * const q,
+        const REAL eps_t,
+        const REAL kappa,
+        UINT * const s_ptr);
+
+static inline INT kdvv_localize_bound_states_using_accounting(const UINT D,
+        COMPLEX const * const q,
+        const REAL T[2],
+        const REAL kappa_range[2],
+        const REAL tol,
+        UINT * const K_ptr,
+        COMPLEX * const bound_states,
+        kdv_discretization_t discretization_slow);
+
 /**
  * Fast nonlinear Fourier transform for the nonlinear Schroedinger
  * equation with vanishing boundary conditions.
@@ -162,14 +176,17 @@ INT fnft_kdvv(
     if (contspec != NULL) {
         if (XI == NULL || XI[0] >= XI[1])
             return E_INVALID_ARGUMENT(XI);
-    }
-    for (i=0; i<M; i++){
-        if (XI[0]+i*(XI[1]-XI[0])/(M-1) == 0)
-            return E_INVALID_ARGUMENT(XI);
+        for (i=0; i<M; i++){
+            if (XI[0]+i*(XI[1]-XI[0])/(M-1) == 0)
+                return E_INVALID_ARGUMENT(XI);
+        }
     }
 
-    if (opts == NULL)
-        opts = &default_opts;
+    fnft_kdvv_opts_t local_opts = opts == NULL ? default_opts : *opts;
+    opts = &local_opts;
+    // For D=2, both grids have the same spacing, so the Richardson denominator is zero.
+    if (D < 3 && opts->richardson_extrapolation_flag == 1)
+        return E_INVALID_ARGUMENT(D);
 
     if (bound_states != NULL) {
         if (K_ptr == NULL) {
@@ -210,12 +227,13 @@ INT fnft_kdvv(
     // is kdvv_dstype_RESIDUES, *K_ptr*2  memory is allocated
     // for normconsts_or_residues_reserve. This overwrites the previous
     // assignment of normconsts_or_residues to normconsts_or_residues_reserve.
-    // Richardson extrpolation is applied on normconsts(b) and aprimes separately
-    // before combining the results to get the residues=normconsts/aprimes.
+    // Richardson extrapolation is applied to a' before dividing the
+    // fine-grid norming constants by the extrapolated a' to obtain the residues.
     // Hence double the memory is necessary even if the user requests only residues.
     if (opts->richardson_extrapolation_flag == 1){
         ds_type_opt = opts->discspec_type;
-        if (ds_type_opt == kdvv_dstype_RESIDUES){
+        if (ds_type_opt == kdvv_dstype_RESIDUES && normconsts_or_residues != NULL &&
+                bound_states != NULL && *K_ptr != 0) {
             opts->discspec_type = kdvv_dstype_BOTH;
             normconsts_or_residues_reserve = malloc(*K_ptr*2 * sizeof(COMPLEX));
             if (normconsts_or_residues_reserve == NULL) {
@@ -238,7 +256,7 @@ INT fnft_kdvv(
     CHECK_RETCODE(ret_code, leave_fun);
 
     ret_code = fnft_kdvv_base(D_effective, q_preprocessed, r_preprocessed, T, M, contspec, XI, K_ptr,
-                bound_states, normconsts_or_residues, kappa, opts);
+                bound_states, normconsts_or_residues_reserve, kappa, opts);
     CHECK_RETCODE(ret_code, leave_fun);
 
     if (opts->richardson_extrapolation_flag == 1){
@@ -282,8 +300,10 @@ INT fnft_kdvv(
                     ret_code = E_INVALID_ARGUMENT(opts->discspec_type);
                     goto leave_fun;
             }
-            normconsts_or_residues_sub = malloc(discspec_len * sizeof(COMPLEX));
-            if (normconsts_or_residues_sub == NULL || bound_states_sub == NULL) {
+            if (normconsts_or_residues != NULL)
+                normconsts_or_residues_sub = malloc(discspec_len * sizeof(COMPLEX));
+            if (bound_states_sub == NULL ||
+                    (normconsts_or_residues != NULL && normconsts_or_residues_sub == NULL)) {
                 ret_code = E_NOMEM;
                 goto leave_fun;
             }
@@ -301,7 +321,7 @@ INT fnft_kdvv(
         // preprocessed as required for the discretization. This is
         // required for obtaining a second approximation of the spectrum
         // which will be used for Richardson extrapolation.
-        Dsub = (UINT) CEIL(D/2);
+        Dsub = (UINT) CEIL(D/2.0);
         ret_code = kdv_discretization_preprocess_signal(D, q, eps_t, kappa, &Dsub, &qsub_preprocessed, &rsub_preprocessed,
                 first_last_index, opts->discretization);
         CHECK_RETCODE(ret_code, leave_fun);
@@ -323,8 +343,8 @@ INT fnft_kdvv(
         // Richardson extrapolation of the continuous spectrum
         REAL const scl_num = POW(eps_t_sub/eps_t,method_order);
         REAL const scl_den = scl_num - 1.0;
-        REAL const dxi = (XI[1]-XI[0])/(M-1);
         if (contspec != NULL && M > 0){
+            REAL const dxi = (XI[1]-XI[0])/(M-1);
             for (i=0; i<M; i++){
                 if (FABS(XI[0]+dxi*i) < 0.9*PI/(2.0*eps_t_sub)){
                     for (j=0; j<contspec_len; j+=M)
@@ -351,7 +371,8 @@ INT fnft_kdvv(
                 }
                 if (loc < K_sub){
                     bound_states[i] = (scl_num*bound_states[i] - bound_states_sub[loc])/scl_den;
-                    if (ds_type_opt == kdvv_dstype_RESIDUES || ds_type_opt == kdvv_dstype_BOTH){
+                    if (normconsts_or_residues != NULL &&
+                            (ds_type_opt == kdvv_dstype_RESIDUES || ds_type_opt == kdvv_dstype_BOTH)) {
                         // Computing aprimes from residues and norming constants
                         normconsts_or_residues_reserve[K+i] = normconsts_or_residues_reserve[i]/normconsts_or_residues_reserve[K+i];
                         normconsts_or_residues_sub[K_sub+loc] = normconsts_or_residues_sub[loc]/normconsts_or_residues_sub[K_sub+loc];
@@ -362,10 +383,10 @@ INT fnft_kdvv(
                     }
                 }
             }
-            if (ds_type_opt == kdvv_dstype_RESIDUES)
-                memcpy(normconsts_or_residues,normconsts_or_residues_reserve+K,K* sizeof(COMPLEX));
-            else if(ds_type_opt == kdvv_dstype_BOTH)
-                memcpy(normconsts_or_residues,normconsts_or_residues_reserve,2*K* sizeof(COMPLEX));
+        }
+        if (normconsts_or_residues_reserve != normconsts_or_residues && *K_ptr != 0) {
+            memcpy(normconsts_or_residues, normconsts_or_residues_reserve + *K_ptr,
+                    *K_ptr * sizeof(COMPLEX));
         }
     }
 
@@ -582,17 +603,16 @@ static inline INT kdvv_compute_boundstates(
                 ret_code = E_ASSERTION_FAILED;
                 goto leave_fun;
             }
-            UINT M = 0;
-            if (opts->grid_spacing > 0) {
-                M = CEIL(dist/opts->grid_spacing);
-                if (M<2) {
-                    *K_ptr = 0;
-                    goto leave_fun;
-                }   
-            } else {
+            if (!(opts->grid_spacing > 0)) {
                 ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
                 goto leave_fun;
             }
+            const REAL n = CEIL(dist/opts->grid_spacing) + 1;
+            if (!(n >= 2 && n < (REAL)(SIZE_MAX / (4*sizeof(COMPLEX))))) {
+                ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
+                goto leave_fun;
+            }
+            const UINT M = (UINT)n;
             COMPLEX const eps_xi = I*dist/(M - 1);
             xi = malloc(M * sizeof(COMPLEX));
             if (xi == NULL) {
@@ -600,10 +620,12 @@ static inline INT kdvv_compute_boundstates(
                 goto leave_fun;
             }
 
-            xi[0] = I*nexttoward(bounding_box[2],bounding_box[3]);
+            // Shift both endpoints inward equally to avoid overflow in 1/xi near zero.
+            const REAL upper = nexttoward(bounding_box[3],bounding_box[2]);
+            xi[0] = I*(bounding_box[3] - upper);
             for (i = 1; i < M-1; i++)
                 xi[i] = I * CIMAG(eps_xi*i);
-            xi[M-1] = I*nexttoward(bounding_box[3],bounding_box[2]);
+            xi[M-1] = I*upper;
 
             // Allocate memory for call to kdv_scatter_matrix
             scatter_coeffs = malloc(4 * M * sizeof(COMPLEX));
@@ -627,14 +649,16 @@ static inline INT kdvv_compute_boundstates(
             K=0;
             for (i = 0; i < M; i++) {
                 if (scatter_coeffs[4*i]==0) {
-                    if (K>=*K_ptr) { // Lucky us: Exact bound state found
+                    // Lucky us: Exact bound state found
+                    if (K>=*K_ptr) {          
                         ret_code = E_OTHER("More than *K_ptr initial guesses for bound states found. Increase *K_ptr and try again.")
                         CHECK_RETCODE(ret_code, leave_fun);
                     }
                     bound_states[K]=xi[i];
                     K++;
                 } else if ( i>0 && CREAL(scatter_coeffs[4*i])*CREAL(scatter_coeffs[4*(i-1)])<0) {
-                    if (K>=*K_ptr) { // Bound state between this sample and the previous
+                    // Bound state between this sample and the previous
+                    if (K>=*K_ptr) { 
                         ret_code = E_OTHER("More than *K_ptr initial guesses for bound states found. Increase *K_ptr and try again.")
                         CHECK_RETCODE(ret_code, leave_fun);
                     }
@@ -649,7 +673,7 @@ static inline INT kdvv_compute_boundstates(
                         // With normalization, taking the scaling factors l[i]=log_scaling_factors[i]
                         // into account, we get
                         //    
-                        //  [Eq 1]  (xi[i]*2^l[i-1]*a[i-1] - xi[i]*2^l[i]*a[i-1])/(2^l[i]*a[i] - 2^l[i-1]*a[i-1]),
+                        //  [Eq 1]  (xi[i-1]*2^l[i]*a[i] - xi[i]*2^l[i-1]*a[i-1])/(2^l[i]*a[i] - 2^l[i-1]*a[i-1]),
                         //
                         // where the hat indicates a power. To use the true values of the scattering
                         // function a(xi), the scaling factors used in the code below should be
@@ -658,9 +682,9 @@ static inline INT kdvv_compute_boundstates(
                         //  scl2 = POW(2, log_scaling_factors[i-1]);
                         //
                         // However, this can quickly lead to overflow problems. By multiplying both
-                        // the numerator and denominator in Eq 1 with the factor 2^-(l[i]-l[i-1])/2,
+                        // the numerator and denominator in Eq 1 with the factor 2^(-(l[i]+l[i-1])/2),
                         // we instead arrive at the following scaling factors.
-                        const REAL s = (log_scaling_factors[i]-log_scaling_factors[i-1])/2;
+                        const REAL s = (log_scaling_factors[i]-log_scaling_factors[i-1])/2.0;
                         scl1 = POW(2, s);
                         scl2 = POW(2, -s);
                     }
@@ -677,6 +701,13 @@ static inline INT kdvv_compute_boundstates(
 
             ret_code = kdvv_refine_bound_states_newton(D, q, r, T, K, bound_states,
                     opts_slow.discretization, opts_slow.niter, bounding_box, opts_slow.normalization_flag);
+            CHECK_RETCODE(ret_code, leave_fun);
+
+            break;
+
+        case kdvv_bsloc_ACCOUNTING:
+
+            ret_code = kdvv_localize_bound_states_using_accounting(D, q, T, &bounding_box[2], 100*EPSILON, &K, bound_states, opts_slow.discretization);
             CHECK_RETCODE(ret_code, leave_fun);
 
             break;
@@ -1027,6 +1058,8 @@ static inline INT kdvv_refine_bound_states_newton(
                 break; // next line will cause an error if it is of higher order
             if (aprime_val == 0.0)
                 return E_DIV_BY_ZERO;
+            if (a_val != a_val || aprime_val != aprime_val) // got a NaN, likely due
+                break;                                      // to numerical issues
 
             // Perform Newton updates: lam[i] <- lam[i] - a(lam[i])/a'(lam[i])
             // We don't have to scale a and a' by 2^W because that factor cancels.
@@ -1045,3 +1078,206 @@ static inline INT kdvv_refine_bound_states_newton(
     leave_fun:
         return ret_code;
 }
+
+// Auxiliary function to compute an accouting function, which tells us how many
+// bound states are larger than a given values of kappa. The routine implements
+// the second-order accounting function specified by the Equations 8, 14 and 16
+// of the paper
+// 
+//   "Reliable computation of the eigenvalues of the discrete KdV spectrum"
+//
+//   by Prins and Wahls, Applied Mathematics and Computation 433,
+//   Nov. 2022, https://doi.org/10.1016/j.amc.2022.127361
+// 
+// using the discretization in the Equations 11 and 12 (BO in C-basis).
+//
+// Note that that the routine requires kappa instead of E=kappa^2.
+static inline INT kdvv_accounting_function(const UINT D,
+                                           COMPLEX const * const q,
+                                           const REAL eps_t,
+                                           const REAL kappa,
+                                           UINT * const s_ptr)
+{
+    const REAL kappa_square = kappa*kappa;
+
+    UINT s = 0;
+
+    // initialize phi (Eq. 9)
+
+    //REAL phi1 = EXP(kappa*(T[0] - 0.5*eps_t));
+    //REAL phi2 = phi1*kappa;
+    //(the exponential factor is not needed because we rescale below)
+    REAL phi1 = 1;
+    REAL phi2 = kappa;
+
+    for (UINT n=0; n<D; n++) {
+
+        // normalize phi so that the maximum absolute value of phi1 and
+        // phi2 is in the interval [1,2) to avoid numerical overflow
+        // this will not impact the zero-crossings
+        REAL abs_phi1 = FABS(phi1);
+        REAL abs_phi2 = FABS(phi2);
+        REAL max_abs;
+        if (abs_phi1 > abs_phi2)
+            max_abs = abs_phi1;
+        else
+            max_abs = abs_phi2;
+        const FNFT_REAL a = FNFT_FLOOR( FNFT_LOG2(max_abs) );
+        const FNFT_REAL scl = FNFT_POW( 2, -a );
+        phi1 *= scl;
+        phi2 *= scl;
+
+        // propagate phi (Eqs. 11 and 12) 
+        
+        const REAL phi1_old = phi1;
+        const REAL phi2_old = phi2;
+        const COMPLEX gamma = CSQRT(q[n] - kappa_square);
+        const COMPLEX gameps = gamma*eps_t;
+        const REAL tmp = CREAL(CCOS(gameps)); 
+
+        phi1 = tmp*phi1_old + eps_t*CREAL(misc_CSINC(gameps))*phi2_old;
+        phi2 = -CREAL(gamma*CSIN(gameps))*phi1_old + tmp*phi2_old;
+
+        // increase the accounting function (Eq. 14)
+
+        INT incr = 0;
+        if (phi1 >= 0)
+            incr = 1;
+        if (phi1_old >= 0)
+            incr -= 1;
+
+        if (CREAL(gameps*gameps) < 9) {
+            if (incr < 0)
+                incr *= -1;
+        } else {
+            const REAL th_u = ATAN2(CREAL(gamma)*phi1, phi2);
+            const REAL th_l = ATAN2(CREAL(gamma)*phi1_old, phi2_old);
+            incr += (INT)(2*ROUND((eps_t*CREAL(gamma) - th_u + th_l) / (2*FNFT_PI)));
+        }
+
+        if (incr>=0)
+            s += (UINT)incr;
+        else
+            return E_ASSERTION_FAILED;
+    }
+
+    // increase accouting function due to the upper tail (Eq. 16)
+    
+    if (phi1<0 && kappa*phi1+phi2>0)
+        s++;
+    if (phi1>=0 && kappa*phi1+phi2<0)
+        s++;
+
+    *s_ptr = s;
+    return SUCCESS;
+}
+
+// Auxiliary function that uses the accounting function to localize the bound states using bisection.
+static inline INT kdvv_localize_bound_states_using_accounting(const UINT D,
+                                                              COMPLEX const * const q,
+                                                              const REAL T[2],
+                                                              const REAL kappa_range[2],
+                                                              const REAL tol,
+                                                              UINT * const K_ptr,
+                                                              COMPLEX * const bound_states,
+                                                              kdv_discretization_t discretization_slow)
+{
+    if (D < 1)
+        return E_INVALID_ARGUMENT(D);
+    if (q == NULL)
+        return E_INVALID_ARGUMENT(q);
+    if (T[1] <= T[0])
+        return E_INVALID_ARGUMENT(T);
+    if (kappa_range == NULL)
+        return E_INVALID_ARGUMENT(kappa_range);
+    if (kappa_range[0] < 0)
+        return E_INVALID_ARGUMENT(kappa_range[0]);
+    if (kappa_range[1] <= kappa_range[0])
+        return E_INVALID_ARGUMENT(kappa_range[1]);
+    if (tol <= 0)
+        return E_INVALID_ARGUMENT(tol);
+    if (K_ptr == NULL)
+        return E_INVALID_ARGUMENT(K_ptr);
+    if (bound_states == NULL)
+        return E_INVALID_ARGUMENT(bound_states);
+
+    REAL eps_t;
+    switch (discretization_slow) {
+    case kdv_discretization_BO:
+    case kdv_discretization_BO_VANILLA: 
+        eps_t = (T[1] - T[0])/(D - 1);
+        break;
+    case kdv_discretization_CF4_2:
+    case kdv_discretization_CF4_2_VANILLA:
+        // The CF4_2 case can be reduced to the BO case. We only need to half the step size
+        // and pass the preprocessed samples. See Sec. 3.4 in Prins and Wahls, Appl. Math.
+        // Comput. 433, Nov. 2022. The given samples are already preprocessed, so that D here
+        // is twice the number of the original samples.
+        eps_t = (T[1] - T[0])/(D/2 - 1)/2;
+        break;
+    default:
+        return E_OTHER("Bound state localization using the accounting function does not work with the chosen discretization. Choose one of the BO, CF4_2, modal or XsplitY discretizations, or use another bound state localization method.");
+    }
+    
+    REAL lb = kappa_range[0];
+    REAL ub = kappa_range[1];
+
+    UINT sl = 0, su = 0, s = 0;
+
+    INT ret_code = kdvv_accounting_function(D, q, eps_t, lb, &sl);
+    CHECK_RETCODE(ret_code, leave_fun);
+
+    ret_code = kdvv_accounting_function(D, q, eps_t, ub, &su);
+    CHECK_RETCODE(ret_code, leave_fun);
+    const UINT s_at_kappa_range_one = su;
+    
+    const UINT K = sl - su; // number of eigenvalues in the interval
+    if (K>*K_ptr) {          
+        ret_code = E_OTHER("More than *K_ptr initial guesses for bound states found. Increase *K_ptr and try again.")
+        CHECK_RETCODE(ret_code, leave_fun);
+    }
+    *K_ptr = K;
+    INT warn_flag = 0;
+
+    for (UINT k=0; k<K; k++) {
+        REAL bracket_size_old = FNFT_INF;
+        while (1) {
+            const REAL kappa = 0.5*(lb + ub);
+            ret_code = kdvv_accounting_function(D, q, eps_t, kappa, &s);
+            CHECK_RETCODE(ret_code, leave_fun);
+
+            if (s == sl) {
+                lb = kappa;
+            } else {
+                ub = kappa;
+                su = s;
+            }
+            
+            const REAL bracket_size = ub-lb;
+            // abort if the bracket is small enough and contains exactly one eigenvalue
+            if (bracket_size<tol && sl-su==1) {
+                bound_states[k] = I*kappa;
+                lb = ub;
+                ub = kappa_range[1];
+
+                ret_code = kdvv_accounting_function(D, q, eps_t, lb, &sl);
+                CHECK_RETCODE(ret_code, leave_fun);
+                su = s_at_kappa_range_one;
+
+                break;
+            // or if the bracket size stops decreasing
+            } else if (bracket_size >= bracket_size_old) {
+                warn_flag = 1;
+                break;
+            }
+            bracket_size_old = bracket_size;
+        }
+    }
+
+    if (warn_flag)
+        WARN("Bracket size stopped decreasing at least once.");
+
+leave_fun:
+    return ret_code;
+}
+

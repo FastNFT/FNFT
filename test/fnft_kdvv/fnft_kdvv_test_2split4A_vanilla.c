@@ -14,7 +14,7 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2021.
+* Sander Wahls (TU Delft) 2017-2018, 2021; (KIT) 2023, 2025.
 * Peter J Prins (TU Delft) 2020.
 */
 #define FNFT_ENABLE_SHORT_NAMES
@@ -26,6 +26,7 @@ INT main()
 {
     INT ret_code;
     fnft_kdvv_opts_t opts = fnft_kdvv_default_opts();
+    opts.bound_state_localization = kdvv_bsloc_GRIDSEARCH_AND_REFINE;
     opts.grid_spacing = 0.01;
     opts.discretization = kdv_discretization_2SPLIT4A_VANILLA;
 

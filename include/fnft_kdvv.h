@@ -14,15 +14,15 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2023.
+* Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023, 2025-2027.
 * Shrinivas Chimmalgi (TU Delft) 2019-2020.
 * Peter J Prins (TU Delft) 2020-2021.
 */
 
 /**
  * @file fnft_kdvv.h
- * @brief Fast nonlinear Fourier transform for the vanishing nonlinear
- *  Schroedinger equation.
+ * @brief Fast nonlinear Fourier transform for the vanishing
+ *  Korteweg-de Vries equation.
  * @ingroup fnft
  */
 
@@ -48,24 +48,34 @@
  *  \endlink.
  *  The array bound_states passed to \link fnft_kdvv \endlink
  *  should contain the initial guesses and *K_ptr should specify the number of
- *  initial guesses. It is sufficient if bound_states and normconst_or_residues
- *  are of length *K_ptr in this case. This method can be very fast if good
- *  initial guesses for the bound states are available. The complexity is
+ *  initial guesses. An array of length *K_ptr is sufficient for bound_states.
+ *  If both norming constants and residues are requested, normconsts_or_residues
+ *  must be twice that length. This method can be very fast if good initial
+ *  guesses for the bound states are available. The complexity is
  *  \f$ O(niter (*K\_ptr) D) \f$. \n \n
  *  fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE: The algorithm evaluates \f$ a(\xi) \f$ on the grid
- *  \f$ \xi = \{j nexttoward(0,1), jh,2jh,3jh,\ldots,(M-3)jh\,(M-2)jh,j nexttoward((M-1)h,0)\}\f$,
- *  where \f$ h:= \sqrt{c \max_t q(t)} / (M-1)\f$, where \f$ c=1\f$ for all second order discretizations,
- *  `fnft_kdv_discretization_4SPLIT4A'/'B'('_VANILLA'), and `fnft_kdv_discretization_CF4_2`(`_VANILLA`);
+ *  \f$ \xi = j\{\delta,h,2h,\ldots,(M-2)h,b-\delta\}\f$,
+ *  where \f$ b:=\sqrt{c \max_t q(t)}\f$, \f$ h:=b/(M-1)\f$ and
+ *  \f$ \delta:=b-\mathrm{nexttoward}(b,0)\f$. Here \f$ c=1\f$ for all second order discretizations,
+ *  `fnft_kdv_discretization_4SPLIT4A`/`4SPLIT4B` (`_VANILLA`), and `fnft_kdv_discretization_CF4_2`(`_VANILLA`);
  *  \f$ c \f$ is approximately 2 for other discretizations. The constant \f$ M \f$ is chosen
  *  such that the distance between the neighboring grid points is not larger than the
  *  parameter \link fnft_kdvv_opts_t::grid_spacing \endlink. This parameter therefore must
  *  be set if this algorithm is used.
  *  The sign changes of \f$ a(\xi) \f$ on this grid are used as initial
- *  guesses for the bound states, which are then refined as in `fnft_kdvv_bsloc_NEWTON`.
+ *  guesses for the bound states, which are then refined as in `fnft_kdvv_bsloc_NEWTON`. \n \n
+ *  fnft_kdvv_bsloc_ACCOUNTING: An accounting function is combined with a bisection method
+ *  to localize the bound states. The method is very reliable and is guaranteed to find all
+ *  eigenvalues. Currently only works together with BO, CF4_2, MODAL and XSPLITYZ discretizations. See the
+ *  paper <a href="https://doi.org/10.1016/j.amc.2022.127361">&quot;Reliable computation of
+ *  the eigenvalues of the discrete KdV spectrum&quot;</a> by Prins and Wahls, Applied Mathematics
+ *  and Computation 433, No. 2022 for more information. We currently only use bisection. The full
+ *  algorithm from that paper, which additionally uses Newton refinements, is currently NOT implemented.
  */
 typedef enum {
     fnft_kdvv_bsloc_NEWTON,
-    fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE
+    fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE,
+    fnft_kdvv_bsloc_ACCOUNTING
 } fnft_kdvv_bsloc_t;
 
 /**
@@ -162,7 +172,7 @@ typedef enum {
  * @var fnft_kdvv_opts_t::grid_spacing
  *   Grid spacing parameter for the fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE method,
  *   where the number of grid points is chosen such that the distance between two
- *   consequtive grid points is not larger than grid_spacing, which has to be
+ *   consecutive grid points is not larger than grid_spacing, which has to be
  *   positive. This option has to be set if GRIDSEARCH_AND_REFINE is used. */
 typedef struct {
     fnft_kdvv_bsloc_t bound_state_localization;
@@ -180,16 +190,15 @@ typedef struct {
  * default settings.
  *
  * @returns A \link fnft_kdvv_opts_t \endlink object with the following options.\n
- *  bound_state_filtering = fnft_kdvv_bsfilt_FULL\n
- *  bound_state_localization = fnft_kdvv_bsloc_SUBSAMPLE_AND_REFINE\n
+ *  bound_state_localization = fnft_kdvv_bsloc_ACCOUNTING\n
  *  niter = 10\n
  *  discspec_type = fnft_kdvv_dstype_NORMING_CONSTANTS\n
  *  contspec_type = fnft_kdvv_cstype_REFLECTION_COEFFICIENT\n
  *  normalization_flag = 1\n
  *  discretization = fnft_kdv_discretization_2SPLIT4B\n
  *  richardson_extrapolation_flag = 0\n
- *
-  * @ingroup fnft
+ *  grid_spacing = 0
+ * @ingroup fnft
  */
 fnft_kdvv_opts_t fnft_kdvv_default_opts();
 
@@ -204,21 +213,25 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  * Phys. Rev. Lett., 1967</a>)
  * for initial conditions with vanishing boundaries
  * \f[ \lim_{t\to \pm \infty }q(x_0,t) = 0 \text{ sufficiently rapidly.} \f]
- * Fast algorithms are used if the discretization supports it.
- * \n
+ * Fast algorithms are used for the continuous spectrum if the discretization supports it.
  * The main references are:
  *      - Wahls and Poor,<a href="http://dx.doi.org/10.1109/ICASSP.2013.6638772">&quot;Introducing the fast nonlinear Fourier transform,&quot;</a> Proc. ICASSP 2013.
  *      - Wahls and Poor, <a href="http://dx.doi.org/10.1109/TIT.2015.2485944">&quot;Fast numerical nonlinear Fourier transforms,&quot;</a> IEEE Trans. Inform. Theor. 61(12), 2015.
  *      - Prins and Wahls, <a href="https://doi.org/10.1109/ICASSP.2018.8461708">&quot; Higher order exponential splittings for the fast non-linear Fourier transform of the KdV equation,&quot; </a>Proc. ICASSP 2018, pp. 4524-4528
  *
- * The routine also utilizes ideas from the following papers:
+ * The discrete spectrum is found using conventional algorithms. The default algorithm for the bound states is a partial implementation of
+ *      - Prins and Wahls, <a href="https://doi.org/10.1016/j.amc.2022.127361">&quot;Reliable computation of the eigenvalues of the discrete KdV spectrum,&quot;</a> Appl. Math. Comput. 433, Nov. 2022
+ *
+ * that implements only bisection, not Newton refinements. Alternatively, a grid search with Newton refinements can be used. For the norming constants, the approach from
+ *      - Prins and Wahls, <a href="https://doi.org/10.1109/ACCESS.2019.2932256">&quot; Soliton Phase Shift Calculation for the Korteweg–De Vries Equation,&quot;</a> IEEE Access, vol. 7, pp. 122914--122930, July 2019.
+ *
+ * is used. The routine also utilizes ideas from the following papers:
  *      - Boffetta and Osborne, <a href="https://doi.org/10.1016/0021-9991(92)90370-E">&quot;Computation of the direct scattering transform for the nonlinear Schroedinger equation,&quot;</a> J. Comput. Phys. 102(2), 1992.
  *      - Aref, <a href="https://arxiv.org/abs/1605.06328">&quot;Control and Detection of Discrete Spectral Amplitudes in Nonlinear Fourier Spectrum,&quot;</a> Preprint, arXiv:1605.06328 [math.NA], May 2016.
  *      - Hari and Kschischang, <a href="https://doi.org/10.1109/JLT.2016.2577702">&quot;Bi-Directional Algorithm for Computing Discrete Spectral Amplitudes in the NFT,&quot; </a>J. Lightwave Technol. 34(15), 2016.
  *      - Aref et al., <a href="https://doi.org/10.1109/JLT.2018.2794475">"Modulation Over Nonlinear Fourier Spectrum: Continuous and Discrete Spectrum"</a>, J. Lightwave Technol. 36(6), 2018.
- *      - Aurentz et al., <a href="https://arxiv.org/abs/1611.02435">&quot;Roots of Polynomials: on twisted QR methods for companion matrices and pencils,&quot;</a> Preprint, arXiv:1611.02435 [math.NA]</a>, Dec. 2016.
+ *      - Aurentz et al., <a href="https://arxiv.org/abs/1611.02435">&quot;Roots of Polynomials: on twisted QR methods for companion matrices and pencils,&quot;</a> Preprint, arXiv:1611.02435 [math.NA], Dec. 2016.
  *      - Chimmalgi, Prins and Wahls, <a href="https://doi.org/10.1109/ACCESS.2019.2945480">&quot;Fast Nonlinear Fourier Transform Algorithms Using Higher Order Exponential Integrators,&quot;</a> IEEE Access 7, 2019.
- *      - Prins and Wahls, <a href="https://doi.org/10.1109/ACCESS.2019.2932256">&quot; Soliton Phase Shift Calculation for the Korteweg–De Vries Equation,&quot;</a> IEEE Access, vol. 7, pp. 122914--122930, July 2019.
  *      - Medvedev, Vaseva, Chekhovskoy and  Fedoruk, <a href="https://doi.org/10.1364/OE.377140">&quot; Exponential fourth order schemes for direct Zakharov-Shabat problem,&quot;</a> Optics Express, vol. 28, pp. 20--39, 2020.
  *
  * The routine supports all discretizations of type \link fnft_kdv_discretization_t \endlink. The following discretizations use fast
@@ -245,7 +258,7 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  *       - fnft_kdv_discretization_4SPLIT4A(_VANILLA)
  *       - fnft_kdv_discretization_4SPLIT4B(_VANILLA)
  *
- * The discretizations nft_kdv_discretization_2SPLIT2_MODAL(_VANILLA) require that q[i] * eps_t^2 is unequal to -1 for all samples i.
+ * The discretizations nft_kdv_discretization_2SPLIT2_MODAL(_VANILLA) require that `q[i] * eps_t^2` is unequal to `-1` for all samples `q[i]`, where `eps_t` is the step size in the time domain.
  *
  * The following discretizations use classical algorithms which have a computational
  * complexity of \f$ \mathcal{O}(D^2)\f$ for \f$ D\f$ point continuous spectrum given \f$ D\f$ samples:
@@ -258,7 +271,7 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  *       - fnft_kdv_discretization_TES4(_VANILLA)
  *
  * The accuray of the computed quantities for a given signal depends primarily on the number of samples \f$ D\f$ and the numerical method. When the exact spectrum is
- * is know, the accuracy can be quantified by defining a suitable error. The error usually decreases with increasing \f$ D\f$ assuming everthing else remains the same.
+ * known, the accuracy can be quantified by defining a suitable error. The error usually decreases with increasing \f$ D\f$ assuming everthing else remains the same.
  * The rate at which the error decreases with increase in \f$ D\f$ is known as the order of the method. The orders of the various discretizations can be found at \link fnft_kdv_discretization_t \endlink.
  * The orders of the discretizations which use exponential splitting schemes should be the same as their base methods but can deviate when accuracy of the splitting scheme is low.
  *
@@ -266,7 +279,7 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  * may increase by two instead of one. On the other hand for discontinuous signals it maybe deterimental to apply Richardson extrapolation. It is observed that Richardson extrapolation has no effect on the order of the residues and norming constants, except for the following case:
  *       - CF5_3, residues and norming constants have order six instead of five.
  *
- * @param[in] D Number of samples
+ * @param[in] D Number of samples (>=2 or >=3 with Richardson extrapolation)
  * @param[in] q Array of length D, contains samples \f$ q(t_n)=q(x_0, t_n) \f$,
  *  where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$ and \f$n=0,1,\dots,D-1\f$, of
  *  the to-be-transformed signal in ascending order
@@ -292,10 +305,9 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  * @param[in,out] K_ptr Upon entry, *K_ptr should contain the length of the array
  *  bound_states. Upon return, *K_ptr contains the number of actually detected
  *  bound states. If the length of the array bound_states was not sufficient
- *  to store all of the detected bound states, a warning is printed and as many
- *  bound states as possible are returned instead. Note that in order to skip
- *  the computation of the bound states completely, it is not sufficient to pass
- *  *K_ptr==0. Instead, one needs to pass bound_states==NULL.
+ *  to store all of the detected bound states, grid search and accounting
+ *  return an error. To skip the computation of the bound states completely,
+ *  pass bound_states==NULL or set *K_ptr==0.
  * @param[in,out] bound_states Array. Upon entry, only if the option
  *  `bound_state_localization=fnft_kdvv_bsloc_NEWTON` is passed, this array should
  *  contain initial guesses for the bound states. (These initial guesses should
@@ -305,13 +317,14 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  *  If NULL is passed instead, the discrete spectrum will not be computed.
  *  Has to be preallocated by the user. The user can choose an arbitrary
  *  length. Typically, D is a good choice.
- * @param[out] normconsts_or_residues Array of the same length as bound_states. Upon
- *  return, the routine has stored the residues (aka spectral amplitudes)
+ * @param[out] normconsts_or_residues Array of the same length as bound_states,
+ *  or twice that length for fnft_kdvv_dstype_BOTH. For fnft_kdvv_dstype_RESIDUES,
+ *  the routine stores the residues (aka spectral amplitudes)
  *  \f$\rho_k = b_k\big/ \frac{da(\lambda_k)}{d\lambda}\f$ in the
  *  first *K_ptr entries of this array. By passing a proper opts, it is also
- *  possible to store the norming constants (the '\f$ b_k \f$') or both. Has to
- *  be pre-allocated by the user. If NULL is passed instead, the residues
- *  will not be computed.
+ *  possible to store the norming constants (the '\f$ b_k \f$', default) or both. Has to
+ *  be pre-allocated by the user. If NULL is passed instead, neither output
+ *  will be computed.
  * @param[in] opts Pointer to a \link fnft_kdvv_opts_t \endlink object. The object
  *  can be used to modify the behavior of the routine. Use
  *  the routine \link fnft_kdvv_default_opts \endlink
@@ -330,10 +343,10 @@ FNFT_INT fnft_kdvv(const FNFT_UINT D, FNFT_COMPLEX const * const q,
     FNFT_COMPLEX * const normconsts_or_residues, //const FNFT_INT kappa,
     fnft_kdvv_opts_t *opts);
 
-
 #ifdef FNFT_ENABLE_SHORT_NAMES
 #define kdvv_bsloc_NEWTON fnft_kdvv_bsloc_NEWTON
 #define kdvv_bsloc_GRIDSEARCH_AND_REFINE fnft_kdvv_bsloc_GRIDSEARCH_AND_REFINE
+#define kdvv_bsloc_ACCOUNTING fnft_kdvv_bsloc_ACCOUNTING
 #define kdvv_dstype_NORMING_CONSTANTS fnft_kdvv_dstype_NORMING_CONSTANTS
 #define kdvv_dstype_RESIDUES fnft_kdvv_dstype_RESIDUES
 #define kdvv_dstype_BOTH fnft_kdvv_dstype_BOTH

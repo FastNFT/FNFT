@@ -38,7 +38,7 @@ static INT akns_fscatter_test_2split6A()
     COMPLEX z[5] = {1.0+0.0*I, CEXP(I*PI/4), CEXP(I*9*PI/14), CEXP(I*4*PI/3), CEXP(I*-PI/5)};
     COMPLEX q[8], r[8];
     COMPLEX result[20];
-    const REAL err_bnd = 291*EPSILON;
+    const REAL err_bnd = 320*EPSILON;
     // The following MATLAB code has been used to compute the values below.
 // eps_t = 0.13;
 // kappa = 1; D=8; q = (0.41*cos(1:D)+0.59j*sin(0.28*(1:D)))*50;

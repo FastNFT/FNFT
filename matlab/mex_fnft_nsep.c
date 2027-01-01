@@ -14,13 +14,16 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2020-2021.
+* Sander Wahls (TU Delft) 2017-2018, 2020-2021; (KIT) 2023, 2025-2027.
 * Shrinivas Chimmalgi (TU Delft) 2020.
 */
 
+#include <stddef.h>
 #include <string.h>
 #include "mex.h"
+#ifndef SKIP_MATRIX_H
 #include "matrix.h"
+#endif
 #include "fnft_nsep.h"
 
 void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
@@ -39,23 +42,24 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
     size_t i, j;
     ptrdiff_t k;
     double *re, *im;
-    double *msr, *msi, *asr, *asi;
     char msg[256]; // buffer for error messages
     fnft_nsep_opts_t opts;
     int ret_code;
 
     /* To suppress unused parameter warning */
+    
     (void) nlhs;
 
     /* Check types and dimensions of the first three inputs: q, T, kappa */
+    
     if (nrhs < 3)
         mexErrMsgTxt("At least three inputs expected.");
-    if ( !mxIsComplex(prhs[0]) || mxGetM(prhs[0]) != 1)
-        mexErrMsgTxt("First input q should be a complex row vector. Try passing complex(q).");
-    if ( !mxIsDouble(prhs[1]) || mxGetM(prhs[1]) != 1 || mxGetN(prhs[1]) != 2 )
-        mexErrMsgTxt("Second input T should be a double 1x2 vector.");
-    if ( !mxIsDouble(prhs[2]) || mxGetNumberOfElements(prhs[2]) != 1 )
-        mexErrMsgTxt("Third input kappa should be a scalar.");
+    if ( !mxIsDouble(prhs[0]) || !mxIsComplex(prhs[0]) || mxGetM(prhs[0]) != 1)
+        mexErrMsgTxt("First input q should be a complex row vector (double precision). Try passing complex(double(q(:)')).");
+    if ( !mxIsDouble(prhs[1]) || mxIsComplex(prhs[1]) || mxGetM(prhs[1]) != 1 || mxGetN(prhs[1]) != 2 )
+        mexErrMsgTxt("Second input T should be a real 1x2 vector (double precision).");
+    if ( !mxIsDouble(prhs[2]) || mxIsComplex(prhs[2]) || mxGetNumberOfElements(prhs[2]) != 1 )
+        mexErrMsgTxt("Third input kappa should be a real scalar (double precision).");
 
     D = mxGetNumberOfElements(prhs[0]);
     K = D;
@@ -64,6 +68,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
     kappa = (int)mxGetScalar(prhs[2]);
 
     /* Check values of first three inputs */
+    
     if ( D<2 || (D & (D-1)) != 0 )
         mexErrMsgTxt("Length of the first input q should be >=2 and a power of two.");
     if ( T[0] >= T[1] )
@@ -72,12 +77,15 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         mexErrMsgTxt("Third input kappa should be +1.0 or -1.0.");
 
     // Default options for fnft_nsep
+    
     opts = fnft_nsep_default_opts();
 
     /* Redirect FNFT error messages and warnings to Matlabs command window */
+    
     fnft_errwarn_setprintf(mexPrintf);
 
     /* Check remaining inputs, if any */
+    
     for (k=3; k<nrhs; k++) {
 
         /* Check if current input is a string as desired and convert it */
@@ -102,7 +110,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             opts.filtering = fnft_nsep_filt_MANUAL;
 
             /* Extract bounding box for manual filltering */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetM(prhs[k+1]) != 1 || mxGetN(prhs[k+1]) != 4) {
                 snprintf(msg, sizeof msg, "'filt_manual' should be followed by a real row vector of length four. See the help.");
                 goto on_error;
@@ -118,7 +126,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "points_per_spine") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'points_per_spine' should be followed by non-negative real number. See the help.");
@@ -129,7 +137,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "phase_shift") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1) {
                 snprintf(msg, sizeof msg, "'phase_shift' should be followed by a real number. See the help.");
                 goto on_error;
@@ -137,7 +145,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             phase_shift = (FNFT_REAL)mxGetScalar(prhs[k+1]);
             k++;
 
-        }else if ( strcmp(str, "loc_mixed") == 0 ) {
+        } else if ( strcmp(str, "loc_mixed") == 0 ) {
 
             opts.localization = fnft_nsep_loc_MIXED;
 
@@ -152,7 +160,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             /* Extract initial guesses for the main spectrum */
             if (k+1 == nrhs || 
                     (!mxIsEmpty(prhs[k+1]) &&
-                        (!mxIsComplex(prhs[k+1]) || mxGetM(prhs[k+1]) != 1))) {
+                        (!mxIsDouble(prhs[k+1]) || !mxIsComplex(prhs[k+1]) || mxGetM(prhs[k+1]) != 1))) {
                 snprintf(msg, sizeof msg, "'loc_newton' should be followed by two complex row vectors of initial guesses for the main and auxiliary spectrum, respectively. Try passing complex(...).");
                 goto on_error;
             }
@@ -170,7 +178,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             /* Extract initial guesses for the aux spectrum */
             if (k+2 == nrhs || 
                     (!mxIsEmpty(prhs[k+2]) &&
-                        (!mxIsComplex(prhs[k+2]) || mxGetM(prhs[k+2]) != 1))) {
+                        (!mxIsDouble(prhs[k+2]) || !mxIsComplex(prhs[k+2]) || mxGetM(prhs[k+2]) != 1))) {
                 snprintf(msg, sizeof msg, "'loc_newton' should be followed by two complex row vectors of initial guesses for the main and auxiliary spectrum, respectively. Try passing complex(...).");
                 goto on_error;
             }
@@ -196,7 +204,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "loc_max_evals") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'loc_max_evals' should be followed by non-negative real number. See the help.");
@@ -207,7 +215,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "loc_Dsub") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'loc_Dsub' should be followed by non-negative real number. See the help.");
@@ -252,6 +260,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
     }
 
     /* Allocate memory */
+    
     q = mxMalloc(D * sizeof(double complex));
     if (M > 0)
         sheet_indices = mxMalloc(M * sizeof(int));
@@ -269,19 +278,15 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         K /= opts.points_per_spine;
     }
 
-    if ( q == NULL || (K>0 && main_spec == NULL) || (M > 0 && aux_spec == NULL)
-         || (M > 0 && sheet_indices == NULL) ) {
-        snprintf(msg, sizeof msg, "Out of memory.");
-        goto on_error;
-    }
-
     /* Convert input */
+    
     re = mxGetPr(prhs[0]);
     im = mxGetPi(prhs[0]);
     for (i=0; i<D; i++)
         q[i] = re[i] + I*im[i];
 
     /* Call the C routine */
+    
     ret_code = fnft_nsep(D, q, T, phase_shift, &K, main_spec, &M, aux_spec, NULL, kappa,
         &opts);
     if (ret_code != FNFT_SUCCESS) {
@@ -290,25 +295,28 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         goto on_error;
     }
 
-    /* Allocate memory for the outputs */
+    /* Allocate memory and convert outputs */
+    
     plhs[0] = mxCreateDoubleMatrix(1, K, mxCOMPLEX);
-    plhs[1] = mxCreateDoubleMatrix(1, M, mxCOMPLEX);
-
-    /* Convert outputs */
-    msr = mxGetPr(plhs[0]);
-    msi = mxGetPi(plhs[0]);
-    asr = mxGetPr(plhs[1]);
-    asi = mxGetPi(plhs[1]);
+    re = mxGetPr(plhs[0]);
+    im = mxGetPi(plhs[0]);
     for (i=0; i<K; i++) {
-        msr[i] = creal(main_spec[i]);
-        msi[i] = cimag(main_spec[i]);
+        re[i] = creal(main_spec[i]);
+        im[i] = cimag(main_spec[i]);
     }
-    for (i=0; i<M; i++) {
-        asr[i] = creal(aux_spec[i]);
-        asi[i] = cimag(aux_spec[i]);
+    
+    if (nlhs >= 2) { 
+        plhs[1] = mxCreateDoubleMatrix(1, M, mxCOMPLEX);
+        re = mxGetPr(plhs[1]);
+        im = mxGetPi(plhs[1]);
+        for (i=0; i<M; i++) {
+            re[i] = creal(aux_spec[i]);
+            im[i] = cimag(aux_spec[i]);
+        }
     }
 
     /* Free memory that is no longer needed */
+    
     mxFree(q);
     mxFree(main_spec);
     mxFree(aux_spec);

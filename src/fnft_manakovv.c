@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2017-2018, 2020.
+ * Sander Wahls (TU Delft) 2017-2018, 2020; (KIT) 2023, 2027.
  * Shrinivas Chimmalgi (TU Delft) 2017-2020.
  * Marius Brehler (TU Dortmund) 2018.
  * Peter J Prins (TU Delft) 2020.
@@ -158,6 +158,11 @@ INT fnft_manakovv(
 	}
 	if (opts == NULL)
 		opts = &default_opts;
+	if (kappa == +1 && bound_states != NULL && opts->Dsub > D)
+		return E_INVALID_ARGUMENT(opts->Dsub);
+	// For D=2, both grids have the same spacing, so the Richardson denominator is zero.
+	if (D < 3 && opts->richardson_extrapolation_flag == 1)
+		return E_INVALID_ARGUMENT(D);
 
 	// This switch checks for incompatible bound_state_localization options
     switch (opts->discretization) {
@@ -201,7 +206,7 @@ INT fnft_manakovv(
 
 	if (opts->richardson_extrapolation_flag == 1) {
 		ds_type_opt = opts->discspec_type;
-		if (ds_type_opt == manakovv_dstype_RESIDUES) {
+		if (bound_states != NULL && ds_type_opt == manakovv_dstype_RESIDUES) {
 			opts->discspec_type = manakovv_dstype_BOTH;
 			normconsts_or_residues_reserve = malloc(*K_ptr * 2 * sizeof(COMPLEX));
 			if (normconsts_or_residues_reserve == NULL) {
@@ -239,9 +244,9 @@ INT fnft_manakovv(
 
 		Dsub = opts->Dsub;
         if (Dsub == 0) // The user wants us to determine Dsub
-            Dsub = SQRT(D * LOG2(D) * LOG2(D));
-        UINT nskip_per_step = ROUND((REAL)D / Dsub);
-        Dsub = ROUND((REAL)D / nskip_per_step); // actual Dsub
+            Dsub = (UINT)SQRT(D * LOG2(D) * LOG2(D));
+        UINT nskip_per_step = (UINT)ROUND((REAL)D / Dsub);
+        Dsub = (UINT)ROUND((REAL)D / nskip_per_step); // actual Dsub
 
 		ret_code = manakov_discretization_preprocess_signal(D, q1, q2, eps_t, &Dsub, &q1sub_preprocessed, &q2sub_preprocessed,
                 first_last_index, opts->discretization);
@@ -289,11 +294,11 @@ INT fnft_manakovv(
 		// preprocessed as required for the discretization. This is
 		// required for obtaining a second approximation of the spectrum
 		// which will be used for Richardson extrapolation.
-		Dsub = (UINT)CEIL(D / 2);
-        if (q1sub_preprocessed != NULL)
-            free(q1sub_preprocessed);
-        if (q2sub_preprocessed != NULL)
-            free(q2sub_preprocessed);
+		Dsub = (UINT)CEIL(D / 2.0);
+        free(q1sub_preprocessed);
+        q1sub_preprocessed = NULL;
+        free(q2sub_preprocessed);
+        q2sub_preprocessed = NULL;
 		ret_code = manakov_discretization_preprocess_signal(D, q1, q2, eps_t, &Dsub, &q1sub_preprocessed, &q2sub_preprocessed,
 			first_last_index, opts->discretization);
 		CHECK_RETCODE(ret_code, leave_fun);
@@ -314,8 +319,8 @@ INT fnft_manakovv(
 		// Richardson extrapolation of the continuous spectrum
 		REAL const scl_num = POW(eps_t_sub / eps_t, method_order);
 		REAL const scl_den = scl_num - 1.0;
-		REAL const dxi = (XI[1] - XI[0]) / (M - 1);
 		if (contspec != NULL && M > 0) {
+		    REAL const dxi = M > 1 ? (XI[1] - XI[0]) / (M - 1) : 0;
 			for (i = 0; i < M; i++) {
 				if (FABS(XI[0] + dxi * i) < 0.9 * PI / (2.0 * eps_t_sub)) {
 					for (j = 0; j < contspec_len; j += M)
@@ -541,8 +546,7 @@ static inline INT manakovv_compute_contspec(
 	}
 	D_given = D / upsampling_factor;
 	const REAL eps_t = (T[1] - T[0]) / (D_given - 1);
-	const REAL eps_xi = (XI[1] - XI[0]) / (M - 1);
-
+	const REAL eps_xi = M > 1 ? (XI[1] - XI[0]) / (M - 1) : 0;
 
 	// Build xi-grid which is required for applying boundary conditions
 	xi = malloc(M * sizeof(COMPLEX));

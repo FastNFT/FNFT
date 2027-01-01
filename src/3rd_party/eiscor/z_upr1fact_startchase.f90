@@ -1,3 +1,7 @@
+! See LICENSE.md for the original EISCOR copyright notice.
+! This file was modified for FNFT to avoid reading P(1) when N = 2.
+! Sander Wahls (KIT) 2027.
+
 #include "eiscor.h"
 !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 !
@@ -58,7 +62,7 @@ subroutine z_upr1fact_startchase(VEC,N,P,Q,D,C,B,M,V,ITCNT,G)
   
   ! compute variables
   integer :: ir1, ir2, id1, id2
-  logical :: tp(2)
+  logical :: tp(2), first_flag
   real(8) :: Ginv(3)
   real(8) :: tq(6), td(6), tc(9), tb(9)
   complex(8) :: shift, A(2,2)
@@ -111,8 +115,12 @@ subroutine z_upr1fact_startchase(VEC,N,P,Q,D,C,B,M,V,ITCNT,G)
 !print*," shift =",shift
 !print*,""
 
+  ! P is empty for N = 2 (EISCOR issue #86)
+  first_flag = .FALSE.
+  if (N.GT.2) first_flag = P(1)
+
   ! build bulge
-  call z_upr1fact_buildbulge(P(1),Q(1:3),D(1:4),C(1:6),B(1:6),shift,G)
+  call z_upr1fact_buildbulge(first_flag,Q(1:3),D(1:4),C(1:6),B(1:6),shift,G)
 
   ! set Ginv
   Ginv(1) = G(1)
@@ -133,7 +141,7 @@ subroutine z_upr1fact_startchase(VEC,N,P,Q,D,C,B,M,V,ITCNT,G)
   
   ! initialize turnover 
   ! hess
-  if (.NOT.P(1)) then
+  if (.NOT.first_flag) then
   
     ! fuse Ginv and Q, Ginv is now a diagonal rotation
     call z_rot3_fusion(.FALSE.,Ginv,Q(1:3))

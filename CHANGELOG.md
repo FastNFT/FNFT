@@ -1,6 +1,35 @@
 # Changelog
 
-## [0.5.0]
+## [0.6.0] -- 2027-01-01
+
+### Added
+
+- An NFT routine fnft_kdvp for the periodic KdV equation was added, together with the routines fnft_kdvp_ampmodfreq and fnft_kdvp_floquet.
+- A routine fnft_kdvv_inverse for the inverse NFT of the vanishing KdV equation was added (purely discrete spectra only).
+- The routine fnft_kdvv now supports bound state localization using an accounting function.
+- The Matlab interface was updated accordingly and now also supports GNU Octave.
+- A CMake option OPTIMIZE_FOR_DEBUGGING was added for GCC and GFortran.
+
+### Changed
+
+- The accounting function method is now the default for bound state localization in fnft_kdvv.
+- The Matlab interface now explicitly checks for double precision inputs and distinguishes between real and complex inputs.
+
+### Fixed
+
+- Fixed the initialization of normalization factors used to compute norming constants in fnft__akns_scatter_bound_states.
+- Newton refinements in fnft_kdvv now check for NaNs.
+- Incorrect allocation of an unrequested output in mex_fnft_nsep.
+- Several bugs related to Richardson extrapolation in fnft_kdvv, fnft_nsev and fnft_manakovv were fixed.
+- Several bugs in the Newton refinements in fnft_nsev were fixed.
+- Several bugs in the grid searches in fnft_kdvp and fnft_kdvv were fixed.
+- Several bugs in the handling of certain inputs in fnft_manakovv were fixed.
+- An out-of-bounds read in the bundled EISCOR library was fixed.
+- When FFTW was installed, CMake passed it to the linker even if ENABLE_FFTW was OFF.
+- Several bugs in the polynomial multiplication routines for zero or one factor were fixed.
+- Fixed that some tests were segfaulting with MinGW under Windows.
+
+## [0.5.0] -- 2023-07-19
 
 ### Added
 

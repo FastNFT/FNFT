@@ -14,7 +14,7 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2020-21.
+* Sander Wahls (TU Delft) 2017-2018, 2020-21; (KIT) 2027.
 * Shrinivas Chimmalgi (TU Delft) 2020.
 */
 
@@ -161,9 +161,9 @@ typedef struct {
  *
  * @ingroup fnft
  * @returns A \link fnft_nsep_opts_t \endlink object with the following options.\n
- *  localization = fnft_nsep_loc_MIXED\n
+ *  localization = fnft_nsep_loc_SUBSAMPLE_AND_REFINE\n
  *  filtering = fnft_nsep_filt_AUTO\n
- *  max_evals = 20\n
+ *  max_evals = 50\n
  *  bounding_box[0] = -FNFT_INF\n
  *  bounding_box[1] = FNFT_INF\n
  *  bounding_box[2] = -FNFT_INF\n
@@ -171,7 +171,7 @@ typedef struct {
  *  normalization_flag = 1\n
  *  discretization = fnft_nse_discretization_2SPLIT2A\n
  *  floquet_range = {-1, 1}\n
- *  floquet_nvals = 2\n
+ *  points_per_spine = 2\n
  *  Dsub = 0
  */
 fnft_nsep_opts_t fnft_nsep_default_opts();
