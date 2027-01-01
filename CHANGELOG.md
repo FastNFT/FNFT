@@ -17,7 +17,7 @@
 
 ### Fixed
 
-- Some normalization factors in fnft__akns_scatter_bound_states were not initialized.
+- Fixed the initialization of normalization factors used to compute norming constants in fnft__akns_scatter_bound_states.
 - Newton refinements in fnft_kdvv now check for NaNs.
 - Incorrect allocation of an unrequested output in mex_fnft_nsep.
 - Several bugs related to Richardson extrapolation in fnft_kdvv, fnft_nsev and fnft_manakovv were fixed.
