@@ -496,7 +496,7 @@ INT akns_scatter_bound_states(UINT const D,
         WPHI = calloc((D_given + 1), sizeof(COMPLEX)); // calloc initializes to zero
         CHECK_NOMEM(WPHI, ret_code, leave_fun);
         WPSI = calloc((D_given + 1), sizeof(COMPLEX)); // calloc initializes to zero
-        CHECK_NOMEM(WPHI, ret_code, leave_fun);
+        CHECK_NOMEM(WPSI, ret_code, leave_fun);
     }
 
     // Define stepsize constants that are often needed
