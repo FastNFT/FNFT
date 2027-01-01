@@ -8,6 +8,7 @@
 - A routine fnft_kdvv_inverse for the inverse NFT of the vanishing KdV equation was added (purely discrete spectra only).
 - The routine fnft_kdvv now supports bound state localization using an accounting function.
 - The Matlab interface was updated accordingly and now also supports GNU Octave.
+- A CMake option OPTIMIZE_FOR_DEBUGGING was added for GCC and GFortran.
 
 ### Changed
 
@@ -23,6 +24,8 @@
 - Several bugs in the Newton refinements in fnft_nsev were fixed.
 - Several bugs in the grid searches in fnft_kdvp and fnft_kdvv were fixed.
 - An out-of-bounds read in the bundled EISCOR library was fixed.
+- When FFTW was installed, CMake passed it to the linker even if ENABLE_FFTW was OFF.
+- Several bugs in the polynomial multiplication routines for zero or one factor were fixed.
 
 ## [0.5.0]
 
