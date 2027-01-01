@@ -18,7 +18,6 @@
 */
 
 #define FNFT_ENABLE_SHORT_NAMES
-#define DEBUG
 
 #include <stdio.h>
 
