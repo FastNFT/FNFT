@@ -279,7 +279,7 @@ fnft_kdvv_opts_t fnft_kdvv_default_opts();
  * may increase by two instead of one. On the other hand for discontinuous signals it maybe deterimental to apply Richardson extrapolation. It is observed that Richardson extrapolation has no effect on the order of the residues and norming constants, except for the following case:
  *       - CF5_3, residues and norming constants have order six instead of five.
  *
- * @param[in] D Number of samples
+ * @param[in] D Number of samples (>=2 or >=3 with Richardson extrapolation)
  * @param[in] q Array of length D, contains samples \f$ q(t_n)=q(x_0, t_n) \f$,
  *  where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$ and \f$n=0,1,\dots,D-1\f$, of
  *  the to-be-transformed signal in ascending order

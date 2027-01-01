@@ -158,6 +158,9 @@ INT fnft_manakovv(
 	}
 	if (opts == NULL)
 		opts = &default_opts;
+	// For D=2, both grids have the same spacing, so the Richardson denominator is zero.
+	if (D < 3 && opts->richardson_extrapolation_flag == 1)
+		return E_INVALID_ARGUMENT(D);
 
 	// This switch checks for incompatible bound_state_localization options
     switch (opts->discretization) {
@@ -289,7 +292,7 @@ INT fnft_manakovv(
 		// preprocessed as required for the discretization. This is
 		// required for obtaining a second approximation of the spectrum
 		// which will be used for Richardson extrapolation.
-		Dsub = (UINT)CEIL(D / 2);
+		Dsub = (UINT)CEIL(D / 2.0);
         if (q1sub_preprocessed != NULL)
             free(q1sub_preprocessed);
         if (q2sub_preprocessed != NULL)

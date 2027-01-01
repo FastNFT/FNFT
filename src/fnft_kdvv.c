@@ -184,6 +184,9 @@ INT fnft_kdvv(
 
     fnft_kdvv_opts_t local_opts = opts == NULL ? default_opts : *opts;
     opts = &local_opts;
+    // For D=2, both grids have the same spacing, so the Richardson denominator is zero.
+    if (D < 3 && opts->richardson_extrapolation_flag == 1)
+        return E_INVALID_ARGUMENT(D);
 
     if (bound_states != NULL) {
         if (K_ptr == NULL) {
@@ -318,7 +321,7 @@ INT fnft_kdvv(
         // preprocessed as required for the discretization. This is
         // required for obtaining a second approximation of the spectrum
         // which will be used for Richardson extrapolation.
-        Dsub = (UINT) CEIL(D/2);
+        Dsub = (UINT) CEIL(D/2.0);
         ret_code = kdv_discretization_preprocess_signal(D, q, eps_t, kappa, &Dsub, &qsub_preprocessed, &rsub_preprocessed,
                 first_last_index, opts->discretization);
         CHECK_RETCODE(ret_code, leave_fun);

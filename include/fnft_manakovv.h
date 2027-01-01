@@ -258,7 +258,7 @@ FNFT_UINT fnft_manakovv_max_K(const FNFT_UINT D, fnft_manakovv_opts_t const* con
  * may increase by two instead of one. On the other hand for discontinuous signals it maybe detrimental to apply Richardson extrapolation. In the following case the error with Richardson extrapolation has been observed to be higher than without:
  *       - Focusing case 4split6B
  *
- * @param[in] D Number of samples
+ * @param[in] D Number of samples (>=2 or >=3 with Richardson extrapolation)
  * @param[in] q1 First element of the potential function. Array of length D, contains samples \f$ q1(t_n)=q1(x_0, t_n) \f$,
  *  where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$ and \f$n=0,1,\dots,D-1\f$, of
  *  the to-be-transformed signal in ascending order
