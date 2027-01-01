@@ -672,7 +672,7 @@ static inline INT kdvv_compute_boundstates(
                         // With normalization, taking the scaling factors l[i]=log_scaling_factors[i]
                         // into account, we get
                         //    
-                        //  [Eq 1]  (xi[i]*2^l[i-1]*a[i-1] - xi[i]*2^l[i]*a[i-1])/(2^l[i]*a[i] - 2^l[i-1]*a[i-1]),
+                        //  [Eq 1]  (xi[i-1]*2^l[i]*a[i] - xi[i]*2^l[i-1]*a[i-1])/(2^l[i]*a[i] - 2^l[i-1]*a[i-1]),
                         //
                         // where the hat indicates a power. To use the true values of the scattering
                         // function a(xi), the scaling factors used in the code below should be
@@ -681,9 +681,9 @@ static inline INT kdvv_compute_boundstates(
                         //  scl2 = POW(2, log_scaling_factors[i-1]);
                         //
                         // However, this can quickly lead to overflow problems. By multiplying both
-                        // the numerator and denominator in Eq 1 with the factor 2^-(l[i]-l[i-1])/2,
+                        // the numerator and denominator in Eq 1 with the factor 2^(-(l[i]+l[i-1])/2),
                         // we instead arrive at the following scaling factors.
-                        const REAL s = (log_scaling_factors[i]-log_scaling_factors[i-1])/2;
+                        const REAL s = (log_scaling_factors[i]-log_scaling_factors[i-1])/2.0;
                         scl1 = POW(2, s);
                         scl2 = POW(2, -s);
                     }
