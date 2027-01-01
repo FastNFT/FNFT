@@ -607,7 +607,12 @@ static inline INT kdvv_compute_boundstates(
                 ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
                 goto leave_fun;
             }
-            const UINT M = CEIL(dist/opts->grid_spacing) + 1;
+            const REAL n = CEIL(dist/opts->grid_spacing) + 1;
+            if (!(n >= 2 && n < (REAL)(SIZE_MAX / (4*sizeof(COMPLEX))))) {
+                ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
+                goto leave_fun;
+            }
+            const UINT M = (UINT)n;
             COMPLEX const eps_xi = I*dist/(M - 1);
             xi = malloc(M * sizeof(COMPLEX));
             if (xi == NULL) {

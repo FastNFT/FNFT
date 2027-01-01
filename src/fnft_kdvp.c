@@ -469,7 +469,12 @@ INT fnft_kdvp(  const UINT D,
     for (i=0; i<D; i++)
         r[i] = -1;
 
-    const UINT L = CEIL((E[1] - E[0]) / opts_ptr->grid_spacing) + 1;
+    const REAL n = CEIL((E[1] - E[0]) / opts_ptr->grid_spacing) + 1;
+    if (!(n >= 2 && n < (REAL)SIZE_MAX)) {
+        ret_code = E_INVALID_ARGUMENT(opts_ptr->grid_spacing);
+        goto leave_fun;
+    }
+    const UINT L = (UINT)n;
     const REAL eps_t = (T[1] - T[0])/D;
     const REAL eps_E = (E[1] - E[0])/(L - 1);
 
