@@ -43,16 +43,18 @@ FNFT is a software library for the numerical computation of (inverse) nonlinear 
 
     * Vanishing boundary conditions
       * Inversion of reflection coefficients, b-scattering coefficients or the inverse Fourier transform of the b-coefficient
-      * Bound states (eigenvalues) can be added with arbitrary norming constants/residuals
+      * Bound states (eigenvalues) can be added with arbitrary norming constants/residues
 
 * Korteweg-de Vries equation
 
     * Vanishing boundary conditions
       * Inversion of purely discrete spectra (bound states a.k.a. eigenvalues plus norming constants)
 
-## Mailing List
+## Release Notifications
 
-Please join the FNFT mailing list if you want to be notified about new releases of FNFT. You can subscribe either using the [web interface](https://listserv.tudelft.nl/mailman/listinfo/fnft-announcements), or by sending an email with the subject "subscribe" to <fnft-announcements-request@lists.tudelft.nl>.
+To be notified of new FNFT releases, sign in to GitHub and visit the [FNFT repository](https://github.com/FastNFT/FNFT). Open **Watch**, choose **Custom**, select **Releases** and save your selection.
+
+To receive these notifications by email, select **Email** under **Watching** in your [GitHub notification settings](https://github.com/settings/notifications).
 
 ## Citation
 

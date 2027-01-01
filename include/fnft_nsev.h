@@ -14,10 +14,9 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018.
+* Sander Wahls (TU Delft) 2017-2018; (KIT) 2023, 2027.
 * Shrinivas Chimmalgi (TU Delft) 2019-2020.
 * Peter J Prins (TU Delft) 2020-2021.
-* Sander Wahls (KIT) 2023.
 */
 
 /**
@@ -74,9 +73,10 @@ typedef enum {
  *  \endlink.
  *  The array bound_states passed to \link fnft_nsev \endlink
  *  should contain the initial guesses and *K_ptr should specify the number of
- *  initial guesses. It is sufficient if bound_states and normconst_or_residues
- *  are of length *K_ptr in this case. This method can be very fast if good
- *  initial guesses for the bound states are available. The complexity is
+ *  initial guesses. An array of length *K_ptr is sufficient for bound_states.
+ *  If both norming constants and residues are requested, normconsts_or_residues
+ *  must be twice that length. This method can be very fast if good initial
+ *  guesses for the bound states are available. The complexity is
  *  \f$ O(niter (*K\_ptr) D) \f$. \n \n
  *  fnft_nsev_bsloc_SUBSAMPLE_AND_REFINE: This method offers a good compromise
  *  between the previous two. The method automatically finds initial guesses for
@@ -327,7 +327,7 @@ FNFT_UINT fnft_nsev_max_K(const FNFT_UINT D,
  * may increase by two instead of one. On the other hand for discontinuous signals it maybe deterimental to apply Richardson extrapolation. In the following case the order of the method has been observed to be less than expected:
  *       - Focusing case CF5_3, residues and norming constants have order five instead of six.
  *
- * @param[in] D Number of samples
+ * @param[in] D Number of samples (>=2 or >=3 with Richardson extrapolation)
  * @param[in] q Array of length D, contains samples \f$ q(t_n)=q(x_0, t_n) \f$,
  *  where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$ and \f$n=0,1,\dots,D-1\f$, of
  *  the to-be-transformed signal in ascending order
@@ -362,13 +362,14 @@ FNFT_UINT fnft_nsev_max_K(const FNFT_UINT D,
  *  If NULL is passed instead, the discrete spectrum will not be computed.
  *  Has to be preallocated by the user. The user can choose an arbitrary
  *  length. Typically, D is a good choice.
- * @param[out] normconsts_or_residues Array of the same length as bound_states. Upon
- *  return, the routine has stored the residues (aka spectral amplitudes)
+ * @param[out] normconsts_or_residues Array of the same length as bound_states,
+ *  or twice that length for fnft_nsev_dstype_BOTH. For fnft_nsev_dstype_RESIDUES,
+ *  the routine stores the residues (aka spectral amplitudes)
  *  \f$\rho_k = b_k\big/ \frac{da(\lambda_k)}{d\lambda}\f$ in the
  *  first *K_ptr entries of this array. By passing a proper opts, it is also
- *  possible to store the norming constants (the '\f$ b_k \f$') or both. Has to
- *  be pre-allocated by the user. If NULL is passed instead, the residues
- *  will not be computed.
+ *  possible to store the norming constants (the '\f$ b_k \f$', default) or both. Has to
+ *  be pre-allocated by the user. If NULL is passed instead, neither output
+ *  will be computed.
  * @param[in] kappa =+1 for the focusing nonlinear Schroedinger equation,
  *  =-1 for the defocusing one.
  * @param[in] opts Pointer to a \link fnft_nsev_opts_t \endlink object. The object

@@ -1,16 +1,17 @@
-% MEX_FNFT_NSEV_INVERSE Provides the range in the nonlinear frequency
+% MEX_FNFT_NSEV_INVERSE_XI Provides the range in the nonlinear frequency
 % domain that has to be used with MEX_FNFT_NSEV_INVERSE.
 %
-%   [XI xi] = MEX_FNFT_NSEV_XI(D, T, M);
+%   [XI xi] = MEX_FNFT_NSEV_INVERSE_XI(D, T, M);
 %
 % DESCRIPTION
 %   Provides an interface to the function fnft_nsev_inverse_XI
 %   in the C routine fnft_nsev_inverse.
 %
 % INPUTS
-%   D               Real scalar, must be a positive power of two
+%   D               Real scalar, must be an integer >= 2
 %   T               Real 1x2 vector
-%   M               Real scalar, must be a positive power of two
+%   M               Real scalar, must be a positive integer
+%                   (>= 2 for the output xi)
 %
 % OUTPUTS
 %   XI              Real 1x2 vector
@@ -31,4 +32,4 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (TU Delft) 2017-2018.
+% Sander Wahls (TU Delft) 2017-2018; (KIT) 2027.

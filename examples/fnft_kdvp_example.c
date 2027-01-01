@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (KIT) 2025-2026.
+ * Sander Wahls (KIT) 2025-2027.
  */
 
 // This example demonstrates the use of the functions fnft_kdvp and 
@@ -57,10 +57,10 @@ int main()
     const FNFT_REAL lam = al/(6*be);
     const FNFT_REAL P1 = FNFT_SQRT(12*be/(al*u1));
 
-    const FNFT_REAL eps_x = (T[1]-T[0])/(D-1);
+    const FNFT_REAL eps_x = (T[1]-T[0])/D;
     for (FNFT_UINT i=0; i<D; i++) {
         const FNFT_REAL x = T[0] + i*eps_x;
-        const FNFT_REAL tmp = fnft__misc_sech((x-P/2)/P1);
+        const FNFT_REAL tmp = FNFT_CREAL(fnft__misc_sech((x-P/2)/P1));
         q[i] = lam*u1*tmp*tmp;
     }
 
@@ -91,7 +91,7 @@ int main()
     fnft_kdvp_opts_t opts = fnft_kdvp_default_opts();
 
     // At the moment, the grid spacing option must be set by the user
-    opts.grid_spacing = (E[1] - E[0])/100;
+    opts.grid_spacing = (E[1] - E[0])/200;
 
     // See the header file fnft_kdvp.h for more options
 
@@ -122,7 +122,7 @@ int main()
         );
     }
 
-    /** Step 5: Compute amplitiudes, moduli and frequencies **/
+    /** Step 5: Compute amplitudes, moduli and frequencies **/
 
     // Buffer for result: Amplitudes, moduli and wave numbers
     // (instead of frequencies since we consider a space series)

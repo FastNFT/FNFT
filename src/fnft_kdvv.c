@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023, 2025-2026.
+ * Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023-2027.
  * Shrinivas Chimmalgi (TU Delft) 2017-2020.
  * Marius Brehler (TU Dortmund) 2018.
  * Peter J Prins (TU Delft) 2020-2021.
@@ -176,14 +176,17 @@ INT fnft_kdvv(
     if (contspec != NULL) {
         if (XI == NULL || XI[0] >= XI[1])
             return E_INVALID_ARGUMENT(XI);
-    }
-    for (i=0; i<M; i++){
-        if (XI[0]+i*(XI[1]-XI[0])/(M-1) == 0)
-            return E_INVALID_ARGUMENT(XI);
+        for (i=0; i<M; i++){
+            if (XI[0]+i*(XI[1]-XI[0])/(M-1) == 0)
+                return E_INVALID_ARGUMENT(XI);
+        }
     }
 
-    if (opts == NULL)
-        opts = &default_opts;
+    fnft_kdvv_opts_t local_opts = opts == NULL ? default_opts : *opts;
+    opts = &local_opts;
+    // For D=2, both grids have the same spacing, so the Richardson denominator is zero.
+    if (D < 3 && opts->richardson_extrapolation_flag == 1)
+        return E_INVALID_ARGUMENT(D);
 
     if (bound_states != NULL) {
         if (K_ptr == NULL) {
@@ -224,12 +227,13 @@ INT fnft_kdvv(
     // is kdvv_dstype_RESIDUES, *K_ptr*2  memory is allocated
     // for normconsts_or_residues_reserve. This overwrites the previous
     // assignment of normconsts_or_residues to normconsts_or_residues_reserve.
-    // Richardson extrpolation is applied on normconsts(b) and aprimes separately
-    // before combining the results to get the residues=normconsts/aprimes.
+    // Richardson extrapolation is applied to a' before dividing the
+    // fine-grid norming constants by the extrapolated a' to obtain the residues.
     // Hence double the memory is necessary even if the user requests only residues.
     if (opts->richardson_extrapolation_flag == 1){
         ds_type_opt = opts->discspec_type;
-        if (ds_type_opt == kdvv_dstype_RESIDUES){
+        if (ds_type_opt == kdvv_dstype_RESIDUES && normconsts_or_residues != NULL &&
+                bound_states != NULL && *K_ptr != 0) {
             opts->discspec_type = kdvv_dstype_BOTH;
             normconsts_or_residues_reserve = malloc(*K_ptr*2 * sizeof(COMPLEX));
             if (normconsts_or_residues_reserve == NULL) {
@@ -252,7 +256,7 @@ INT fnft_kdvv(
     CHECK_RETCODE(ret_code, leave_fun);
 
     ret_code = fnft_kdvv_base(D_effective, q_preprocessed, r_preprocessed, T, M, contspec, XI, K_ptr,
-                bound_states, normconsts_or_residues, kappa, opts);
+                bound_states, normconsts_or_residues_reserve, kappa, opts);
     CHECK_RETCODE(ret_code, leave_fun);
 
     if (opts->richardson_extrapolation_flag == 1){
@@ -296,8 +300,10 @@ INT fnft_kdvv(
                     ret_code = E_INVALID_ARGUMENT(opts->discspec_type);
                     goto leave_fun;
             }
-            normconsts_or_residues_sub = malloc(discspec_len * sizeof(COMPLEX));
-            if (normconsts_or_residues_sub == NULL || bound_states_sub == NULL) {
+            if (normconsts_or_residues != NULL)
+                normconsts_or_residues_sub = malloc(discspec_len * sizeof(COMPLEX));
+            if (bound_states_sub == NULL ||
+                    (normconsts_or_residues != NULL && normconsts_or_residues_sub == NULL)) {
                 ret_code = E_NOMEM;
                 goto leave_fun;
             }
@@ -315,7 +321,7 @@ INT fnft_kdvv(
         // preprocessed as required for the discretization. This is
         // required for obtaining a second approximation of the spectrum
         // which will be used for Richardson extrapolation.
-        Dsub = (UINT) CEIL(D/2);
+        Dsub = (UINT) CEIL(D/2.0);
         ret_code = kdv_discretization_preprocess_signal(D, q, eps_t, kappa, &Dsub, &qsub_preprocessed, &rsub_preprocessed,
                 first_last_index, opts->discretization);
         CHECK_RETCODE(ret_code, leave_fun);
@@ -337,8 +343,8 @@ INT fnft_kdvv(
         // Richardson extrapolation of the continuous spectrum
         REAL const scl_num = POW(eps_t_sub/eps_t,method_order);
         REAL const scl_den = scl_num - 1.0;
-        REAL const dxi = (XI[1]-XI[0])/(M-1);
         if (contspec != NULL && M > 0){
+            REAL const dxi = (XI[1]-XI[0])/(M-1);
             for (i=0; i<M; i++){
                 if (FABS(XI[0]+dxi*i) < 0.9*PI/(2.0*eps_t_sub)){
                     for (j=0; j<contspec_len; j+=M)
@@ -365,7 +371,8 @@ INT fnft_kdvv(
                 }
                 if (loc < K_sub){
                     bound_states[i] = (scl_num*bound_states[i] - bound_states_sub[loc])/scl_den;
-                    if (ds_type_opt == kdvv_dstype_RESIDUES || ds_type_opt == kdvv_dstype_BOTH){
+                    if (normconsts_or_residues != NULL &&
+                            (ds_type_opt == kdvv_dstype_RESIDUES || ds_type_opt == kdvv_dstype_BOTH)) {
                         // Computing aprimes from residues and norming constants
                         normconsts_or_residues_reserve[K+i] = normconsts_or_residues_reserve[i]/normconsts_or_residues_reserve[K+i];
                         normconsts_or_residues_sub[K_sub+loc] = normconsts_or_residues_sub[loc]/normconsts_or_residues_sub[K_sub+loc];
@@ -376,10 +383,10 @@ INT fnft_kdvv(
                     }
                 }
             }
-            if (ds_type_opt == kdvv_dstype_RESIDUES)
-                memcpy(normconsts_or_residues,normconsts_or_residues_reserve+K,K* sizeof(COMPLEX));
-            else if(ds_type_opt == kdvv_dstype_BOTH)
-                memcpy(normconsts_or_residues,normconsts_or_residues_reserve,2*K* sizeof(COMPLEX));
+        }
+        if (normconsts_or_residues_reserve != normconsts_or_residues && *K_ptr != 0) {
+            memcpy(normconsts_or_residues, normconsts_or_residues_reserve + *K_ptr,
+                    *K_ptr * sizeof(COMPLEX));
         }
     }
 
@@ -596,17 +603,16 @@ static inline INT kdvv_compute_boundstates(
                 ret_code = E_ASSERTION_FAILED;
                 goto leave_fun;
             }
-            UINT M = 0;
-            if (opts->grid_spacing > 0) {
-                M = CEIL(dist/opts->grid_spacing);
-                if (M<2) {
-                    *K_ptr = 0;
-                    goto leave_fun;
-                }   
-            } else {
+            if (!(opts->grid_spacing > 0)) {
                 ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
                 goto leave_fun;
             }
+            const REAL n = CEIL(dist/opts->grid_spacing) + 1;
+            if (!(n >= 2 && n < (REAL)(SIZE_MAX / (4*sizeof(COMPLEX))))) {
+                ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
+                goto leave_fun;
+            }
+            const UINT M = (UINT)n;
             COMPLEX const eps_xi = I*dist/(M - 1);
             xi = malloc(M * sizeof(COMPLEX));
             if (xi == NULL) {
@@ -614,10 +620,12 @@ static inline INT kdvv_compute_boundstates(
                 goto leave_fun;
             }
 
-            xi[0] = I*nexttoward(bounding_box[2],bounding_box[3]);
+            // Shift both endpoints inward equally to avoid overflow in 1/xi near zero.
+            const REAL upper = nexttoward(bounding_box[3],bounding_box[2]);
+            xi[0] = I*(bounding_box[3] - upper);
             for (i = 1; i < M-1; i++)
                 xi[i] = I * CIMAG(eps_xi*i);
-            xi[M-1] = I*nexttoward(bounding_box[3],bounding_box[2]);
+            xi[M-1] = I*upper;
 
             // Allocate memory for call to kdv_scatter_matrix
             scatter_coeffs = malloc(4 * M * sizeof(COMPLEX));
@@ -665,7 +673,7 @@ static inline INT kdvv_compute_boundstates(
                         // With normalization, taking the scaling factors l[i]=log_scaling_factors[i]
                         // into account, we get
                         //    
-                        //  [Eq 1]  (xi[i]*2^l[i-1]*a[i-1] - xi[i]*2^l[i]*a[i-1])/(2^l[i]*a[i] - 2^l[i-1]*a[i-1]),
+                        //  [Eq 1]  (xi[i-1]*2^l[i]*a[i] - xi[i]*2^l[i-1]*a[i-1])/(2^l[i]*a[i] - 2^l[i-1]*a[i-1]),
                         //
                         // where the hat indicates a power. To use the true values of the scattering
                         // function a(xi), the scaling factors used in the code below should be
@@ -674,9 +682,9 @@ static inline INT kdvv_compute_boundstates(
                         //  scl2 = POW(2, log_scaling_factors[i-1]);
                         //
                         // However, this can quickly lead to overflow problems. By multiplying both
-                        // the numerator and denominator in Eq 1 with the factor 2^-(l[i]-l[i-1])/2,
+                        // the numerator and denominator in Eq 1 with the factor 2^(-(l[i]+l[i-1])/2),
                         // we instead arrive at the following scaling factors.
-                        const REAL s = (log_scaling_factors[i]-log_scaling_factors[i-1])/2;
+                        const REAL s = (log_scaling_factors[i]-log_scaling_factors[i-1])/2.0;
                         scl1 = POW(2, s);
                         scl2 = POW(2, -s);
                     }
@@ -1144,7 +1152,7 @@ static inline INT kdvv_accounting_function(const UINT D,
         } else {
             const REAL th_u = ATAN2(CREAL(gamma)*phi1, phi2);
             const REAL th_l = ATAN2(CREAL(gamma)*phi1_old, phi2_old);
-            incr += 2*ROUND((eps_t*CREAL(gamma) - th_u + th_l) / (2*FNFT_PI));
+            incr += (INT)(2*ROUND((eps_t*CREAL(gamma) - th_u + th_l) / (2*FNFT_PI)));
         }
 
         if (incr>=0)

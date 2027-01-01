@@ -14,7 +14,7 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2025-2026.
+* Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023, 2025-2027.
 * Shrinivas Chimmalgi (TU Delft) 2019-2020.
 * Peter J. Prins (TU Delft) 2021.
 */
@@ -110,7 +110,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         /* Try to interpret value of string input */
         if ( strcmp(str, "M") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'M' should be followed by a non-negative real scalar.");
@@ -124,7 +124,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             opts.bound_state_localization = fnft_kdvv_bsloc_NEWTON;
 
             /* Extract initial guesses for Newtons method */
-            if ( k+1 == nrhs || !mxIsComplex(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || !mxIsComplex(prhs[k+1])
             || mxGetM(prhs[k+1]) != 1 || mxGetN(prhs[k+1]) < 1) {
                 snprintf(msg, sizeof msg, "'bsloc_newton' should be followed by a complex row vector of initial guesses for Newton's method. Try passing complex(...).");
                 goto on_error;
@@ -155,7 +155,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "bsloc_niter") == 0 ) {
 
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'bsloc_niter' should be followed by a non-negative real scalar.");
@@ -169,7 +169,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "grid_spacing") == 0 ) {
 
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) <= 0.0 ) {
                 snprintf(msg, sizeof msg, "'grid_spacing' should be followed by a positive real scalar.");

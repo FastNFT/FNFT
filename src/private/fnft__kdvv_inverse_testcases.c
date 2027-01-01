@@ -15,10 +15,10 @@
 *
 * Contributors:
 * Fabian Fischer (Hiwi KIT) 2026.
+* Sander Wahls (KIT) 2026-2027.
 */
 
 #define FNFT_ENABLE_SHORT_NAMES
-#define DEBUG
 
 #include <stdio.h>
 

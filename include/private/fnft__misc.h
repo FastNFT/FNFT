@@ -14,9 +14,10 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2023.
+* Sander Wahls (TU Delft) 2017-2018, 2023; (KIT) 2023, 2027.
 * Shrinivas Chimmalgi (TU Delft) 2019-2020.
 * Peter J. Prins (TU Delft) 2021.
+* Fabian Fischer (Hiwi KIT) 2026.
 */
 
 /**
@@ -413,22 +414,16 @@ static inline void fnft__misc_mat_mult_4x4(FNFT_COMPLEX * const U,
  * @return Returns the value of nth degree Legendre polynomial at x.
  */
 static inline FNFT_REAL fnft__misc_legendre_poly(const FNFT_UINT n, const FNFT_REAL x){
-    FNFT_UINT  i;
-    FNFT_REAL P, P_1, P_2;
     if (n == 0)
-        P = 1;
-    else if (n == 1)
-        P = x;
-    else{
-        P_1 = x;
-        P_2 = 1;
-        for (i = 2; i <= n; i++) {
-            P = (2.0*i-1)*x*P_1/i -(i-1.0)*P_2/i;
-            P_2 = P_1;
-            P_1 = P;
-        }
+        return 1;
+
+    FNFT_REAL P_1 = x, P_2 = 1;
+    for (FNFT_UINT i = 2; i <= n; i++) {
+        const FNFT_REAL P = (2.0*i-1)*x*P_1/i -(i-1.0)*P_2/i;
+        P_2 = P_1;
+        P_1 = P;
     }
-    return P;
+    return P_1;
 }
 
 /**

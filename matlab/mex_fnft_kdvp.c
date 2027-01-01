@@ -14,7 +14,7 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (KIT) 2023, 2025-2026.
+* Sander Wahls (KIT) 2023, 2025-2027.
 */
 
 #include <string.h>
@@ -92,7 +92,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         if ( strcmp(str, "grid_spacing") == 0 ) {
 
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) <= 0.0 ) {
                 snprintf(msg, sizeof msg, "'grid_spacing' should be followed by a positive real scalar.");
@@ -106,7 +106,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "niter") == 0 ) {
             
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'niter' should be followed by a non-negative real scalar.");
@@ -120,10 +120,9 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "tol") == 0 ) {
 
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
-            || mxGetNumberOfElements(prhs[k+1]) != 1
-                    || mxGetScalar(prhs[k+1]) < 0.0 ) {
-                snprintf(msg, sizeof msg, "'tol' should be followed by a non-negative real scalar.");
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
+            || mxGetNumberOfElements(prhs[k+1]) != 1 ) {
+                snprintf(msg, sizeof msg, "'tol' should be followed by a real scalar.");
                 goto on_error;
             }
             opts.tol = (FNFT_REAL)mxGetScalar(prhs[k+1]);
@@ -142,7 +141,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         } else if ( strcmp(str, "spec_size") == 0 ) {
             
             /* Extract desired number of iterations */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetNumberOfElements(prhs[k+1]) != 1
                     || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'spec_size' should be followed by a non-negative real scalar.");

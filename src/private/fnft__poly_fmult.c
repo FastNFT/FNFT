@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2017-2018, 2021, 2023.
+ * Sander Wahls (TU Delft) 2017-2018, 2021, 2023; (KIT) 2027.
  * Peter J Prins (TU Delft) 2020.
  * Lianne de Vries (TU Delft student) 2021.
  */
@@ -49,12 +49,12 @@ UINT poly_fmult3x3_numel(UINT deg, UINT n)
      return 9*(deg+1)*misc_nextpowerof2(n);
 }
 
-inline UINT poly_fmult_two_polys_len(const UINT deg)
+UINT poly_fmult_two_polys_len(const UINT deg)
 {
      return fft_wrapper_next_fft_length(2*(deg + 1) - 1);
 }
 
-inline INT poly_fmult_two_polys(
+INT poly_fmult_two_polys(
     const UINT deg,
     COMPLEX const * const p1,
     COMPLEX const * const p2,
@@ -147,7 +147,15 @@ INT fnft__poly_fmult(UINT * const d, UINT n, COMPLEX * const p,
     fft_wrapper_plan_t plan_inv = fft_wrapper_safe_plan_init();
     COMPLEX *buf0 = NULL, *buf1 = NULL, *buf2 = NULL;
     INT W = 0;
-    INT ret_code;
+    INT ret_code = SUCCESS;
+
+    if (n == 0)
+        return E_INVALID_ARGUMENT(n);
+    if (n == 1) {
+        if (W_ptr != NULL)
+            *W_ptr = 0;
+        return SUCCESS;
+    }
 
     // Pad with z^deg if n is not a power of two
     const UINT n_excess = misc_nextpowerof2(n) - n;
@@ -613,7 +621,16 @@ INT fnft__poly_fmult2x2(UINT * const d, UINT n, COMPLEX * const p,
     fft_wrapper_plan_t plan_inv = fft_wrapper_safe_plan_init();
     COMPLEX *buf0 = NULL, *buf1 = NULL, *buf2 = NULL;
     INT W = 0;
-    INT ret_code;
+    INT ret_code = SUCCESS;
+
+    if (n == 0)
+        return E_INVALID_ARGUMENT(n);
+    if (n == 1) {
+        memmove(result, p, 4*(*d+1)*sizeof(COMPLEX));
+        if (W_ptr != NULL)
+            *W_ptr = 0;
+        return SUCCESS;
+    }
 
     // Setup pointers to the individual polynomials in p
     deg = *d;
@@ -783,7 +800,16 @@ INT fnft__poly_fmult3x3(UINT * const d, UINT n, COMPLEX * const p,
     fft_wrapper_plan_t plan_inv = fft_wrapper_safe_plan_init();
     COMPLEX *buf0 = NULL, *buf1 = NULL, *buf2 = NULL;
     INT W = 0;
-    INT ret_code;
+    INT ret_code = SUCCESS;
+
+    if (n == 0)
+        return E_INVALID_ARGUMENT(n);
+    if (n == 1) {
+        memmove(result, p, 9*(*d+1)*sizeof(COMPLEX));
+        if (W_ptr != NULL)
+            *W_ptr = 0;
+        return SUCCESS;
+    }
 
     // Setup pointers to the individual polynomials in p
     deg = *d;

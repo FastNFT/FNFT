@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (KIT) 2023, 2025.
+ * Sander Wahls (KIT) 2023-2025, 2027.
  */
 
 #define FNFT_ENABLE_SHORT_NAMES
@@ -178,7 +178,7 @@ static inline INT compute_sheet_index(const UINT D, COMPLEX * const q, COMPLEX c
         &lambda, scatter_matrix, W_ptr, opts_ptr->discretization, 0/*derivative_flag*/);
     CHECK_RETCODE(ret_code, leave_fun);
 
-    *sheet_index = get_sign(scatter_matrix[1] + scatter_matrix[2]);
+    *sheet_index = get_sign(CREAL(scatter_matrix[1] + scatter_matrix[2]));
 
 leave_fun:
     return ret_code;
@@ -469,30 +469,32 @@ INT fnft_kdvp(  const UINT D,
     for (i=0; i<D; i++)
         r[i] = -1;
 
-    const UINT L = CEIL((E[1] - E[0]) / opts_ptr->grid_spacing);
+    const REAL n = CEIL((E[1] - E[0]) / opts_ptr->grid_spacing) + 1;
+    if (!(n >= 2 && n < (REAL)SIZE_MAX)) {
+        ret_code = E_INVALID_ARGUMENT(opts_ptr->grid_spacing);
+        goto leave_fun;
+    }
+    const UINT L = (UINT)n;
     const REAL eps_t = (T[1] - T[0])/D;
     const REAL eps_E = (E[1] - E[0])/(L - 1);
 
     // Note that kdv_scatter_matrix currently fails at E=0 because a transformation matrix becomes singular at this point.
-    // We therefore just skip a grid point in the E-domain if it is close to zero, which effectivly increases the
-    // E-step size by a factor of two for a moment. For the FLOQUET mode, we just put NANs (not a problem for plotting).
+    // We therefore perturb grid points near zero, moving endpoints towards the interior of the search interval.
 
     const REAL close_to_zero = sqrt(EPSILON) < 0.49*eps_E ? sqrt(EPSILON) : 0.49*eps_E; // threshold to identify when we
                                                                                         // are problematically close to E=0
     
-    UINT i0 = 0;
     Ei_prev = E[0];
-    if (FABS(Ei_prev) < close_to_zero) {
-        Ei_prev = E[0] + eps_E;
-        i0 = 1;
-    }
+    if (FABS(Ei_prev) < close_to_zero)
+        Ei_prev = close_to_zero;
     ret_code = compute_DEL_and_al21(D, q, r, eps_t, Ei_prev, &DEL_prev, &DEL_prev_LN, &al21_prev, &al21n_prev, W_ptr, opts_ptr);
     CHECK_RETCODE(ret_code, leave_fun);
 
-    for (i=i0; i<L; i++) {
+    INT first_interval = 1;
+    for (i=1; i<L; i++) {
         Ei = E[0] + i*eps_E;
         if (FABS(Ei) < close_to_zero)
-            continue;
+            Ei = (i == L-1) ? -close_to_zero : close_to_zero;
 
         ret_code = compute_DEL_and_al21(D, q, r, eps_t, Ei, &DEL, &DEL_LN, &al21, &al21n, W_ptr, opts_ptr);
         CHECK_RETCODE(ret_code, leave_fun);
@@ -546,6 +548,18 @@ INT fnft_kdvp(  const UINT D,
             else if ((gtm1(DEL_prev_LN) && ltm1(DEL_LN)) || (ltm1(DEL_prev_LN) && gtm1(DEL_LN)))
                 s = -1; // one edge point s.t. delta=-1
         }
+
+        // Regula falsi is undefined if both endpoints lie on the same level.
+        if (FABS(s) == 1 && DEL == DEL_prev) {
+            ret_code = E_OTHER("Cannot resolve main spectrum points. Reduce grid_spacing and try again.")
+            goto leave_fun;
+        }
+
+        // A shared left endpoint was already counted in the preceding interval.
+        // If both levels were crossed, keep the other one.
+        if (!first_interval && (normalization_flag ? DEL_prev_LN.log2A == 0 : FABS(DEL_prev) == 1))
+            s = FABS(s) == 2 ? s/2 : 0;
+        first_interval = 0;
 
         // Process zero-crossings
         if (s == 2 || s == -2) { // two edge points between two grid points

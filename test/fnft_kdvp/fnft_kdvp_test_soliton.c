@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (KIT) 2023, 2025.
+ * Sander Wahls (KIT) 2023, 2025, 2027.
  **/
 
 #define FNFT_ENABLE_SHORT_NAMES
@@ -161,20 +161,20 @@ leave_fun:
 int main()
 {
     UINT D = 128;
-    REAL err_bounds[3] = {3e-5, 6e-4, 0.0014};
+    REAL err_bounds[3] = {3e-5, 8e-4, 0.0014};
     if (run_test(D, err_bounds) != SUCCESS)
         return EXIT_FAILURE;
 
     D *= 2;
     err_bounds[0] /= 4;
-    err_bounds[1] = 7e-5;
+    err_bounds[1] = 2e-4;
     err_bounds[2] = 0.0009;
     if (run_test(D, err_bounds) != SUCCESS)
         return EXIT_FAILURE;
 
     D *= 2;
     err_bounds[0] /= 4;
-    err_bounds[1] = 4e-5;
+    err_bounds[1] = 5e-5;
     err_bounds[2] = 0.0007;
     if (run_test(512, err_bounds) != SUCCESS)
         return EXIT_FAILURE;

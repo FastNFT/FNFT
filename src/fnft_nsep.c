@@ -14,11 +14,10 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2017-2018, 2020-2021.
+ * Sander Wahls (TU Delft) 2017-2018, 2020-2021; (KIT) 2023, 2027.
  * Marius Brehler (TU Dortmund) 2018.
  * Shrinivas Chimmalgi (TU Delft) 2019-2020.
  * Peter J Prins (TU Delft) 2020.
- * Sander Wahls (KIT) 2023.
  */
 
 #define FNFT_ENABLE_SHORT_NAMES
@@ -737,7 +736,6 @@ static inline INT newton(const UINT D,
 {
     COMPLEX * initial_guesses = NULL;
     REAL degree1step, map_coeff;
-    REAL tol_im;
     REAL refine_tol;
     UINT Dsub = 0;
     UINT K = 0;
@@ -790,8 +788,6 @@ static inline INT newton(const UINT D,
         return E_INVALID_ARGUMENT(opts_ptr->discretization);
     map_coeff = 2/degree1step;
     update_bounding_box_if_auto(eps_t, map_coeff, opts_ptr);
-    tol_im = opts_ptr->bounding_box[1] - opts_ptr->bounding_box[0];
-    tol_im /= oversampling_factor*(D - 1);
 
     // Refine main spectrum if desired
     if (main_spec != NULL) {
@@ -915,7 +911,8 @@ static inline INT refine_mainspec(
         // m is the order of the root. Since we do not know m, several values
         // are tested in a line search-like procedure. Per iteration, max_m
         // values of m are tested, leading to max_m monodromoy mat evaluations.
-        for (nevals=1; nevals<=max_evals;) {
+        nevals = 1;
+        do {
 
             // The current values of f and f' at lam = mainspec[k]
             f = next_f;
@@ -965,7 +962,7 @@ static inline INT refine_mainspec(
             // stop refining the current value if it left the bounding box
             if (!in_box(mainspec[k], bounding_box))
                 break;
-        }
+        } while (nevals<=max_evals);
 
 	    if (CABS(best_incr) > tol && CABS(f) > tol && in_box(mainspec[k], bounding_box))
 		    warn_flag = 1;
@@ -1000,7 +997,8 @@ static inline INT refine_auxspec(
 
     for (k=0; k<K; k++) {
 
-        for (nevals=0; nevals<max_evals;) {
+        nevals = 0;
+        do {
 
             ret_code = nse_scatter_matrix(D, q, r, eps_t, kappa, 1,
                     &auxspec[k], M, W_ptr, discretization, 1);
@@ -1027,7 +1025,7 @@ static inline INT refine_auxspec(
             // stop refining the current value if it left the bounding box
             if (!in_box(auxspec[k], bounding_box))
                 break;
-        }
+        } while (nevals<max_evals);
 
     	if (CABS(incr) > tol && CABS(f) > tol && in_box(auxspec[k], bounding_box))
     	    warn_flag = 1;

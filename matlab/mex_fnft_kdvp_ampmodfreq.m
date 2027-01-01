@@ -8,7 +8,7 @@
 %   Provides an interface to the C routine fnft_kdvp_ampmodfreq.
 %
 % INPUTS
-%   main_spec       Main spectrum computed with fnft_kdvp.
+%   main_spec       Main spectrum computed with mex_fnft_kdvp.
 %
 % OUTPUTS
 %   ampmodfreq      Real row vector
@@ -28,4 +28,4 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (KIT) 2025.
+% Sander Wahls (KIT) 2025, 2027.

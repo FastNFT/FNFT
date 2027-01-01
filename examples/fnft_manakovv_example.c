@@ -15,6 +15,7 @@
  *
  * Contributors:
  * Lianne de Vries (TU Delft student) 2021.
+ * Sander Wahls (KIT) 2027.
  */
 
 #define FNFT_ENABLE_SHORT_NAMES
@@ -76,12 +77,9 @@ int main()
     fnft_manakovv_opts_t opts = fnft_manakovv_default_opts();
     opts.discretization = manakov_discretization_2SPLIT3A;
 
-    // Uncomment the next line to compute residues instead of norming constants
-    //opts.discspec_type = fnft_nsev_dstype_RESIDUES;
+    // See the header file fnft_manakovv.h for other options
 
-    // See the header file fnft_nsev.h for other options
-
-    /** Step 3: Call fnft_nsev and check for errors **/
+    /** Step 3: Call fnft_manakovv and check for errors **/
 
     int ret_code = fnft_manakovv(D, q1, q2, T, M, contspec, XI, &K, bound_states,
         normconsts, kappa, &opts);

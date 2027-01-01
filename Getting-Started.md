@@ -18,9 +18,9 @@ commands in a terminal (adapt the paths to your system).
 The sources for the examples can be found in the same directory. The
 example binaries have already been built together with the library. If
 you want to see the exact commands that were used to compile the
-examples, replace the 'make -j4' command in the build process with
+examples, add `--verbose` to the build command as shown below.
 
-    VERBOSE=1 make -j4
+    cmake --build . --parallel 4 --verbose
 
 If the MATLAB interface has been built, try the following in MATLAB
 (adapt the paths to your system):
@@ -39,13 +39,13 @@ If the MATLAB interface has been built, try the following in MATLAB
 More examples can be found in the same folder.
     
 The same commands should work with GNU Octave. Note that for use with
-Octave, the mex interface must be build manually (see INSTALL.md).
+Octave, the mex interface must be built manually (see INSTALL.md).
     
 ## Documentation
 
 The documentation of the C interface is available online at
 
-    [https://fastnft.github.io/FNFT/](https://fastnft.github.io/FNFT/)
+[https://fastnft.github.io/FNFT/](https://fastnft.github.io/FNFT/)
 
 The C interface is separated into a public part ('fnft_' prefix) and a
 private part ('fnft__' prefix). The public part corresponds to the header

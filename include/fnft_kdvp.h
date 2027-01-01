@@ -14,12 +14,12 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (KIT) 2023, 2025.
+* Sander Wahls (KIT) 2023, 2025-2027.
 */
 
 /**
  * @file fnft_kdvp.h
- * @brief Fast nonlinear Fourier transform for the periodic
+ * @brief Nonlinear Fourier transform for the periodic
  *  Korteweg-de Vries equation.
  * @ingroup fnft
  */
@@ -48,7 +48,7 @@
  *  Controls if degenerate bands, which consist of a pair of main spectrum points
  *  trapping an auxiliary point (i.e. all three have the same value), are returned
  *  to the user, or not. They do not influence the solution, but it can sometimes
- *  be instructive to see their locations. By default, the are not returned (i.e.,
+ *  be instructive to see their locations. By default, they are not returned (i.e.,
  *  the flag is zero). To enable, set the flag to one.\n\n
  *
  * @var fnft_kdvp_opts_t::discretization
@@ -70,7 +70,7 @@
  *
  * @var fnft_kdvp_opts_t::tol
  *  Tolerance that controls when the refinement of the initial main and auxiliary
- *  spectrum points found by grid search is stopped. If <=0, a default value is used.
+ *  spectrum points found by grid search is stopped. If negative, a default value is used.
  */
 typedef struct {
     FNFT_INT normalization_flag;
@@ -88,7 +88,7 @@ typedef struct {
  * @returns A \link fnft_kdvp_opts_t \endlink object with the following options.\n
  *    normalization_flag = 1\n
  *    keep_degenerate_flag = 0\n
- *    discretization = kdv_discretization_BO\n
+ *    discretization = fnft_kdv_discretization_BO\n
  *    grid_spacing = 0\n
  *    niter = 100\n
  *    tol = -1.0\n
@@ -107,7 +107,7 @@ fnft_kdvp_opts_t fnft_kdvp_default_opts();
  * for initial conditions with periodic boundaries:
  * \f[ q(x_0,t) = q(x_0,t+P), P>0. \f]
  * 
- * Specficially, he routine computes the main spectrum, auxiliary spectrum and sheet indices as defined in the paper
+ * Specifically, the routine computes the main spectrum, auxiliary spectrum and sheet indices as defined in the paper
  *      - Osborne, <a href="https://doi.org/10.1016/0378-4754(94)00029-8">&quot;Automatic algorithm for the numerical inverse scattering transform of the Korteweg–de Vries equation&quot;</a> Math. Comput. Simul. 37(4-5), 1994.
  *
  * The main spectrum can be converted into a set of amplitudes, moduli and frequencies using the separate
@@ -115,7 +115,7 @@ fnft_kdvp_opts_t fnft_kdvp_default_opts();
  *
  * This routine does NOT implement the automatic algorithm proposed in the paper of Osborne at the moment.
  * Instead, fnft_kdvp first combines simple grid searches with regula falsi to obtain initial guesses for the
- * main and auxliary spectrum, respectively, which are then further refined using Newton's method. **Since the grid_spacing
+ * main and auxiliary spectrum, respectively, which are then further refined using Newton's method. **Since the grid_spacing
  * parameter is of crucial importance, the user must set it manually (via the opts_ptr parameter). The default
  * value will lead to an error.** This approach is NOT fast. The complexity is \f$\mathcal{O}(DL)\f$, where
  * \f$D\f$ is the number of signal samples and \f$L\f$ is the number of grid points needed
@@ -128,12 +128,12 @@ fnft_kdvp_opts_t fnft_kdvp_default_opts();
  *
  * @param[in] D Number of samples
  * @param[in] q Array of length D, contains samples \f$ q(t_n)=q(x_0, t_n) \f$,
- *  where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$ and \f$n=0,1,\dots,D-1\f$, of
+ *  where \f$ t_n = T[0] + n(T[1]-T[0])/D \f$ and \f$n=0,1,\dots,D-1\f$, of
  *  the to-be-transformed signal in ascending order
  *  (i.e., \f$ q(t_0), q(t_1), \dots, q(t_{D-1}) \f$). The imaginary part of
  *  every sample must be 0.
  * @param[in] T Array of length 2, contains the position in time of the first and
- *  of the last sample. It should be \f$T[0]<T[1]\f$.
+ *  of the first sample of the next period. It should be \f$T[0]<T[1]\f$.
  * @param[in] E Array of length 2, specifies the interval of the spectral parameter
  *  in which the algorithm looks for points in the main and auxiliary spectrum. It
  *  should be \f$E[0]<E[1]\f$.
@@ -143,8 +143,8 @@ fnft_kdvp_opts_t fnft_kdvp_default_opts();
  *  main spectrum points, an error is raised.
  * @param[out] main_spec Array of length 2*(*K_ptr) in which the routine will store the
  *  desired main spectrum in the form \f$ E_1, s_1, E_2, s_2, ..., E_K, s_K \f$, where
- *  the E_i are the zeros of Delta(E+-1) and Delta(E) is the Floquet discriminant.
- *  It is s_i=1 if Delta(E_i-1)=0 and s_i=-1 if Delta(E_i+1)=0.
+ *  the E_i are the zeros of Delta(E)-1 or Delta(E)+1 and Delta(E) is the Floquet discriminant.
+ *  It is s_i=1 if Delta(E_i)=1 and s_i=-1 if Delta(E_i)=-1.
  *  The array has to be preallocated by the user. 
  * @param[in,out] M_ptr Initially, *M_ptr is size of the arrays aux_spec and sheet_indices
  *  provided by the user (both have the same size). Later, the routine updates *M_ptr to the
@@ -156,7 +156,8 @@ fnft_kdvp_opts_t fnft_kdvp_default_opts();
  *  The array has to be preallocated by the user, or an error will occur. 
  * @param[out] sheet_indices Array of length *M_ptr in which the routine will store the
  *  sheet indices corresponding to detected auxiliary spectrum points.
- *  Has to be preallocated by the user. 
+ *  Has to be preallocated by the user if sheet indices are requested.
+ *  Otherwise, it may be NULL.
  * @param[in] opts_ptr Pointer to a \link fnft_kdvp_opts_t \endlink object. The object
  *  can be used to modify the behavior of the routine. Use
  *  the routine \link fnft_kdvp_default_opts \endlink
@@ -182,7 +183,7 @@ FNFT_INT fnft_kdvp( const FNFT_UINT D,
  * element \f$ \alpha_{21}(E) \f$ of the monodromy matrix used to define the nonlinear
  * Fourier transform for the Korteweg-de Vries equation with periodic boundary conditions.
  * Both are intermediate quantities that are normally not interesting for end
- * users in iself. One use of this routine is to choose the spectral interval
+ * users in themselves. One use of this routine is to choose the spectral interval
  * and grid spacing to enable the use of \link fnft_kdvp \endlink and
  * \link fnft_kdvp_ampmodfreq \endlink by visual inspection of examples. 
  *
@@ -191,12 +192,12 @@ FNFT_INT fnft_kdvp( const FNFT_UINT D,
  *
  * @param[in] D Number of samples
  * @param[in] q Array of length D, contains samples \f$ q(t_n)=q(x_0, t_n) \f$,
- *  where \f$ t_n = T[0] + n(T[1]-T[0])/(D-1) \f$ and \f$n=0,1,\dots,D-1\f$, of
+ *  where \f$ t_n = T[0] + n(T[1]-T[0])/D \f$ and \f$n=0,1,\dots,D-1\f$, of
  *  the to-be-transformed signal in ascending order
  *  (i.e., \f$ q(t_0), q(t_1), \dots, q(t_{D-1}) \f$). The imaginary part of
  *  every sample must be 0.
  * @param[in] T Array of length 2, contains the position in time of the first and
- *  of the last sample. It should be \f$T[0]<T[1]\f$.
+ *  of the first sample of the next period. It should be \f$T[0]<T[1]\f$.
  * @param[in] E Array of length 2, specifies the interval of the spectral parameter
  *  in which the algorithm looks for points in the main and auxiliary spectrum. It
  *  should be \f$E[0]<E[1]\f$.
@@ -213,8 +214,7 @@ FNFT_INT fnft_kdvp( const FNFT_UINT D,
  * @param[in] opts_ptr Pointer to a \link fnft_kdvp_opts_t \endlink object. The object
  *  can be used to modify the behavior of the routine. Use
  *  the routine \link fnft_kdvp_default_opts \endlink
- *  to generate such an object and modify as desired. Currently, the grid_spacing option
- *  MUST be set by the user.
+ *  to generate such an object and modify as desired.
  * @return \link FNFT_SUCCESS \endlink or one of the FNFT_EC_... error codes
  *  defined in \link fnft_errwarn.h \endlink.
  *
@@ -242,15 +242,15 @@ FNFT_INT fnft_kdvp_floquet( const FNFT_UINT D,
  *	- Brühl et al., <a href="https://doi.org/10.1016/j.wavemoti.2022.102905">&quot;Comparative analysis of bore propagation over long distances using conventional linear and KdV-based nonlinear Fourier transform&quot;</a>, Wave Motion 111, 2022.
  *
  * with the small exception that the frequencies are scaled to be in Hz, and
- * the ampltiudes of the radiation modes are scaled by two (like the single-sided FFT).
+ * the amplitudes of the radiation modes are scaled by two (like the single-sided FFT).
  *
  * Please note that the method is heuristic and has known issues. See the discussions in
  *	- Deng et al., <a href="https://doi.org/10.1016/j.physd.2016.03.003">&quot;Small dispersion limit of the Korteweg–de Vries equation with periodic initial conditions and analytical description of the Zabusky–Kruskal experiment&quot;</a>, Physica D 333, Oct. 2016, Sec. 4.2
  *	- Lee and Wahls, <a href="https://doi.org/10.1016/j.wavemoti.2025.103542">&quot;Impact of directional spreading on nonlinear KdV-soliton spectra in intermediate water&quot;</a>, Wave Motion 137, Aug. 2025, Sec. 4.3
  *
- * @param[in] K_ptr Initially, 2*(*K_ptr) is size of the array main_spec provided by the
+ * @param[in,out] K_ptr Initially, 2*(*K_ptr) is size of the array main_spec provided by the
  *  user. Later, the routine updates *K_ptr to the detected number of hyperelliptic modes.
- * @param[out] main_spec Main spectrum computed by \link fnft_kdvp \endlink
+ * @param[in] main_spec Main spectrum computed by \link fnft_kdvp \endlink
  * @param[out] ampmodfreq Contains the amplitudes A_i, moduli m_i and frequencies f_i
  *  of the hyperelliptic modes, where i=0,1,...,Kout-1 with Kout being the value of *K_ptr
  *  upon exit. The ordering of the data is A_1, m_1, f_1, ..., A_Kout, m_Kout, f_Kout.

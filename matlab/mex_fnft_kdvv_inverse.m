@@ -1,7 +1,7 @@
 % MEX_FNFT_KDVV_INVERSE Fast inverse nonlinear Fourier transform for the
-% Korteweg-de  Vries equation with vanishing boundaries.
+% Korteweg-de Vries equation with vanishing boundaries.
 %
-%   q = MEX_FNFT_KDVVV_INVERSE(contspec, XI, bound_states, ...
+%   q = MEX_FNFT_KDVV_INVERSE(contspec, XI, bound_states, ...
 %                             norming_constants, D, T);
 %
 % DESCRIPTION
@@ -14,7 +14,7 @@
 %   XI              Pass [] since continuous spectrum has not been implemented.
 %   bound_states    Complex row vector. Bound states have to be imaginary
 %                   numbers with positive imaginary parts. The bound states
-%                   have to be in descending order. To add a solition with
+%                   have to be in descending order. To add a soliton with
 %                   amplitude A>0, the bound state has to be 1i*sqrt(A/2).
 %   norming_constants Complex row vector, same length as bound_states.
 %                   Contains the corresponding norming constants, which
@@ -45,5 +45,5 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (KIT) 2026.
 % Fabian Fischer (Hiwi KIT) 2026.
+% Sander Wahls (KIT) 2026-2027.

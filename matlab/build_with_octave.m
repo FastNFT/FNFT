@@ -13,7 +13,7 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (KIT) 2026
+% Sander Wahls (KIT) 2026-2027
 
 fprintf("This script builds the mex interface using GNU Octave.\n")
 fprintf("WARNING: Existing files in the folder might be overwritten.\n");
@@ -24,6 +24,16 @@ clear
 
 if ~exist('OCTAVE_VERSION', 'builtin')
   error('This script is indented for GNU Octave only.');
+end
+
+try
+  [~, status] = mkoctfile('-p', 'CC');
+catch
+  status = 1;
+end
+if status ~= 0
+  error(['Could not run mkoctfile. You may need to install a separate ' ...
+         'Octave development package (e.g., octave-dev or octave-devel).']);
 end
 
 mex_src_files = dir('mex_fnft_*.c');

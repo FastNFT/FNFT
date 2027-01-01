@@ -13,8 +13,8 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (KIT) 2026
 % Fabian Fischer (Hiwi KIT) 2026
+% Sander Wahls (KIT) 2026
 
 % This example combines the inverse nonlinear Fourier transform of the vanishing
 % KdV equation with the corresponding forward NFT routine. First, a given

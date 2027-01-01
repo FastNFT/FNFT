@@ -13,14 +13,14 @@
 # along with this program. If not, see <http://www.gnu.org/licenses/>.
 #
 # Contributors:
-# Sander Wahls (TU Delft) 2017-2018.
+# Sander Wahls (TU Delft) 2017-2018; (KIT) 2023, 2027.
 # Marius Brehler (TU Dortmund) 2018.
 
 cmake_minimum_required(VERSION 3.17.3)
 project(fnft C)
 
 set(FNFT_VERSION_MAJOR 0)
-set(FNFT_VERSION_MINOR 5)
+set(FNFT_VERSION_MINOR 6)
 set(FNFT_VERSION_PATCH 0)
 set(FNFT_VERSION_SUFFIX "dev") # should not be longer than FNFT_SUFFIX_MAXLEN
 set(FNFT_VERSION ${FNFT_VERSION_MAJOR}.${FNFT_VERSION_MINOR}.${FNFT_VERSION_PATCH}${FNFT_VERSION_SUFFIX})
@@ -32,6 +32,7 @@ include(CheckLanguage)
 
 # options
 option(DEBUG "Compile with debugging symbols" OFF)
+option(OPTIMIZE_FOR_DEBUGGING "Use -Og with GCC and GFortran" OFF)
 option(WITH_MATLAB "Build the Matlab interface" ON)
 option(MACHINE_SPECIFIC_OPTIMIZATION "Activate optimizations specific for this machine" ON)
 option(ADDRESS_SANITIZER "Enable address sanitzer for known compilers" OFF)
@@ -76,11 +77,13 @@ if (FFTW3_LIB AND FFTW3_INCLUDE)
         message("++ FFTW3 found and enabled. Run cmake with \"-DENABLE_FFTW=OFF\" to disable.")
         set(HAVE_FFTW3 1) # for updating fnft_config.h
     else()
+        set(FFTW3_LIB "")
+        set(FFTW3_INCLUDE "")
         message("++ FFTW3 found but NOT enabled. Run cmake with \"-DENABLE_FFTW=ON\" to enable.")
     endif()
 else()
     if (ENABLE_FFTW)
-        message(FATAL_ERROR "FFTW3 NOT found but set to enabled the by user. Run cmake WITHOUT \"-DENABLE_FFTW=ON\" to disable.")
+        message(FATAL_ERROR "FFTW3 not found. Run cmake with \"-DENABLE_FFTW=OFF\" to disable.")
     else()
         set(FFTW3_LIB "")
         set(FFTW3_INCLUDE "")
@@ -104,13 +107,23 @@ if (CMAKE_COMPILER_IS_GNUCC) # gcc
     set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -fsanitize=address -fno-omit-frame-pointer")
         message("++ Enabling address sanitizer")
     endif()
+  if (OPTIMIZE_FOR_DEBUGGING)
+    set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Og")
+    set(HAVE_PRAGMA_GCC_OPTIMIZE_OFAST OFF)
+  else()
     set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -O3")
+    check_c_source_compiles("#pragma GCC optimize(\"Ofast\") \n int main() { int g = 1; return g; }" HAVE_PRAGMA_GCC_OPTIMIZE_OFAST)
+  endif()
   if (MACHINE_SPECIFIC_OPTIMIZATION)
     set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -march=native")
-        message("++ Enabling machine specific optimization in the C compiler")
+    if (MINGW)
+      # Workaround: some tests SEGFAULT on Windows with -march=native because GCC can't
+      # 32-byte-align the Win64 stack for AVX (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=54412).
+      # Remove once a MinGW GCC build includes the fix (merged in mingw-builds, Sep 2026).
+      string(APPEND CMAKE_C_FLAGS " -Wa,-muse-unaligned-vector-move")
+    endif()
+    message("++ Enabling machine specific optimization in the C compiler")
   endif()
-  set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -std=c99 -Wall -Wextra -pedantic -Werror=implicit-function-declaration")
-  check_c_source_compiles("#pragma GCC optimize(\"Ofast\") \n int main() { int g = 1; return g; }" HAVE_PRAGMA_GCC_OPTIMIZE_OFAST)
 else()
   message(WARNING "++ Compiler is not gcc. Will try to set flags anyway.")
   set (CMAKE_C_FLAGS "${CMAKE_C_FLAGS} -Wconversion")
@@ -149,13 +162,24 @@ include_directories(${FFTW3_INCLUDE})
 # configure Fortran support
 enable_language(Fortran)
 if (CMAKE_Fortran_COMPILER_ID MATCHES GNU) # gfortran
-    set (CMAKE_Fortran_FLAGS " -O3 -cpp -ffree-line-length-none")
+    if (OPTIMIZE_FOR_DEBUGGING)
+        set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -Og")
+    else()
+        set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -O3")
+    endif()
+    set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -cpp -ffree-line-length-none")
     if (DEBUG)
         set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -g")
         message("++ Enabling debugging symbols in the Fortran compiler")
   endif()
   if (MACHINE_SPECIFIC_OPTIMIZATION)
         set (CMAKE_Fortran_FLAGS "${CMAKE_Fortran_FLAGS} -march=native")
+        if (MINGW)
+          # Workaround: some tests SEGFAULT on Windows with -march=native because GCC can't
+          # 32-byte-align the Win64 stack for AVX (https://gcc.gnu.org/bugzilla/show_bug.cgi?id=54412).
+          # Remove once a MinGW GCC build includes the fix (merged in mingw-builds, Sep 2026).
+          string(APPEND CMAKE_Fortran_FLAGS " -Wa,-muse-unaligned-vector-move")
+        endif()
         message("++ Enabling machine specific optimization in the Fortran compiler")
   endif()
 endif ()

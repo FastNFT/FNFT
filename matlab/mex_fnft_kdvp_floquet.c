@@ -14,7 +14,7 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (KIT) 2023, 2025-2026.
+* Sander Wahls (KIT) 2023, 2025-2027.
 */
 
 #include <string.h>
@@ -92,7 +92,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         /* Try to interpret value of string input */
         if ( strcmp(str, "L") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'L' should be followed by a non-negative real scalar.");

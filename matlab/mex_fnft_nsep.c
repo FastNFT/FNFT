@@ -14,10 +14,11 @@
 * along with this program. If not, see <http://www.gnu.org/licenses/>.
 *
 * Contributors:
-* Sander Wahls (TU Delft) 2017-2018, 2020-2021; (KIT) 2025-2026.
+* Sander Wahls (TU Delft) 2017-2018, 2020-2021; (KIT) 2023, 2025-2027.
 * Shrinivas Chimmalgi (TU Delft) 2020.
 */
 
+#include <stddef.h>
 #include <string.h>
 #include "mex.h"
 #ifndef SKIP_MATRIX_H
@@ -55,9 +56,9 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
         mexErrMsgTxt("At least three inputs expected.");
     if ( !mxIsDouble(prhs[0]) || !mxIsComplex(prhs[0]) || mxGetM(prhs[0]) != 1)
         mexErrMsgTxt("First input q should be a complex row vector (double precision). Try passing complex(double(q(:)')).");
-    if ( !mxIsDouble(prhs[1]) || mxGetM(prhs[1]) != 1 || mxGetN(prhs[1]) != 2 )
+    if ( !mxIsDouble(prhs[1]) || mxIsComplex(prhs[1]) || mxGetM(prhs[1]) != 1 || mxGetN(prhs[1]) != 2 )
         mexErrMsgTxt("Second input T should be a real 1x2 vector (double precision).");
-    if ( !mxIsDouble(prhs[2]) || mxGetNumberOfElements(prhs[2]) != 1 )
+    if ( !mxIsDouble(prhs[2]) || mxIsComplex(prhs[2]) || mxGetNumberOfElements(prhs[2]) != 1 )
         mexErrMsgTxt("Third input kappa should be a real scalar (double precision).");
 
     D = mxGetNumberOfElements(prhs[0]);
@@ -109,7 +110,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             opts.filtering = fnft_nsep_filt_MANUAL;
 
             /* Extract bounding box for manual filltering */
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
             || mxGetM(prhs[k+1]) != 1 || mxGetN(prhs[k+1]) != 4) {
                 snprintf(msg, sizeof msg, "'filt_manual' should be followed by a real row vector of length four. See the help.");
                 goto on_error;
@@ -125,7 +126,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "points_per_spine") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'points_per_spine' should be followed by non-negative real number. See the help.");
@@ -136,7 +137,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "phase_shift") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1) {
                 snprintf(msg, sizeof msg, "'phase_shift' should be followed by a real number. See the help.");
                 goto on_error;
@@ -159,7 +160,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             /* Extract initial guesses for the main spectrum */
             if (k+1 == nrhs || 
                     (!mxIsEmpty(prhs[k+1]) &&
-                        (!mxIsComplex(prhs[k+1]) || mxGetM(prhs[k+1]) != 1))) {
+                        (!mxIsDouble(prhs[k+1]) || !mxIsComplex(prhs[k+1]) || mxGetM(prhs[k+1]) != 1))) {
                 snprintf(msg, sizeof msg, "'loc_newton' should be followed by two complex row vectors of initial guesses for the main and auxiliary spectrum, respectively. Try passing complex(...).");
                 goto on_error;
             }
@@ -177,7 +178,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
             /* Extract initial guesses for the aux spectrum */
             if (k+2 == nrhs || 
                     (!mxIsEmpty(prhs[k+2]) &&
-                        (!mxIsComplex(prhs[k+2]) || mxGetM(prhs[k+2]) != 1))) {
+                        (!mxIsDouble(prhs[k+2]) || !mxIsComplex(prhs[k+2]) || mxGetM(prhs[k+2]) != 1))) {
                 snprintf(msg, sizeof msg, "'loc_newton' should be followed by two complex row vectors of initial guesses for the main and auxiliary spectrum, respectively. Try passing complex(...).");
                 goto on_error;
             }
@@ -203,7 +204,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "loc_max_evals") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'loc_max_evals' should be followed by non-negative real number. See the help.");
@@ -214,7 +215,7 @@ void mexFunction(int nlhs, mxArray *plhs[], int nrhs, const mxArray *prhs[])
 
         } else if ( strcmp(str, "loc_Dsub") == 0 ) {
 
-            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1])
+            if ( k+1 == nrhs || !mxIsDouble(prhs[k+1]) || mxIsComplex(prhs[k+1])
                  || mxGetNumberOfElements(prhs[k+1]) != 1
                  || mxGetScalar(prhs[k+1]) < 0.0 ) {
                 snprintf(msg, sizeof msg, "'loc_Dsub' should be followed by non-negative real number. See the help.");

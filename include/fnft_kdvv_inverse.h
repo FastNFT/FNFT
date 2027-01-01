@@ -15,7 +15,7 @@
  *
  * Contributors:
  * Fabian Fischer (Hiwi KIT) 2026.
- * Sander Wahls (KIT) 2026.
+ * Sander Wahls (KIT) 2026-2027.
  */
 
 /**
@@ -44,21 +44,21 @@
  * Currently, only discrete spectrum is supported! The continuous spectrum
  * is assumed to be zero.
  *  
- * The implemented algorithm is decscribed in the paper
+ * The implemented algorithm is described in the paper
  *      - Prins and Wahls, <a href="https://doi.org/10.1016/j.cnsns.2021.105782">&quot;An accurate O(N^2) floating point algorithm for the Crum transform of the KdV equation,&quot;</a> Communications in Nonlinear Science and Numerical Simulation 102, Article 105782, 2021.
  *
  * @param[in] M Number of samples of the continuous spectrum.
  *  Note: Must currently be set to 0. Continuous spectrum is currently not available.  
  * @param[in,out] contspec Array of length M, contains the given samples of the continuous spectrum.
- *  Note: Must currently be set to NULL, since continous spectrum support has not been implemented yet.
+ *  Note: Must currently be set to NULL, since continuous spectrum support has not been implemented yet.
  *  It is implicitly assumed that continuous spectrum is zero (\f$ 0 \f$ for all \f$ \xi \f$).
  * @param[in] XI Array of length 2, contains the position of the first and the last
  *  sample of the continuous spectrum.
- *  Note: Must currently be set to NULL, since continous spectrum support has not been implemented yet.
+ *  Note: Must currently be set to NULL, since continuous spectrum support has not been implemented yet.
  * @param[in] K Size of the discrete spectrum.
  * @param[in] bound_states Complex array of length K. Bound states have to be purely imaginary numbers
- *  with positive imaginary part. The bound states have to be in descending order. To add a solition
- *  with height \f$ h_i \f$, the bound state has to be \f$ \gamma_i = \sqrt{ h_i/2} \f$. 
+ *  with positive imaginary part. The bound states have to be in descending order. To add a soliton
+ *  with height \f$ h_i \f$, the bound state has to be \f$ \lambda_i = \mathrm{i}\sqrt{ h_i/2} \f$.
  * @param[in] norming_constants Complex array of length K. Values of
  *  the norming constants \f$ b(\xi) \f$.
  *  Note: The signs of the norming constants have to alternate, and the sign of the normconst of the largest

@@ -13,10 +13,10 @@
 % along with this program. If not, see <http://www.gnu.org/licenses/>.
 %
 % Contributors:
-% Sander Wahls (TU Delft) 2017-2018, 2026.
+% Sander Wahls (TU Delft) 2017-2018; (KIT) 2023, 2026-2027.
 % Peter J. Prins (TU Delft) 2021.
 
-% This examples demonstrates how the nonlinear Fourier transform with
+% This example demonstrates how the nonlinear Fourier transform with
 % respect to the Korteweg-de Vries equation with vanishing boundary
 % conditions can be computed using mex_fnft_kdvv. The signal is a squared
 % sech pulse.
@@ -26,8 +26,8 @@ close all;
 
 %%% Setup parameters %%%
 
-D = 2^8;            % location of the 1st and last sample in the time domain
-T = [-10, 10];      % number of samples
+D = 2^8;            % number of samples
+T = [-10, 10];      % location of the 1st and last sample in the time domain
 XI = [1e-10, 6];   % location of the 1st and last sample in the xi-domain
 
 %%% Setup the signal %%%

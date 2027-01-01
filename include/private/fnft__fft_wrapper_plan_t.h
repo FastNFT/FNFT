@@ -14,7 +14,7 @@
  * along with this program. If not, see <http://www.gnu.org/licenses/>.
  *
  * Contributors:
- * Sander Wahls (TU Delft) 2018.
+ * Sander Wahls (TU Delft) 2018; (KIT) 2027.
  */
 
 /**
@@ -30,7 +30,7 @@
 #include "kiss_fft.h"
 
 /**
- * @brief Stores information needed by \link fnft__fft_wrapper_execute_plan
+ * @brief Stores information needed by \link fft_execute_plan_doc fnft__fft_wrapper_execute_plan()
  * \endlink to perform a (inverse) FFT.
  * @ingroup fft_wrapper
  */
