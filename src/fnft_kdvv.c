@@ -603,17 +603,11 @@ static inline INT kdvv_compute_boundstates(
                 ret_code = E_ASSERTION_FAILED;
                 goto leave_fun;
             }
-            UINT M = 0;
-            if (opts->grid_spacing > 0) {
-                M = CEIL(dist/opts->grid_spacing);
-                if (M<2) {
-                    *K_ptr = 0;
-                    goto leave_fun;
-                }   
-            } else {
+            if (!(opts->grid_spacing > 0)) {
                 ret_code = E_INVALID_ARGUMENT(opts->grid_spacing);
                 goto leave_fun;
             }
+            const UINT M = CEIL(dist/opts->grid_spacing) + 1;
             COMPLEX const eps_xi = I*dist/(M - 1);
             xi = malloc(M * sizeof(COMPLEX));
             if (xi == NULL) {
@@ -621,10 +615,12 @@ static inline INT kdvv_compute_boundstates(
                 goto leave_fun;
             }
 
-            xi[0] = I*nexttoward(bounding_box[2],bounding_box[3]);
+            // Shift both endpoints inward equally to avoid overflow in 1/xi near zero.
+            const REAL upper = nexttoward(bounding_box[3],bounding_box[2]);
+            xi[0] = I*(bounding_box[3] - upper);
             for (i = 1; i < M-1; i++)
                 xi[i] = I * CIMAG(eps_xi*i);
-            xi[M-1] = I*nexttoward(bounding_box[3],bounding_box[2]);
+            xi[M-1] = I*upper;
 
             // Allocate memory for call to kdv_scatter_matrix
             scatter_coeffs = malloc(4 * M * sizeof(COMPLEX));

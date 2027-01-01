@@ -26,8 +26,10 @@
 %                   modal and XSPLITYZ discretizations.                   
 %   'bsloc_gridsearch_refine'
 %                   The algorithm evaluates a(xi) on the grid 
-%                   xi = 1i*[eps(1-eps(1)),h*(1:(N-2)),(N-1)h-eps((N-1)h)], where
-%                   h:= \sqrt{c \max_t q(t)} / (N-1). The sign changes of
+%                   xi = 1i*[delta,h*(1:(N-2)),b-delta], where
+%                   b = sqrt(c*max(q)), h = b/(N-1) and delta is the
+%                   distance from b to the next smaller floating-point
+%                   number. The sign changes of
 %                   a(xi) on this grid are used as initial guesses for the
 %                   bound states, which are then refined as in 'bsloc_newton'.
 %                   The number of grid points N is chosen such that the
